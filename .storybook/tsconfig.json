@@ -1,0 +1,5 @@
+{
+  "exclude": [],
+  "extends": "../tsconfig.app.json",
+  "include": ["../*.d.ts", "../src/**/*", "../.storybook/**/*", "../stories/**/*"]
+}

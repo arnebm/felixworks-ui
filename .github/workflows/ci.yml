@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - run: corepack enable
+
+      - run: yarn install --immutable
+
+      - name: Lint
+        run: yarn lint:check
+
+      - name: Stylelint
+        run: yarn stylelint
+
+      - name: Type-check
+        run: yarn type-check
+
+      - name: Unit tests
+        run: yarn vitest run --passWithNoTests
+
+      - name: Build library
+        run: yarn build-only
+
+      - name: Build Storybook
+        run: yarn build-storybook --quiet

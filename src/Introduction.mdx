@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Felixworks UI
+
+The production build of the [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55). The design system in Claude is the spec for tokens and components. Each component here is rebuilt from the spec to this library's rules, and Storybook shows it in every variant and state.
+
+Use the theme toolbar to switch between Beige (client), Blue (agency) and Coperama.
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `src/tokens/_index.scss` | Sass entry: breakpoint mixins and functions, no CSS output. `@use 'felixworks-ui/tokens' as *` |
+| `src/tokens/_css-variables.scss` | CSS custom properties, shipped in `felixworks-ui/style.css` (CLAUD-76) |
+| `src/tokens/index.ts` | Tokens for script code, such as chart palettes |
+| `src/components/` | One folder per `Fw*` component, with its stories, tests and README |
+| `src/index.ts` | Public entry: `import { … } from 'felixworks-ui'` |
+| `CHANGELOG.md` | Version history |
+
+## Rules
+
+Building and changing components: `AGENTS.md` and `README.md` in the repository root.

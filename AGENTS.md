@@ -1,0 +1,86 @@
+# Agent guide: Felixworks UI
+
+A Vue 3 component library (Vite library mode, TypeScript, SCSS, Storybook, Vitest) built on Bootstrap 5.3. Components are prefixed `Fw`. It is the production build of the [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) in Claude, and Felixworks-Frontend installs it as a git dependency on a release tag.
+
+**Read [README.md](README.md) first.** Its "Adding a component" and "Styling conventions" sections are mandatory rules, not suggestions. This file adds the spec workflow and the agent workflow on top of them.
+
+## Commands
+
+Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
+
+| Task | Command |
+| --- | --- |
+| New component | `yarn new:component <Name> [--group <StorybookGroup>]` |
+| Lint (auto-fix) | `yarn lint` (use `yarn lint:check` to check without changing files) |
+| Stylelint | `yarn stylelint` |
+| Type-check | `yarn type-check` |
+| Unit tests | `yarn vitest run` (`yarn test:unit` starts watch mode, so don't use it in a script) |
+| Library build | `yarn build-only` |
+| Storybook build | `yarn build-storybook` |
+
+CI runs all of these. Before you say the work is done, run lint:check, stylelint, type-check, the tests and the library build, and all of them must pass.
+
+## Source of truth
+
+| Layer | Location | Owner |
+| --- | --- | --- |
+| Spec: tokens, component APIs, visuals, guidelines | [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) (Claude artifact) | Design (Mika) |
+| Production tokens + components, Storybook | this repo | Frontend |
+| Usage rules in the app | `DESIGN_SYSTEM.md` in Felixworks-Frontend | Frontend |
+
+- Components are **rebuilt from the spec**, never copied from the artifact. The spec's `.vue` files and `bundle.css` are a reference for the API and the look. The build follows this repo's rules: lint, types, accessibility, tests.
+- The spec is not final. When it lacks something (a state, a variant, a prop), ask design to add it to the spec. Don't invent it in code.
+- The artifact's domain components (`FwHoursTable`, `FwWorkplacePlanning`, `FwEventDetails` and similar) are **reference designs**, not library components. Apps build them from library components.
+- To read the spec, open `project/README.md` and `project/components/<Name>/` in the artifact.
+
+## Building a component from the spec
+
+1. **Read the spec:** the component's `README.md`, its `.vue` file (props, events, slots, variants, states) and its preview, plus the tokens it uses.
+2. **Start with the generator.** Don't create component files by hand:
+   ```sh
+   yarn new:component FwTextInput --group Forms
+   ```
+   It creates `src/components/FwTextInput/` (`.vue`, `.types.ts`, `.stories.ts`, `__tests__/*.spec.ts`, `README.md`, `index.ts`) and adds the export to `src/index.ts`.
+3. **Replace every placeholder** with the spec's props, events, slots, markup and styles. Use the spec's prop and event names. Use the right semantic element (native `<input>`, `<button>`, etc.), not a `div` with ARIA.
+4. **Props** go in `<Name>.types.ts` as an exported interface. Every prop gets a JSDoc comment, because Storybook shows it as the documentation. ESLint requires the interface members to be sorted alphabetically.
+5. **Stories:** keep the generated `Themes` story (Beige and Blue side by side) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, skeleton where relevant). Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync.
+6. **Tests:** cover the public behaviour: props, emitted events, v-model, slots, keyboard, attribute forwarding and ARIA wiring. Test through the DOM with `@vue/test-utils`, not through component internals.
+7. **README:** when to use it, and the spec version it was built from.
+8. **Changelog:** add a `CHANGELOG.md` entry that names the spec version it implements.
+9. Where the build has to differ from the spec (accessibility, a technical constraint), note it under "Differences from the spec" in the README and in the PR, and ask design to update the spec.
+
+## Changing a component
+
+A change starts in the spec, never in code.
+
+1. Design changes the spec in the artifact and adds a changelog entry there: date, component, what changed, breaking or not, and a Jira key.
+2. Jira ticket "DS change: Fw<Name>: <change>" under the design system epic, linking the changelog entry. A change requested from code (a missing state, a bug in the spec) goes to design first as a Jira ticket.
+3. Rebuild the change here, update the stories and tests, and bump the "built from" version in the component's README.
+4. Design reviews the change in Storybook before merge.
+5. `CHANGELOG.md` entry, then a release (see below).
+6. Breaking changes (a removed or renamed prop, token or event) are a major version. Felixworks-Frontend migrates every usage in the PR that bumps the tag.
+
+## Releases
+
+- Semver. `version` in `package.json` and a `vX.Y.Z` git tag on `main`, with the `CHANGELOG.md` section for that version.
+- Consumers install a tag: `"felixworks-ui": "github:Brendan-MacKenzie/Felixworks-UI#vX.Y.Z"`. Yarn runs `prepack`, which builds `dist/`, so the build must work from a clean checkout.
+- Never move or delete a published tag.
+
+## Rules that are easy to miss
+
+- **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`) and override them through Bootstrap's CSS variables (`--bs-btn-*`). Never import Bootstrap's JS: components own their behaviour.
+- **Tokens only.** Use the spec's tokens (`var(--color-primary)`, `var(--space-16)`, `var(--radius-md)`) for colours, spacing, font sizes and weights, radii, shadows and z-indexes. Token names are the spec's, with no prefix. A missing token is a spec change: ask design, don't hard-code it. Opacity values and 1px borders are fine to hard-code.
+- **Themes:** Beige (client) and Blue (agency) from the spec, plus Coperama. Components never check the theme; tokens change per theme.
+- **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
+- **No user-facing text** inside components. Take it as props or slots; the app translates it.
+- **Presentational only:** no store, router, API, i18n or app imports.
+- **Accessibility is required:**
+  - native semantics and keyboard support;
+  - a visible focus state using the spec's `focus-ring` token;
+  - a `@media (forced-colors: active)` block for any state shown only by colour or background;
+  - motion only inside `@media (prefers-reduced-motion: no-preference)`;
+  - contrast of at least 4.5:1 for text and 3:1 for UI parts and icons, in every theme.
+- **Dev warnings** use `isDev()` from [src/utils/env.ts](src/utils/env.ts), never `import.meta.env.DEV`.
+- **Icons:** Phosphor Icons 2.1 from `@phosphor-icons/web`, a peer dependency. Weights regular, bold and fill only. It is external in the build, so don't bundle it or copy SVGs from it.
+- **Public API:** export only through the component's `index.ts` and `src/index.ts`. Export the props type too. SCSS consumers use `felixworks-ui/tokens` (mixins and functions only, no CSS output).
+- **Don't edit `dist/` or `storybook-static/`.** They are build output.

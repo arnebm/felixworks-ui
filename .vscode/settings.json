@@ -1,0 +1,25 @@
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "always",
+        "source.fixAll.stylelint": "always"
+    },
+    "editor.quickSuggestions": {
+        "comments": false,
+        "other": true,
+        "strings": true
+    },
+    "eslint.validate": [
+        "vue",
+        "javascript",
+        "typescript",
+        "json",
+        "jsonc",
+        "json5"
+    ],
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    "stylelint.validate": [
+        "scss",
+        "vue",
+        "yml"
+    ]
+}

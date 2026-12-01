@@ -1,0 +1,75 @@
+# felixworks-ui
+
+Felixworks design system for Vue 3, built on Bootstrap 5.3. The spec is the [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) in Claude; this library is its production build.
+
+## Development
+
+```sh
+nvm use          # Node version from .nvmrc
+corepack enable  # Yarn 4
+yarn install
+yarn dev         # Storybook on http://localhost:6006
+yarn test:unit   # Vitest
+yarn build       # type-check + library build into dist/
+```
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs lint, Stylelint, type-check, unit tests and both builds on every push to `main` and every pull request.
+
+## Adding a component
+
+Generate the boilerplate:
+
+```sh
+yarn new:component FwTextInput --group Forms   # --group is the Storybook sidebar group (default: Components)
+```
+
+This creates the folder below with placeholder content and adds the export to `src/index.ts`. Every component lives in its own folder under `src/components`, prefixed with `Fw`:
+
+```
+src/components/FwButton/
+├── FwButton.vue          # the component (template, script, styles)
+├── FwButton.types.ts     # public props interface
+├── FwButton.stories.ts   # Storybook stories (docs + visual playground)
+├── __tests__/
+│   └── FwButton.spec.ts  # Vitest unit tests
+├── README.md             # when to use it, spec version it was built from
+└── index.ts              # re-exports the component and its types
+```
+
+Every story file gets a `Themes` story (Beige and Blue side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
+
+### Styling conventions
+
+- Styles live in the component's `<style lang="scss">` block, **unscoped**, with every class prefixed `fw-<component>` (e.g. `.fw-button-label`). Unscoped styles keep specificity low, so consumers can override them.
+- Bootstrap is the base: its Reboot is the reset, and components build on Bootstrap classes where the spec does. Restyle them through Bootstrap's CSS variables (`--bs-btn-bg`, …), not by overriding its rules.
+- Use the spec's tokens (`var(--color-primary)`, `var(--space-16)`, …) for colours, radii, spacing, font sizes and shadows, instead of hard-coded values.
+- Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
+- Check custom-drawn states (checked, selected) under `@media (forced-colors: active)`.
+- Dev-only warnings: use `isDev()` from `src/utils/env.ts`, not `import.meta.env.DEV`. The library build hard-codes the latter to `false`.
+
+## Usage in an app
+
+```jsonc
+// package.json: vue, bootstrap and @phosphor-icons/web are peer dependencies
+"felixworks-ui": "github:Brendan-MacKenzie/Felixworks-UI#v0.1.0"
+```
+
+```ts
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'felixworks-ui/style.css'
+import { FwButton } from 'felixworks-ui'
+```
+
+```scss
+@use 'felixworks-ui/tokens' as *;   // breakpoint mixins and functions, no CSS output
+```
+
+To work on the library and an app at the same time, link it from the app (don't commit the change this makes):
+
+```sh
+yarn link ../Felixworks-UI
+```
+
+### Font
+
+The library uses Basier Circle (400, 500, 600) but doesn't ship it, so the app loads it. Without it, components fall back to the system font.
