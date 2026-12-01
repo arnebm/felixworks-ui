@@ -70,6 +70,14 @@ To work on the library and an app at the same time, link it from the app. It add
 yarn link --private ../Felixworks-UI
 ```
 
+### Themes
+
+Beige (client) is the default. Set `data-theme="blue"` (agency) on any element to switch that subtree; `data-theme="beige"` switches back.
+
+### Icons
+
+Load the Phosphor weights the components use: `@phosphor-icons/web/regular`, `/bold` and `/fill`.
+
 ### Font
 
 The library uses Basier Circle (400, 500, 600) but doesn't ship it, so the app loads it. Without it, components fall back to the system font.

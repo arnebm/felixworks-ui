@@ -17,6 +17,10 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Unit tests | `yarn vitest run` (`yarn test:unit` starts watch mode, so don't use it in a script) |
 | Library build | `yarn build-only` |
 | Storybook build | `yarn build-storybook` |
+| Tokens from the spec | Replace `src/tokens/tokens.json` with the spec's, then `yarn tokens` |
+| Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
+
+`src/tokens/_css-variables.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand.
 
 CI runs all of these. Before you say the work is done, run lint:check, stylelint, type-check, the tests and the library build, and all of them must pass.
 
@@ -70,7 +74,7 @@ A change starts in the spec, never in code.
 
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`) and override them through Bootstrap's CSS variables (`--bs-btn-*`). Never import Bootstrap's JS: components own their behaviour.
 - **Tokens only.** Use the spec's tokens (`var(--color-primary)`, `var(--space-16)`, `var(--radius-md)`) for colours, spacing, font sizes and weights, radii, shadows and z-indexes. Token names are the spec's, with no prefix. A missing token is a spec change: ask design, don't hard-code it. Opacity values and 1px borders are fine to hard-code.
-- **Themes:** Beige (client) and Blue (agency) from the spec, plus Coperama. Components never check the theme; tokens change per theme.
+- **Themes:** Beige (client) and Blue (agency) from the spec, set with `data-theme="beige|blue"` on any element, plus Coperama. Beige is the default on `:root`. Components never check the theme; tokens change per theme. Stories show both themes side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.
 - **Presentational only:** no store, router, API, i18n or app imports.

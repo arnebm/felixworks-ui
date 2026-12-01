@@ -1,6 +1,6 @@
 {
   "name": "felixworks-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Felixworks design system: Vue 3 components and tokens built from the spec",
   "type": "module",
@@ -40,7 +40,9 @@
     "new:component": "node scripts/new-component.ts",
     "stylelint": "stylelint \"**/*.{scss,vue}\"",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "tokens": "node scripts/sync-tokens.ts",
+    "icons": "node scripts/sync-phosphor-icons.ts"
   },
   "peerDependencies": {
     "@phosphor-icons/web": "^2.1.2",

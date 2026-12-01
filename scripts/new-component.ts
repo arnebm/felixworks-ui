@@ -125,7 +125,7 @@ export const Themes: Story = {
                 <div
                     v-for="theme in themes"
                     :key="theme"
-                    :data-fw-theme="theme"
+                    :data-theme="theme"
                     style="display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface-page);"
                 >
                     <${name} v-bind="args">Default</${name}>

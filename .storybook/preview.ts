@@ -25,7 +25,10 @@ const preview: Preview = {
     decorators: [
         (_story, { globals }) => {
             const root = document.documentElement
-            root.dataset.fwTheme = globals.theme === 'blue' ? 'blue' : 'beige'
+            root.dataset.theme = globals.theme === 'blue' ? 'blue' : 'beige'
+            document.body.style.background = 'var(--surface-page)'
+            document.body.style.color = 'var(--text-default)'
+            document.body.style.fontFamily = 'var(--font-sans)'
             root.classList.toggle('coperama', globals.theme === 'coperama')
             return { template: '<story />' }
         },
