@@ -51,7 +51,7 @@ Every story file gets a `Themes` story (Beige and Blue side by side). Check the 
 
 ```jsonc
 // package.json: vue, bootstrap and @phosphor-icons/web are peer dependencies
-"felixworks-ui": "github:Brendan-MacKenzie/Felixworks-UI#v0.1.0"
+"felixworks-ui": "github:arnebm/felixworks-ui#v0.1.0"
 ```
 
 ```ts

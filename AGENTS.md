@@ -63,7 +63,7 @@ A change starts in the spec, never in code.
 ## Releases
 
 - Semver. `version` in `package.json` and a `vX.Y.Z` git tag on `main`, with the `CHANGELOG.md` section for that version.
-- Consumers install a tag: `"felixworks-ui": "github:Brendan-MacKenzie/Felixworks-UI#vX.Y.Z"`. Yarn runs `prepack`, which builds `dist/`, so the build must work from a clean checkout.
+- Consumers install a tag: `"felixworks-ui": "github:arnebm/felixworks-ui#vX.Y.Z"`. Yarn runs `prepack`, which builds `dist/`, so the build must work from a clean checkout.
 - Never move or delete a published tag.
 
 ## Rules that are easy to miss

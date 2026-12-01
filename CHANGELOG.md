@@ -2,7 +2,7 @@
 
 Newest first. Each entry names the spec entry or version it implements and whether it's breaking. Rules are in `AGENTS.md` under "Changing a component" and "Releases".
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-01)
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
