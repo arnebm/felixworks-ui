@@ -64,10 +64,10 @@ import { FwButton } from 'felixworks-ui'
 @use 'felixworks-ui/tokens' as *;   // breakpoint mixins and functions, no CSS output
 ```
 
-To work on the library and an app at the same time, link it from the app (don't commit the change this makes):
+To work on the library and an app at the same time, link it from the app. It adds a `portal:` resolution to the app's `package.json`; don't commit it.
 
 ```sh
-yarn link ../Felixworks-UI
+yarn link --private ../Felixworks-UI
 ```
 
 ### Font
