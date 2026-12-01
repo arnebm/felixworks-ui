@@ -1,6 +1,6 @@
 # Agent guide: Felixworks UI
 
-A Vue 3 component library (Vite library mode, TypeScript, SCSS, Storybook, Vitest) built on Bootstrap 5.3. Components are prefixed `Fw`. It is the production build of the [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) in Claude, and Felixworks-Frontend installs it as a git dependency on a release tag.
+A Vue 3 component library (Vite library mode, TypeScript, SCSS, Storybook, Vitest) built on Bootstrap 5.3. Components are prefixed `Fw`. It is the production build of the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude, and Felixworks-Frontend installs it as a git dependency on a release tag.
 
 **Read [README.md](README.md) first.** Its "Adding a component" and "Styling conventions" sections are mandatory rules, not suggestions. This file adds the spec workflow and the agent workflow on top of them.
 
@@ -28,7 +28,7 @@ CI runs all of these. Before you say the work is done, run lint:check, stylelint
 
 | Layer | Location | Owner |
 | --- | --- | --- |
-| Spec: tokens, component APIs, visuals, guidelines | [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) (Claude artifact) | Design (Mika) |
+| Spec: tokens, component APIs, visuals, guidelines | [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) (Claude artifact) | Design (Mika) |
 | Production tokens + components, Storybook | this repo | Frontend |
 | Usage rules in the app | `DESIGN_SYSTEM.md` in Felixworks-Frontend | Frontend |
 
@@ -47,7 +47,7 @@ CI runs all of these. Before you say the work is done, run lint:check, stylelint
    It creates `src/components/FwTextInput/` (`.vue`, `.types.ts`, `.stories.ts`, `__tests__/*.spec.ts`, `README.md`, `index.ts`) and adds the export to `src/index.ts`.
 3. **Replace every placeholder** with the spec's props, events, slots, markup and styles. Use the spec's prop and event names. Use the right semantic element (native `<input>`, `<button>`, etc.), not a `div` with ARIA.
 4. **Props** go in `<Name>.types.ts` as an exported interface. Every prop gets a JSDoc comment, because Storybook shows it as the documentation. ESLint requires the interface members to be sorted alphabetically.
-5. **Stories:** keep the generated `Themes` story (Beige and Blue side by side) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, skeleton where relevant). Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync.
+5. **Stories:** keep the generated `Themes` story (Beige and Blue wall side by side) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, skeleton where relevant). Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync.
 6. **Tests:** cover the public behaviour: props, emitted events, v-model, slots, keyboard, attribute forwarding and ARIA wiring. Test through the DOM with `@vue/test-utils`, not through component internals.
 7. **README:** when to use it, and the spec version it was built from.
 8. **Changelog:** add a `CHANGELOG.md` entry that names the spec version it implements.
@@ -73,8 +73,8 @@ A change starts in the spec, never in code.
 ## Rules that are easy to miss
 
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`) and override them through Bootstrap's CSS variables (`--bs-btn-*`). Never import Bootstrap's JS: components own their behaviour.
-- **Tokens only.** Use the spec's tokens (`var(--color-primary)`, `var(--space-16)`, `var(--radius-md)`) for colours, spacing, font sizes and weights, radii, shadows and z-indexes. Token names are the spec's, with no prefix. A missing token is a spec change: ask design, don't hard-code it. Opacity values and 1px borders are fine to hard-code.
-- **Themes:** Beige (client) and Blue (agency) from the spec, set with `data-theme="beige|blue"` on any element, plus Coperama. Beige is the default on `:root`. Components never check the theme; tokens change per theme. Stories show both themes side by side in a `Themes` story.
+- **Tokens only.** Use the spec's tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names are the spec's, with no prefix. Reference semantic tokens (`color-{property}-{role}-{state}`) and component tokens (`{component}-{part}-{property}-{context}`), never primitives (`blue-900`). A missing token is a spec change: ask design, don't hard-code it. Opacity values and 1px borders are fine to hard-code.
+- **Walls:** the Beige wall (`light`) and the Blue wall (`dark`) from the spec, set with `data-theme="light|dark"` on any element. The Beige wall is the default on `:root`. Where a component looks different per wall beyond its colour tokens, declare its own switch variables on `:root, [data-theme="light"]` and `[data-theme="dark"]` (see FwDropdown). Components never check the theme; tokens change per theme. Stories show both themes side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.
 - **Presentational only:** no store, router, API, i18n or app imports.

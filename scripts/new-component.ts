@@ -77,10 +77,10 @@ withDefaults(defineProps<${name}Props>(), {
 <style lang="scss">
 .${cls} {
     display: block;
-    padding: var(--space-16);
-    border: 1px solid var(--color-border);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border-field);
     border-radius: var(--radius-md);
-    background: var(--surface-card);
+    background: var(--color-bg-field);
 }
 
 .${cls}-disabled {
@@ -119,14 +119,14 @@ export const Disabled: Story = {
 export const Themes: Story = {
     render: args => ({
         components: { ${name} },
-        setup: () => ({ args, themes: ['beige', 'blue'] }),
+        setup: () => ({ args, themes: ['light', 'dark'] }),
         template: \`
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div
                     v-for="theme in themes"
                     :key="theme"
                     :data-theme="theme"
-                    style="display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface-page);"
+                    style="display: grid; gap: 1rem; padding: 1.5rem; background: var(--color-bg-page); color: var(--color-text-default);"
                 >
                     <${name} v-bind="args">Default</${name}>
                     <${name} v-bind="args" disabled>Disabled</${name}>
@@ -160,7 +160,7 @@ describe('${name}', () => {
 
 What it is and when to use it, in one sentence.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), \`components/${name}\`, version of YYYY-MM-DD.
+Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), \`components/${name}\`, version of YYYY-MM-DD.
 
 ## Use
 

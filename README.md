@@ -1,6 +1,6 @@
 # felixworks-ui
 
-Felixworks design system for Vue 3, built on Bootstrap 5.3. The spec is the [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55) in Claude; this library is its production build.
+Felixworks design system for Vue 3, built on Bootstrap 5.3. The spec is the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude; this library is its production build.
 
 ## Development
 
@@ -36,13 +36,13 @@ src/components/FwButton/
 └── index.ts              # re-exports the component and its types
 ```
 
-Every story file gets a `Themes` story (Beige and Blue side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
+Every story file gets a `Themes` story (Beige and Blue wall side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
 
 ### Styling conventions
 
 - Styles live in the component's `<style lang="scss">` block, **unscoped**, with every class prefixed `fw-<component>` (e.g. `.fw-button-label`). Unscoped styles keep specificity low, so consumers can override them.
 - Bootstrap is the base: its Reboot is the reset, and components build on Bootstrap classes where the spec does. Restyle them through Bootstrap's CSS variables (`--bs-btn-bg`, …), not by overriding its rules.
-- Use the spec's tokens (`var(--color-primary)`, `var(--space-16)`, …) for colours, radii, spacing, font sizes and shadows, instead of hard-coded values.
+- Use the spec's tokens (`var(--color-bg-field)`, `var(--space-3)`, …) for colours, radii, spacing, font sizes and shadows, instead of hard-coded values.
 - Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
 - Check custom-drawn states (checked, selected) under `@media (forced-colors: active)`.
 - Dev-only warnings: use `isDev()` from `src/utils/env.ts`, not `import.meta.env.DEV`. The library build hard-codes the latter to `false`.
@@ -72,7 +72,7 @@ yarn link --private ../Felixworks-UI
 
 ### Themes
 
-Beige (client) is the default. Set `data-theme="blue"` (agency) on any element to switch that subtree; `data-theme="beige"` switches back.
+The Beige wall is the default. Set `data-theme="dark"` (Blue wall) on any element to switch that subtree; `data-theme="light"` switches back.
 
 ### Icons
 

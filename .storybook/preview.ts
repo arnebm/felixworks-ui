@@ -9,27 +9,24 @@ import '@phosphor-icons/web/fill'
 const preview: Preview = {
     globalTypes: {
         theme: {
-            description: 'Theme',
+            description: 'Wall',
             toolbar: {
                 icon: 'paintbrush',
                 dynamicTitle: true,
                 items: [
-                    { value: 'beige', title: 'Beige (client)' },
-                    { value: 'blue', title: 'Blue (agency)' },
-                    { value: 'coperama', title: 'Coperama' },
+                    { value: 'light', title: 'Beige wall' },
+                    { value: 'dark', title: 'Blue wall' },
                 ],
             },
         },
     },
-    initialGlobals: { theme: 'beige' },
+    initialGlobals: { theme: 'light' },
     decorators: [
         (_story, { globals }) => {
-            const root = document.documentElement
-            root.dataset.theme = globals.theme === 'blue' ? 'blue' : 'beige'
-            document.body.style.background = 'var(--surface-page)'
-            document.body.style.color = 'var(--text-default)'
+            document.documentElement.dataset.theme = globals.theme === 'dark' ? 'dark' : 'light'
+            document.body.style.background = 'var(--color-bg-page)'
+            document.body.style.color = 'var(--color-text-default)'
             document.body.style.fontFamily = 'var(--font-sans)'
-            root.classList.toggle('coperama', globals.theme === 'coperama')
             return { template: '<story />' }
         },
     ],

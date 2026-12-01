@@ -2,7 +2,7 @@
 
 Renders one Phosphor 2.1 icon from the web font, sized to the icon tokens.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwIcon`, version 1796134864-20f0 (2026-12-01).
+Built from the earlier Felixworks design system spec (`components/FwIcon`, version 1796134864-20f0). The current spec, [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), has no FwIcon yet: it names Phosphor (`@phosphor-icons/web`) as the icon set.
 
 ## Use
 
@@ -20,4 +20,5 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/88rPANmhL
 
 ## Differences from the spec
 
+- Without icon size tokens in the current spec, `sm` and `md` fall back to 16px and 24px.
 - `PhosphorIconName` is generated from the installed package instead of copied from the spec's `phosphor-icons.ts`.

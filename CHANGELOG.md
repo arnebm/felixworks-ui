@@ -2,6 +2,14 @@
 
 Newest first. Each entry names the spec entry or version it implements and whether it's breaking. Rules are in `AGENTS.md` under "Changing a component" and "Releases".
 
+## 0.3.0 (2026-12-01)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | CLAUD-76 | The spec is now the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D). Tokens regenerated from its `tokens.json`: walls `light` (Beige) and `dark` (Blue) on `data-theme`, three tiers (primitive, semantic, component), `dropdown-*` component tokens. All token names from 0.2.0 are gone. | Sync PoC tokens.json, version 1796136560-3804 | Yes |
+| 2026-12-01 | CLAUD-77 | New: FwDropdown, a single-select dropdown with a menu of radio options. | Sync PoC FwDropdown, version 1796136560-3804 | No |
+| 2026-12-01 | CLAUD-77 | Removed FwDropdownList and FwCheckbox (built from the earlier spec). FwIcon stays; its sizes fall back to 16px and 24px. | — | Yes |
+
 ## 0.2.0 (2026-12-01)
 
 | Date | PR | Change | Spec | Breaking |

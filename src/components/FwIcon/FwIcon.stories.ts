@@ -53,14 +53,14 @@ export const WithLabel: Story = {
 export const Themes: Story = {
     render: args => ({
         components: { FwIcon },
-        setup: () => ({ args, themes: ['beige', 'blue'] }),
+        setup: () => ({ args, themes: ['light', 'dark'] }),
         template: `
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div
                     v-for="theme in themes"
                     :key="theme"
                     :data-theme="theme"
-                    style="display: flex; gap: 1rem; padding: 1.5rem; background: var(--surface-page); color: var(--text-default);"
+                    style="display: flex; gap: 1rem; padding: 1.5rem; background: var(--color-bg-page); color: var(--color-text-default);"
                 >
                     <FwIcon v-bind="args" />
                     <FwIcon v-bind="args" name="magnifying-glass" />

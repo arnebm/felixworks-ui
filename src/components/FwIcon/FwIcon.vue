@@ -23,8 +23,8 @@ const props = withDefaults(defineProps<FwIconProps>(), {
 const weightClass = computed(() => (props.weight === 'regular' ? 'ph' : `ph-${props.weight}`))
 
 const fontSize = computed(() => {
-    if (props.size === 'sm') return 'var(--size-icon-sm)'
-    if (props.size === 'md') return 'var(--size-icon-md)'
+    if (props.size === 'sm') return 'var(--size-icon-sm, 16px)'
+    if (props.size === 'md') return 'var(--size-icon-md, 24px)'
     return `${props.size}px`
 })
 </script>

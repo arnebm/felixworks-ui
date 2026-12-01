@@ -1,6 +1,6 @@
 {
   "name": "felixworks-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Felixworks design system: Vue 3 components and tokens built from the spec",
   "type": "module",

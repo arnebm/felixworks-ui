@@ -18,7 +18,7 @@ describe('FwIcon', () => {
 
     it('sizes from the icon tokens or pixels', async () => {
         const wrapper = mount(FwIcon, { props: { name: 'check', size: 'sm' } })
-        expect(wrapper.attributes('style')).toContain('var(--size-icon-sm)')
+        expect(wrapper.attributes('style')).toContain('var(--size-icon-sm, 16px)')
 
         await wrapper.setProps({ size: 32 })
         expect(wrapper.attributes('style')).toContain('32px')

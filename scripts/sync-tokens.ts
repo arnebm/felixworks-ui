@@ -25,8 +25,8 @@ interface Token {
 interface TypeStyle {
     family?: string
     fontSize: string
-    fontWeight: string
-    lineHeight: string
+    fontWeight: string | number
+    lineHeight: string | number
     name: string
     usage?: string
 }
@@ -36,9 +36,11 @@ const source = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.json'), 'ut
 
 const themes: string[] = source.color.themes.map((theme: { id: string }) => theme.id)
 const [firstTheme] = themes
-const plainFamilies = ['spacing', 'radius', 'size', 'fontSize', 'lineHeight', 'fontWeight', 'opacity']
-const themedFamilies = Object.keys(source).filter(key =>
-    key !== 'type' && source[key]?.tokens && !plainFamilies.includes(key))
+const families = Object.keys(source).filter(key => key !== 'type' && Array.isArray(source[key]?.tokens))
+const isThemed = (family: string) =>
+    family === 'color' || source[family].tokens.some((token: Token) => typeof token.value === 'object')
+const themedFamilies = families.filter(isThemed)
+const plainFamilies = families.filter(family => !isThemed(family))
 
 const themedTokens: Token[] = themedFamilies.flatMap(family => source[family].tokens)
 const plainTokens: Token[] = plainFamilies.flatMap(family => source[family]?.tokens ?? [])
