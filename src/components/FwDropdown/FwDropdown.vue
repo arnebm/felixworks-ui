@@ -1,22 +1,18 @@
 <template>
     <div
-        ref="root"
-        class="fw-dropdown"
+        class="dropdown fw-dropdown"
         :class="{ 'is-open': open, 'is-disabled': disabled, 'fw-dropdown-on-card': surface === 'card' }"
     >
         <button
             :id="fieldId"
+            ref="control"
             type="button"
             class="fw-dropdown-control"
-            role="combobox"
-            aria-haspopup="listbox"
-            :aria-expanded="open ? 'true' : 'false'"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
             :aria-controls="listId"
-            :aria-activedescendant="open && active >= 0 ? optionId(active) : undefined"
             :aria-label="ariaLabel || undefined"
             :disabled="disabled"
-            @click="toggle"
-            @keydown="onKey"
         >
             <span class="fw-dropdown-value" :class="{ 'is-placeholder': !selected }">{{ selected ? selected.label : placeholder }}</span>
             <FwIcon
@@ -27,47 +23,43 @@
             />
         </button>
         <ul
-            v-show="open"
             :id="listId"
-            ref="list"
-            class="fw-dropdown-list"
-            role="listbox"
+            class="dropdown-menu fw-dropdown-list"
             :aria-label="ariaLabel || undefined"
             :aria-labelledby="ariaLabel ? undefined : fieldId"
         >
-            <li
-                v-for="(option, index) in options"
-                :id="optionId(index)"
-                :key="option.value"
-                class="fw-dropdown-option"
-                :class="{ 'is-selected': option.value === model, 'is-active': index === active, 'is-disabled': option.disabled }"
-                role="option"
-                :aria-selected="option.value === model ? 'true' : 'false'"
-                :aria-disabled="option.disabled ? 'true' : undefined"
-                @mousedown.prevent
-                @mouseenter="hover(index)"
-                @click="choose(index)"
-            >
-                <span class="fw-dropdown-option-text">
-                    <span>{{ option.label }}</span>
-                    <span v-if="option.description" class="fw-dropdown-option-description">{{ option.description }}</span>
-                </span>
-                <FwIcon
-                    v-if="option.value === model"
-                    class="fw-dropdown-icon"
-                    name="check"
-                    size="sm"
-                />
+            <li v-for="option in options" :key="option.value">
+                <button
+                    type="button"
+                    class="dropdown-item fw-dropdown-option"
+                    :class="{ 'is-selected': option.value === model }"
+                    role="menuitemradio"
+                    :aria-checked="option.value === model ? 'true' : 'false'"
+                    :disabled="option.disabled"
+                    @click="choose(option)"
+                >
+                    <span class="fw-dropdown-option-text">
+                        <span>{{ option.label }}</span>
+                        <span v-if="option.description" class="fw-dropdown-option-description">{{ option.description }}</span>
+                    </span>
+                    <FwIcon
+                        v-if="option.value === model"
+                        class="fw-dropdown-icon"
+                        name="check"
+                        size="sm"
+                    />
+                </button>
             </li>
         </ul>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { Dropdown } from 'bootstrap'
+import { computed, onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from 'vue'
 import { FwIcon } from '../FwIcon'
 
-import type { FwDropdownProps } from './FwDropdown.types'
+import type { FwDropdownOption, FwDropdownProps } from './FwDropdown.types'
 
 const props = withDefaults(defineProps<FwDropdownProps>(), {
     ariaLabel: '',
@@ -81,108 +73,57 @@ const model = defineModel<number | string | null>({ default: null })
 /** Whether the list is open; bind `v-model:open` to show it open in docs and mockups. */
 const open = defineModel<boolean>('open', { default: false })
 
-const root = useTemplateRef<HTMLDivElement>('root')
-const list = useTemplateRef<HTMLUListElement>('list')
+const control = useTemplateRef<HTMLButtonElement>('control')
 
 const autoId = useId()
 const fieldId = computed(() => props.id || `fw-dropdown-${autoId}`)
 const listId = computed(() => `${fieldId.value}-list`)
-const optionId = (index: number) => `${fieldId.value}-opt-${index}`
 
-const active = ref(-1)
-const selectedIndex = computed(() => props.options.findIndex(option => option.value === model.value))
-const selected = computed(() => props.options[selectedIndex.value])
+const selected = computed(() => props.options.find(option => option.value === model.value))
 
-/** The first enabled option from `from`, stepping by `step` and wrapping around; -1 if there is none. */
-function firstEnabled(from = 0, step = 1) {
-    const count = props.options.length
-    for (let k = 0; k < count; k++) {
-        const index = (((from + k * step) % count) + count) % count
-        if (!props.options[index].disabled) return index
-    }
-    return -1
+// Bootstrap's Dropdown owns opening, closing, outside clicks, Escape, the arrow keys and placement (Popper).
+// v-model:open follows its shown and hidden events, and drives it when the parent changes `open`.
+let dropdown: Dropdown | null = null
+
+const onShown = () => {
+    open.value = true
 }
-
-function scrollToActive() {
-    if (active.value < 0) return
-    list.value?.children[active.value]?.scrollIntoView?.({ block: 'nearest' })
-}
-
-function onOutside(event: PointerEvent) {
-    if (root.value && !root.value.contains(event.target as Node)) open.value = false
-}
-
-watch(open, (isOpen) => {
-    if (isOpen) {
-        active.value = selectedIndex.value >= 0 ? selectedIndex.value : firstEnabled()
-        document.addEventListener('pointerdown', onOutside, true)
-        nextTick(scrollToActive)
-    }
-    else {
-        document.removeEventListener('pointerdown', onOutside, true)
-    }
-}, { immediate: true })
-
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside, true))
-
-function toggle() {
-    if (!props.disabled) open.value = !open.value
-}
-
-function choose(index: number) {
-    const option = props.options[index]
-    if (!option || option.disabled) return
-    model.value = option.value
+const onHidden = () => {
     open.value = false
 }
 
-function hover(index: number) {
-    if (!props.options[index].disabled) active.value = index
+function sync(isOpen: boolean) {
+    if (!dropdown || !control.value || props.disabled) return
+    const shown = control.value.classList.contains('show')
+    if (isOpen && !shown) dropdown.show()
+    else if (!isOpen && shown) dropdown.hide()
 }
 
-function move(index: number) {
-    active.value = index
-    nextTick(scrollToActive)
-}
+onMounted(() => {
+    const element = control.value!
+    dropdown = Dropdown.getOrCreateInstance(element, { autoClose: true, offset: [0, 0] })
+    element.addEventListener('shown.bs.dropdown', onShown)
+    element.addEventListener('hidden.bs.dropdown', onHidden)
+    sync(open.value)
+})
 
-function onKey(event: KeyboardEvent) {
-    if (props.disabled) return
-    const count = props.options.length
+onBeforeUnmount(() => {
+    control.value?.removeEventListener('shown.bs.dropdown', onShown)
+    control.value?.removeEventListener('hidden.bs.dropdown', onHidden)
+    dropdown?.dispose()
+    dropdown = null
+})
 
-    switch (event.key) {
-        case 'ArrowDown':
-        case 'ArrowUp': {
-            event.preventDefault()
-            if (!open.value) {
-                open.value = true
-                return
-            }
-            if (!count) return
-            const step = event.key === 'ArrowDown' ? 1 : -1
-            move(firstEnabled(active.value + step, step))
-            break
-        }
-        case 'Home':
-        case 'End':
-            if (!open.value || !count) return
-            event.preventDefault()
-            move(event.key === 'Home' ? firstEnabled(0, 1) : firstEnabled(count - 1, -1))
-            break
-        case 'Enter':
-        case ' ':
-            event.preventDefault()
-            if (open.value && active.value >= 0) choose(active.value)
-            else open.value = true
-            break
-        case 'Escape':
-            if (!open.value) return
-            event.preventDefault()
-            open.value = false
-            break
-        case 'Tab':
-            open.value = false
-            break
-    }
+watch(open, sync)
+watch(() => props.disabled, (disabled) => {
+    if (disabled) open.value = false
+})
+
+function choose(option: FwDropdownOption) {
+    if (option.disabled) return
+    model.value = option.value
+    dropdown?.hide()
+    control.value?.focus()
 }
 </script>
 
@@ -282,23 +223,40 @@ function onKey(event: KeyboardEvent) {
     flex: none;
 }
 
-// Attached under the field: square top, rounded bottom.
+// Bootstrap's .dropdown-menu, restyled through its --bs-dropdown-* variables: attached under the field and as wide
+// as it, square top, rounded bottom. style.css loads after Bootstrap's CSS, so these rules win at equal specificity.
 .fw-dropdown-list {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 10;
+    --bs-dropdown-zindex: 10;
+    --bs-dropdown-min-width: 0;
+    --bs-dropdown-padding-x: 0;
+    --bs-dropdown-padding-y: 0;
+    --bs-dropdown-spacer: 0;
+    --bs-dropdown-bg: var(--fw-dropdown-bg);
+    --bs-dropdown-color: var(--color-text-default);
+    --bs-dropdown-border-width: 0;
+    --bs-dropdown-border-radius: 0 0 var(--radius-md) var(--radius-md);
+    --bs-dropdown-item-padding-x: var(--space-3);
+    --bs-dropdown-item-padding-y: var(--space-2-5);
+    --bs-dropdown-link-color: var(--color-text-default);
+    --bs-dropdown-link-hover-color: var(--color-text-default);
+    --bs-dropdown-link-hover-bg: var(--fw-dropdown-hover);
+    --bs-dropdown-link-active-color: var(--color-text-default);
+    --bs-dropdown-link-active-bg: var(--fw-dropdown-hover);
+    --bs-dropdown-link-disabled-color: var(--color-text-default);
+
+    width: 100%;
     max-height: var(--dropdown-menu-max-height);
-    margin: 0;
-    padding: 0 0 var(--space-3);
+    padding-bottom: var(--space-3);
     overflow-y: auto;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    background: var(--fw-dropdown-bg);
-    color: var(--color-text-default);
     font: var(--text-type-body-md);
-    list-style: none;
     box-shadow: var(--shadow-overlay);
+
+    // Flipped above the field by Popper when there is no room below.
+    &[data-popper-placement^="top"] {
+        --bs-dropdown-border-radius: var(--radius-md) var(--radius-md) 0 0;
+
+        padding: var(--space-3) 0 0;
+    }
 }
 
 .fw-dropdown-option {
@@ -306,19 +264,19 @@ function onKey(event: KeyboardEvent) {
     gap: var(--space-2);
     align-items: center;
     min-height: var(--dropdown-height);
-    padding: var(--space-2-5) var(--space-3);
+    font: inherit;
+    white-space: normal;
     cursor: pointer;
 
-    &:hover:not(.is-disabled),
-    &.is-active {
-        background: var(--fw-dropdown-hover);
+    &:focus {
+        outline: 0;
     }
 
     &.is-selected {
         font: var(--text-type-label-md);
     }
 
-    &.is-disabled {
+    &:disabled {
         opacity: var(--opacity-disabled);
         cursor: not-allowed;
     }
@@ -357,7 +315,7 @@ function onKey(event: KeyboardEvent) {
     }
 }
 
-// High contrast: the line and fills vanish, so the field gets a real border and focus and the active option an outline.
+// High contrast: the line and fills vanish, so the field gets a real border and focus and the focused option an outline.
 @media (forced-colors: active) {
     .fw-dropdown-control {
         border: 1px solid CanvasText;
@@ -386,7 +344,7 @@ function onKey(event: KeyboardEvent) {
         border: 1px solid CanvasText;
     }
 
-    .fw-dropdown-option.is-active {
+    .fw-dropdown-option:focus {
         outline: 2px solid Highlight;
         outline-offset: -2px;
     }

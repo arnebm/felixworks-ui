@@ -41,7 +41,7 @@ Every story file gets a `Themes` story (Beige and Blue wall side by side). Check
 ### Styling conventions
 
 - Styles live in the component's `<style lang="scss">` block, **unscoped**, with every class prefixed `fw-<component>` (e.g. `.fw-button-label`). Unscoped styles keep specificity low, so consumers can override them.
-- Bootstrap is the base: its Reboot is the reset, and components build on Bootstrap classes where the spec does. Restyle them through Bootstrap's CSS variables (`--bs-btn-bg`, …), not by overriding its rules.
+- Bootstrap is the base: its Reboot is the reset, and components build on Bootstrap classes where the spec does. Restyle them through Bootstrap's CSS variables (`--bs-btn-bg`, `--bs-dropdown-bg`, …), not by overriding its rules. Behaviour Bootstrap already has (dropdowns) uses its JavaScript plugin; see AGENTS.md.
 - Use the spec's tokens (`var(--color-bg-field)`, `var(--space-3)`, …) for colours, radii, spacing, font sizes and shadows, instead of hard-coded values.
 - Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
 - Check custom-drawn states (checked, selected) under `@media (forced-colors: active)`.
@@ -50,7 +50,7 @@ Every story file gets a `Themes` story (Beige and Blue wall side by side). Check
 ## Usage in an app
 
 ```jsonc
-// package.json: vue, bootstrap and @phosphor-icons/web are peer dependencies
+// package.json: vue, bootstrap, @popperjs/core and @phosphor-icons/web are peer dependencies
 "felixworks-ui": "github:arnebm/felixworks-ui#v0.5.0"
 ```
 
