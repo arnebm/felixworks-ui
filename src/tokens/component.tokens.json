@@ -1,30 +1,15 @@
 {
   "dropdown": {
-    "trigger-radius": {
+    "height": {
       "$type": "dimension",
-      "$value": "8px",
-      "$description": "Top corners of the trigger on the beige wall (the bottom edge is the underline)."
-    },
-    "trigger-radius-blue-wall": {
-      "$type": "dimension",
-      "$value": "1000px",
-      "$description": "Trigger corners on the blue wall: a pill."
-    },
-    "menu-radius": {
-      "$type": "dimension",
-      "$value": "8px",
-      "$description": "Bottom corners of the menu on the beige wall."
-    },
-    "menu-radius-blue-wall": {
-      "$type": "dimension",
-      "$value": "20px",
-      "$description": "Menu corners on the blue wall."
+      "$value": "40px",
+      "$description": "Height of the field and of each option row."
     },
     "menu-max-height": {
       "$type": "dimension",
       "$value": "400px",
-      "$description": "The menu scrolls beyond this height."
+      "$description": "The option list scrolls beyond this height."
     },
-    "$description": "Component tokens for FwDropdown. Change these to change only the dropdown."
+    "$description": "Component tokens for FwDropdown."
   }
 }
