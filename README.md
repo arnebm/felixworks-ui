@@ -1,6 +1,6 @@
 # felixworks-ui
 
-Felixworks design system for Vue 3, built on Bootstrap 5.3. This repo is the design system's source of truth; the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and follows it (see [SYNC.md](SYNC.md)). Tokens are W3C design tokens in `src/tokens/*.tokens.json`, built with Style Dictionary (`yarn tokens`).
+Felixworks design system for Vue 3, built on Bootstrap 5.3. This repo is the design system's source of truth; the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and follows it. The artifact's `tokens.json` → `meta.ref` is the `main` commit it matches (see "Changing tokens or components" in [AGENTS.md](AGENTS.md)). Tokens are W3C design tokens in `src/tokens/*.tokens.json`, built with Style Dictionary (`yarn tokens`).
 
 ## Development
 
