@@ -3,53 +3,31 @@
     "900": {
       "$type": "color",
       "$value": "#03233a",
-      "$description": "Primitive. Felixworks dark blue (--dark-blue). Do not use in components; use a semantic color token."
+      "$description": "Primitive. Felixworks dark blue. Reference a semantic token instead."
     },
     "800": {
       "$type": "color",
-      "$value": "#08273e",
-      "$description": "Primitive. Pressed option on the blue wall."
-    },
-    "700": {
-      "$type": "color",
-      "$value": "#0b3250",
-      "$description": "Primitive. Hovered option on the blue wall."
+      "$value": "#162a3f",
+      "$description": "Primitive. Field fill on the blue wall."
     },
     "600": {
       "$type": "color",
       "$value": "#2f4053",
-      "$description": "Primitive. Medium blue (--medium-blue): fields and menus on the blue wall."
-    },
-    "500": {
-      "$type": "color",
-      "$value": "#3f546d",
-      "$description": "Primitive. Hovered field on the blue wall."
-    }
-  },
-  "orange": {
-    "500": {
-      "$type": "color",
-      "$value": "#fe9a28",
-      "$description": "Primitive. Felixworks orange (--orange): accent, focus and hover marks on the beige wall, loaders."
-    },
-    "500-a30": {
-      "$type": "color",
-      "$value": "rgba(254, 154, 40, 0.3)",
-      "$description": "Primitive. Orange at 30%: the soft focus ring on the beige wall."
+      "$description": "Primitive. Medium blue: field hover on the blue wall."
     }
   },
   "cyan": {
     "400": {
       "$type": "color",
       "$value": "#4be1e1",
-      "$description": "Primitive. Felixworks cyan (--cyan): focus ring on the blue wall."
+      "$description": "Primitive. Felixworks cyan: focus line on the blue wall."
     }
   },
   "beige": {
     "50": {
       "$type": "color",
       "$value": "#f7f5f1",
-      "$description": "Primitive. Beige (--beige): the beige wall."
+      "$description": "Primitive. Beige: the beige wall, fields on a white card."
     }
   },
   "neutral": {
@@ -58,81 +36,73 @@
       "$value": "#ffffff",
       "$description": "Primitive. White."
     },
-    "100": {
-      "$type": "color",
-      "$value": "#eeeeee",
-      "$description": "Primitive. Hover grey (hardcoded #eee in the product)."
-    },
     "150": {
       "$type": "color",
       "$value": "#eaeaea",
-      "$description": "Primitive. Light grey (--grey-1): disabled option fill."
-    },
-    "200": {
-      "$type": "color",
-      "$value": "#dddddd",
-      "$description": "Primitive. Pressed grey (hardcoded #ddd in the product)."
+      "$description": "Primitive. Light grey: field hover, lighter field line."
     },
     "400": {
       "$type": "color",
       "$value": "#aeaeae",
-      "$description": "Primitive. Mid grey (--grey-2): field underline."
+      "$description": "Primitive. Mid grey: field line on the page."
     }
   },
   "slate": {
     "300": {
       "$type": "color",
       "$value": "#a4acb3",
-      "$description": "Primitive. Blue-grey (--grey-4): secondary text."
+      "$description": "Primitive. Blue-grey: placeholders."
+    },
+    "600": {
+      "$type": "color",
+      "$value": "#5d7080",
+      "$description": "Primitive. Dark blue-grey: secondary text."
     }
   },
   "space": {
     "1": {
       "$type": "dimension",
-      "$value": "4px",
-      "$description": "Gap between an icon and its label."
+      "$value": "0.25rem",
+      "$description": "Gap between an option label and its description."
     },
     "2": {
       "$type": "dimension",
-      "$value": "8px",
-      "$description": "Vertical padding of a menu option; menu padding; small gaps."
+      "$value": "0.5rem",
+      "$description": "Gap between icon and text in a field or option."
+    },
+    "2-5": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "Vertical padding of an option."
     },
     "3": {
       "$type": "dimension",
-      "$value": "12px",
-      "$description": "Padding inside a field or dropdown trigger."
+      "$value": "0.75rem",
+      "$description": "Horizontal padding of a field and an option; bottom padding of the option list."
     },
     "4": {
       "$type": "dimension",
-      "$value": "16px",
-      "$description": "Horizontal padding of a menu option; gap between fields."
+      "$value": "1rem",
+      "$description": "Gap between fields."
     },
     "8": {
       "$type": "dimension",
-      "$value": "32px",
-      "$description": "Padding of a page section or wall."
+      "$value": "2rem",
+      "$description": "Padding of a page section."
     }
   },
   "radius": {
-    "sm": {
-      "$type": "dimension",
-      "$value": "4px",
-      "$description": "Small controls, text buttons and tooltips."
-    },
     "md": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "Fields, menus and cards on the beige wall."
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": "20px",
-      "$description": "Menus on the blue wall."
-    },
-    "full": {
-      "$type": "dimension",
-      "$value": "1000px",
-      "$description": "Pills: fields and triggers on the blue wall."
+      "$description": "Top corners of a field, bottom corners of its option list, cards."
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.3,
+      "$description": "Disabled fields and options."
     }
   },
   "font": {
@@ -173,51 +143,51 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "20px",
+        "fontSize": "1.25rem",
         "fontWeight": 400,
-        "lineHeight": 1.4
+        "lineHeight": 1.2
       },
-      "$description": "Section headings (h4). In color-text-default."
+      "$description": "Section headings."
     },
     "type-body-md": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "16px",
+        "fontSize": "1rem",
         "fontWeight": 400,
-        "lineHeight": 1.5
+        "lineHeight": 1.25
       },
-      "$description": "Default text, field values and menu options."
+      "$description": "Options in a list, body text."
     },
     "type-label-md": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "16px",
+        "fontSize": "1rem",
         "fontWeight": 500,
-        "lineHeight": 1.5
+        "lineHeight": 1.25
       },
-      "$description": "Button labels and emphasised values."
+      "$description": "The chosen option, button labels."
     },
     "type-body-sm": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "14px",
+        "fontSize": "0.875rem",
         "fontWeight": 400,
-        "lineHeight": 1.5
+        "lineHeight": 1.1429
       },
-      "$description": "Secondary text, previews and table cells."
+      "$description": "Field value and placeholder, option descriptions."
     },
     "type-caption": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "12px",
+        "fontSize": "0.75rem",
         "fontWeight": 400,
-        "lineHeight": 1.5
+        "lineHeight": 1.3333
       },
-      "$description": "Captions, badges and small meta text."
+      "$description": "Captions and small meta text."
     }
   }
 }

@@ -4,97 +4,80 @@
       "page": {
         "$type": "color",
         "$value": "{blue.900}",
-        "$description": "The wall: page background behind cards and fields."
+        "$description": "The wall: page background."
+      },
+      "card": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "A card or panel on the wall."
       },
       "field": {
         "$type": "color",
-        "$value": "{blue.600}",
-        "$description": "Resting fill of a field or dropdown trigger on color-bg-page."
+        "$value": "{blue.800}",
+        "$description": "Fill of a field and its option list on color-bg-page."
       },
       "field-hover": {
         "$type": "color",
-        "$value": "{blue.500}",
-        "$description": "Field or trigger under the pointer."
+        "$value": "{blue.600}",
+        "$description": "Field under the pointer, hovered or keyboard-active option."
       },
-      "field-pressed": {
+      "field-on-card": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "Fill of a field and its option list on color-bg-card."
+      },
+      "field-hover-on-card": {
         "$type": "color",
         "$value": "{blue.600}",
-        "$description": "Field or trigger while pressed or focused by click."
-      },
-      "menu": {
-        "$type": "color",
-        "$value": "{blue.600}",
-        "$description": "Fill of a floating menu (dropdown list)."
-      },
-      "option-hover": {
-        "$type": "color",
-        "$value": "{blue.700}",
-        "$description": "Menu option under the pointer or with keyboard focus."
-      },
-      "option-pressed": {
-        "$type": "color",
-        "$value": "{blue.800}",
-        "$description": "Menu option while pressed."
-      },
-      "option-disabled": {
+        "$description": "Hover on a field and option on color-bg-card."
+      }
+    },
+    "border": {
+      "field": {
         "$type": "color",
         "$value": "{neutral.150}",
-        "$description": "Disabled menu option. The product has no blue-wall value; on the blue wall this pairs white text with light grey (fails contrast) until a designer sets one."
+        "$description": "1px bottom line of a field on color-bg-page."
+      },
+      "field-on-card": {
+        "$type": "color",
+        "$value": "{neutral.150}",
+        "$description": "1px bottom line of a field on color-bg-card."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "2px bottom line of a hovered, focused or open field. Cyan on blue-800 is 9.2:1."
       }
     },
     "text": {
       "default": {
         "$type": "color",
         "$value": "{neutral.0}",
-        "$description": "Text and icons on color-bg-field, color-bg-menu and their hover and pressed fills. 16.1:1 on white, 10.6:1 on blue-600."
+        "$description": "Field value, options and icons on every field fill. 16.1:1 on white, 14.6:1 on blue-800."
       },
-      "muted": {
+      "secondary": {
         "$type": "color",
         "$value": "{slate.300}",
-        "$description": "Secondary text such as an option description. Kept as in the product: 2.3:1 on white fails 4.5:1; 4.6:1 on blue-600 passes."
-      }
-    },
-    "border": {
-      "field": {
-        "$type": "color",
-        "$value": "{blue.600}",
-        "$description": "Underline of a resting field on the beige wall. On the blue wall fields have no visible border, so it matches the fill."
+        "$description": "Option descriptions. 5.1:1 on white, 4.7:1 on beige; 6.4:1 on blue-800."
       },
-      "focus": {
+      "placeholder": {
         "$type": "color",
-        "$value": "{cyan.400}",
-        "$description": "Underline or outline of a hovered, focused or pressed field. Orange on white is 2.1:1, below 3:1 for a meaningful mark: kept as in the product. Cyan on blue-600 is 6.7:1."
-      }
-    },
-    "icon": {
-      "accent": {
-        "$type": "color",
-        "$value": "{orange.500}",
-        "$description": "Loading spinner and other accent icons."
+        "$value": "{slate.300}",
+        "$description": "Placeholder while nothing is chosen. 2.3:1 on white (kept as in the product, never for essential text); 6.4:1 on blue-800."
       }
     }
   },
   "shadow": {
     "overlay": {
       "$type": "shadow",
-      "$value": [],
-      "$description": "Floating menu on the beige wall. The blue-wall menu has no shadow."
-    },
-    "focus-field": {
-      "$type": "shadow",
       "$value": {
-        "color": "#4be1e1",
+        "color": "rgba(0, 0, 0, 0.05)",
         "offsetX": "0px",
-        "offsetY": "0px",
-        "blur": "0px",
-        "spread": "2px"
+        "offsetY": "16px",
+        "blur": "16px",
+        "spread": "0px"
       },
-      "$description": "Keyboard focus ring of a field or trigger: soft orange on the beige wall, solid cyan on the blue wall."
-    },
-    "field-hover": {
-      "$type": "shadow",
-      "$value": [],
-      "$description": "Thickens the orange underline of a hovered field on the beige wall."
+      "$description": "Option list under a field, popovers."
     }
   },
   "$extensions": {

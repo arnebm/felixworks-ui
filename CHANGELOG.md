@@ -2,6 +2,12 @@
 
 Newest first. Each entry names the spec entry or version it implements and whether it's breaking. Rules are in `AGENTS.md` under "Changing a component" and "Releases".
 
+## Unreleased
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-02 | ds-sync round 1 | Tokens exported from the artifact. Removed: `orange.*`, `blue.500`, `blue.700`, `neutral.100`, `neutral.200`, `radius.sm`, `radius.lg`, `radius.full`, `color.bg.field-pressed`, `color.bg.menu`, `color.bg.option-*`, `color.icon.accent`, `color.text.muted`, `shadow.focus-field`, `shadow.field-hover`, `dropdown.trigger-radius*`, `dropdown.menu-radius*`. Added: `slate.600`, `space.2-5`, `opacity.disabled`, `color.bg.card`, `color.bg.field-on-card`, `color.bg.field-hover-on-card`, `color.border.field-on-card`, `color.text.secondary`, `color.text.placeholder`, `dropdown.height`. Changed: `space.*` and `text.*` font sizes in rem, line heights as ratios, `color.border.focus` dark blue on the beige wall, blue-wall field colours, `shadow.overlay` on both walls. FwDropdown must be rebuilt against these tokens before merge. | Sync PoC tokens, version 1796200142-f694 | Yes |
+
 ## 0.5.0 (2026-12-02)
 
 | Date | PR | Change | Spec | Breaking |
