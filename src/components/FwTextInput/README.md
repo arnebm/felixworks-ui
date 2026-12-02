@@ -49,7 +49,7 @@ Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSR
 - **Confirmed:** a white check on a `color-bg-success` disc at the end. Not shown while there is an error.
 - **Search:** a magnifying glass at the start; a clear button (×) at the end once there is a value. Clearing puts focus back in the field.
 - **Password:** an eye button at the end shows and hides the password (`aria-pressed`).
-- The red and green are 3:1 or more on the resting fields (white, beige, blue-800) but 2.9–3.0:1 on the hover fills. The icon and `aria-invalid` carry the meaning as well, never the colour alone.
+- The red is 3:1 or more on the resting fields (4.7:1 on white, 4.3:1 on beige, 3.1:1 on blue-800) and 3.9:1 on the beige-wall hover fill, but 2.3:1 on the blue-wall hover fill. The green is 3:1 or more on the resting fields but 2.9–3.0:1 on the hover fills. The icon and `aria-invalid` carry the meaning as well, never the colour alone.
 
 ## Keyboard and screen readers
 
