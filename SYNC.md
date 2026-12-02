@@ -2,16 +2,15 @@
 
 Felixworks-UI (`main`) is the source of truth for tokens and components. The [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the design workspace and follows it. The workflow is in [AGENTS.md](AGENTS.md) under "Changing tokens or components".
 
-Each sync adds a row, newest first.
-
-- **Design → code:** the row is added in the `ds-sync` PR. The commit is the last `main` commit the designer's change was based on.
-- **Code → design:** the row is added once the designer has applied the change to the artifact. The commit is the merged `main` commit that the artifact now matches.
-
-To find what the artifact still needs, diff `main` against the commit of the newest row:
+**This log is no longer kept.** Since 2026-12-02 the sync record lives in the artifact: `tokens.json` → `meta.ref` is the `main` commit the artifact matches. To see what the artifact still needs:
 
 ```sh
-git diff <commit> main -- src/tokens/*.tokens.json src/components
+git diff <meta.ref> main -- src/tokens src/components
 ```
+
+Design → code changes are traced through the `CHANGELOG.md` rows, which name the artifact version.
+
+## History
 
 | Date | Direction | Commit | Artifact version | PR | Notes |
 | --- | --- | --- | --- | --- | --- |

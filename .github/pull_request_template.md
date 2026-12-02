@@ -16,4 +16,4 @@
 - [ ] `yarn tokens` run after changing a `*.tokens.json` file (CI fails on drift)
 - [ ] Stories and tests updated, checked on both walls
 - [ ] `CHANGELOG.md` entry
-- [ ] `SYNC.md` row added (design → code: before merge; code → design: after the designer has updated the artifact)
+- [ ] Design → code: the `CHANGELOG.md` row names the artifact version

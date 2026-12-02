@@ -30,7 +30,7 @@ CI runs all of these. Before you say the work is done, run lint:check, stylelint
 | --- | --- | --- |
 | Tokens, components, Storybook: **the source of truth** | this repo, `main` | Design and Frontend |
 | Design workspace: visuals, guidelines, explorations | [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) (Claude artifact), kept in sync with `main` | Design |
-| Sync log | [SYNC.md](SYNC.md) | Whoever syncs |
+| Sync record | `meta.ref` in the artifact's `tokens.json`: the `main` commit the artifact matches | Design |
 | Usage rules in the app | `DESIGN_SYSTEM.md` in Felixworks-Frontend | Frontend |
 
 - Components are **rebuilt from the artifact**, never copied from it. The artifact's `.vue` files and `bundle.css` are a reference for the API and the look. The build follows this repo's rules: lint, types, accessibility, tests.
@@ -74,14 +74,19 @@ Changes go both ways, always through a pull request on this repo labelled `ds-sy
 
 1. The designer changes the artifact and exports the changed `*.tokens.json` files and component spec.
 2. A `ds-sync` PR brings them into this repo, opened by the designer or a developer. For a component, a developer rebuilds the change: stories, tests, README ("built from" version), `CHANGELOG.md`.
-3. Add a row to `SYNC.md` in the PR. A developer reviews; the designer checks the result in Storybook.
-4. Merge, then release (see below).
+3. A developer reviews; the designer checks the result in Storybook.
+4. Merge, then release (see below). The designer sets the artifact's `meta.ref` to the merged commit.
 
 **Code → design**
 
 1. A developer changes tokens or a component in a `ds-sync` PR, with stories, tests and a `CHANGELOG.md` entry as usual.
-2. After merge, the designer applies the diff since the last `SYNC.md` commit to the artifact (see the command in `SYNC.md`).
-3. When the artifact matches, add a `SYNC.md` row with the merged commit.
+2. After merge, the designer applies what the artifact is missing and sets its `meta.ref` to the commit applied. No PR on this repo:
+
+   ```sh
+   git diff <meta.ref> main -- src/tokens src/components
+   ```
+
+   Several merged PRs are applied together; use the `main` commit you diffed against, not a later one.
 
 **Conflicts:** when both sides changed the same token or component, `main` wins. The side that syncs second starts from `main` and redoes its change on top.
 
