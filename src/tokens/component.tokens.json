@@ -11,5 +11,13 @@
       "$description": "The option list scrolls beyond this height."
     },
     "$description": "Component tokens for FwDropdown."
+  },
+  "input": {
+    "height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Height of the field."
+    },
+    "$description": "Component tokens for FwTextInput."
   }
 }

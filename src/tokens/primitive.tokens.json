@@ -59,6 +59,20 @@
       "$description": "Primitive. Dark blue-grey: secondary text."
     }
   },
+  "red": {
+    "500": {
+      "$type": "color",
+      "$value": "#eb564f",
+      "$description": "Primitive. Felixworks red: errors."
+    }
+  },
+  "green": {
+    "600": {
+      "$type": "color",
+      "$value": "#529758",
+      "$description": "Primitive. Felixworks dark green: confirmed values."
+    }
+  },
   "space": {
     "1": {
       "$type": "dimension",
@@ -178,6 +192,16 @@
         "lineHeight": 1.1429
       },
       "$description": "Field value and placeholder, option descriptions."
+    },
+    "type-label-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "lineHeight": 1.1429
+      },
+      "$description": "Field labels."
     },
     "type-caption": {
       "$type": "typography",

@@ -70,6 +70,15 @@ describe('FwDropdown', () => {
         expect(items(wrapper)[2].attributes('disabled')).toBeDefined()
     })
 
+    it('names the field by its label followed by its value', async () => {
+        const wrapper = render()
+
+        expect(field(wrapper).attributes('aria-labelledby')).toBe('own own-value')
+        expect(wrapper.find('#own-value').text()).toBe('Selecteer')
+        await wrapper.setProps({ modelValue: 'agency' })
+        expect(wrapper.find('#own-value').text()).toBe('Uitzendbureau voert uren in')
+    })
+
     it('labels the list by the field when there is no aria-label', () => {
         const wrapper = render({ ariaLabel: undefined })
 
