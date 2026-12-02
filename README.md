@@ -80,4 +80,4 @@ Load the Phosphor weights the components use: `@phosphor-icons/web/regular`, `/b
 
 ### Font
 
-The library uses Basier Circle (400, 500, 600) but doesn't ship it, so the app loads it. Without it, components fall back to the system font.
+The library ships Basier Circle (400, 500, 600) in `style.css`, inlined as woff2. The app doesn't load its own copy. The `@font-face` rules are generated from the spec's `tokens.json` (`type.fonts`) by `yarn tokens`; the files live in `src/fonts/`.

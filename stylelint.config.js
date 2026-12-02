@@ -1,6 +1,6 @@
 /** @type {import('stylelint').Config} */
 export default {
-    ignoreFiles: ['src/tokens/_css-variables.scss', 'dist/**', 'storybook-static/**'],
+    ignoreFiles: ['src/tokens/_css-variables.scss', 'src/tokens/_font-faces.scss', 'dist/**', 'storybook-static/**'],
     plugins: [
         '@stylistic/stylelint-plugin',
     ],

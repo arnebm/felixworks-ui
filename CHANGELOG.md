@@ -2,6 +2,12 @@
 
 Newest first. Each entry names the spec entry or version it implements and whether it's breaking. Rules are in `AGENTS.md` under "Changing a component" and "Releases".
 
+## 0.4.0 (2026-12-02)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-02 | CLAUD-76 | Ships Basier Circle (400, 500, 600) in `style.css`. The `@font-face` rules are generated from `type.fonts` in `tokens.json` (`yarn tokens`). Apps remove their own Basier Circle `@font-face`. | Sync PoC tokens.json, version 1796136560-3804 | No |
+
 ## 0.3.0 (2026-12-01)
 
 | Date | PR | Change | Spec | Breaking |

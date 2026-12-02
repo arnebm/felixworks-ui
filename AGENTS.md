@@ -20,7 +20,7 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Tokens from the spec | Replace `src/tokens/tokens.json` with the spec's, then `yarn tokens` |
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
 
-`src/tokens/_css-variables.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand.
+`src/tokens/_css-variables.scss`, `src/tokens/_font-faces.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand.
 
 CI runs all of these. Before you say the work is done, run lint:check, stylelint, type-check, the tests and the library build, and all of them must pass.
 
