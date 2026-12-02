@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Felixworks UI
 
-The production build of the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D). The design system in Claude is the spec for tokens and components. Each component here is rebuilt from the spec to this library's rules, and Storybook shows it in every variant and state.
+The source of truth for the Felixworks design system. The [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and is kept in sync with this repo. Storybook shows every component in every variant and state.
 
 Use the wall toolbar to switch between the Beige wall (`light`) and the Blue wall (`dark`).
 
@@ -13,11 +13,13 @@ Use the wall toolbar to switch between the Beige wall (`light`) and the Blue wal
 | Path | Contents |
 | --- | --- |
 | `src/tokens/_index.scss` | Sass entry: breakpoint mixins and functions, no CSS output. `@use 'felixworks-ui/tokens' as *` |
+| `src/tokens/*.tokens.json` | W3C design tokens: primitives, one file per wall, component tokens. Built by `yarn tokens` |
 | `src/tokens/_css-variables.scss` | CSS custom properties, shipped in `felixworks-ui/style.css` (CLAUD-76) |
 | `src/tokens/index.ts` | Tokens for script code, such as chart palettes |
 | `src/components/` | One folder per `Fw*` component, with its stories, tests and README |
 | `src/index.ts` | Public entry: `import { … } from 'felixworks-ui'` |
 | `CHANGELOG.md` | Version history |
+| `SYNC.md` | Design system sync log |
 
 ## Rules
 

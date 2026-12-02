@@ -1,0 +1,108 @@
+{
+  "color": {
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "The wall: page background behind cards and fields."
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Resting fill of a field or dropdown trigger on color-bg-page."
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "Field or trigger under the pointer."
+      },
+      "field-pressed": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Field or trigger while pressed or focused by click."
+      },
+      "menu": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Fill of a floating menu (dropdown list)."
+      },
+      "option-hover": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "Menu option under the pointer or with keyboard focus."
+      },
+      "option-pressed": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "Menu option while pressed."
+      },
+      "option-disabled": {
+        "$type": "color",
+        "$value": "{neutral.150}",
+        "$description": "Disabled menu option. The product has no blue-wall value; on the blue wall this pairs white text with light grey (fails contrast) until a designer sets one."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "Text and icons on color-bg-field, color-bg-menu and their hover and pressed fills. 16.1:1 on white, 10.6:1 on blue-600."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{slate.300}",
+        "$description": "Secondary text such as an option description. Kept as in the product: 2.3:1 on white fails 4.5:1; 4.6:1 on blue-600 passes."
+      }
+    },
+    "border": {
+      "field": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Underline of a resting field on the beige wall. On the blue wall fields have no visible border, so it matches the fill."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "Underline or outline of a hovered, focused or pressed field. Orange on white is 2.1:1, below 3:1 for a meaningful mark: kept as in the product. Cyan on blue-600 is 6.7:1."
+      }
+    },
+    "icon": {
+      "accent": {
+        "$type": "color",
+        "$value": "{orange.500}",
+        "$description": "Loading spinner and other accent icons."
+      }
+    }
+  },
+  "shadow": {
+    "overlay": {
+      "$type": "shadow",
+      "$value": [],
+      "$description": "Floating menu on the beige wall. The blue-wall menu has no shadow."
+    },
+    "focus-field": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#4be1e1",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "2px"
+      },
+      "$description": "Keyboard focus ring of a field or trigger: soft orange on the beige wall, solid cyan on the blue wall."
+    },
+    "field-hover": {
+      "$type": "shadow",
+      "$value": [],
+      "$description": "Thickens the orange underline of a hovered field on the beige wall."
+    }
+  },
+  "$extensions": {
+    "felixworks": {
+      "theme": {
+        "id": "dark",
+        "name": "Blue wall"
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "blue": {
+    "900": {
+      "$type": "color",
+      "$value": "#03233a",
+      "$description": "Primitive. Felixworks dark blue (--dark-blue). Do not use in components; use a semantic color token."
+    },
+    "800": {
+      "$type": "color",
+      "$value": "#08273e",
+      "$description": "Primitive. Pressed option on the blue wall."
+    },
+    "700": {
+      "$type": "color",
+      "$value": "#0b3250",
+      "$description": "Primitive. Hovered option on the blue wall."
+    },
+    "600": {
+      "$type": "color",
+      "$value": "#2f4053",
+      "$description": "Primitive. Medium blue (--medium-blue): fields and menus on the blue wall."
+    },
+    "500": {
+      "$type": "color",
+      "$value": "#3f546d",
+      "$description": "Primitive. Hovered field on the blue wall."
+    }
+  },
+  "orange": {
+    "500": {
+      "$type": "color",
+      "$value": "#fe9a28",
+      "$description": "Primitive. Felixworks orange (--orange): accent, focus and hover marks on the beige wall, loaders."
+    },
+    "500-a30": {
+      "$type": "color",
+      "$value": "rgba(254, 154, 40, 0.3)",
+      "$description": "Primitive. Orange at 30%: the soft focus ring on the beige wall."
+    }
+  },
+  "cyan": {
+    "400": {
+      "$type": "color",
+      "$value": "#4be1e1",
+      "$description": "Primitive. Felixworks cyan (--cyan): focus ring on the blue wall."
+    }
+  },
+  "beige": {
+    "50": {
+      "$type": "color",
+      "$value": "#f7f5f1",
+      "$description": "Primitive. Beige (--beige): the beige wall."
+    }
+  },
+  "neutral": {
+    "0": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Primitive. White."
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#eeeeee",
+      "$description": "Primitive. Hover grey (hardcoded #eee in the product)."
+    },
+    "150": {
+      "$type": "color",
+      "$value": "#eaeaea",
+      "$description": "Primitive. Light grey (--grey-1): disabled option fill."
+    },
+    "200": {
+      "$type": "color",
+      "$value": "#dddddd",
+      "$description": "Primitive. Pressed grey (hardcoded #ddd in the product)."
+    },
+    "400": {
+      "$type": "color",
+      "$value": "#aeaeae",
+      "$description": "Primitive. Mid grey (--grey-2): field underline."
+    }
+  },
+  "slate": {
+    "300": {
+      "$type": "color",
+      "$value": "#a4acb3",
+      "$description": "Primitive. Blue-grey (--grey-4): secondary text."
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Gap between an icon and its label."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Vertical padding of a menu option; menu padding; small gaps."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Padding inside a field or dropdown trigger."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Horizontal padding of a menu option; gap between fields."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Padding of a page section or wall."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Small controls, text buttons and tooltips."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Fields, menus and cards on the beige wall."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Menus on the blue wall."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "1000px",
+      "$description": "Pills: fields and triggers on the blue wall."
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Basier Circle",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "felixworks": {
+          "fontFaces": [
+            {
+              "file": "fonts/basiercircle-regular-webfont.woff2",
+              "weight": 400,
+              "style": "normal"
+            },
+            {
+              "file": "fonts/basiercircle-medium-webfont.woff2",
+              "weight": 500,
+              "style": "normal"
+            },
+            {
+              "file": "fonts/basiercircle-semibold-webfont.woff2",
+              "weight": 600,
+              "style": "normal"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "text": {
+    "type-heading-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "20px",
+        "fontWeight": 400,
+        "lineHeight": 1.4
+      },
+      "$description": "Section headings (h4). In color-text-default."
+    },
+    "type-body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "$description": "Default text, field values and menu options."
+    },
+    "type-label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "16px",
+        "fontWeight": 500,
+        "lineHeight": 1.5
+      },
+      "$description": "Button labels and emphasised values."
+    },
+    "type-body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "$description": "Secondary text, previews and table cells."
+    },
+    "type-caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "12px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "$description": "Captions, badges and small meta text."
+    }
+  }
+}

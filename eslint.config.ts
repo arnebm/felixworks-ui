@@ -14,7 +14,7 @@ export default [
         'storybook-static/**',
         'coverage/**',
         'src/tokens/index.ts',
-        'src/tokens/tokens.json',
+        'src/tokens/*.tokens.json',
         'src/components/FwIcon/phosphor-icons.ts',
         '*.cjs',
         '*.yaml',

@@ -2,6 +2,12 @@
 
 Newest first. Each entry names the spec entry or version it implements and whether it's breaking. Rules are in `AGENTS.md` under "Changing a component" and "Releases".
 
+## 0.5.0 (2026-12-02)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-02 | CLAUD-89 | Tokens are W3C design tokens (DTCG) in `src/tokens/*.tokens.json` (primitive, one file per wall, component), built with Style Dictionary by `yarn tokens`. The generated CSS has the same properties and values. In the script export, `tokens.spacing` is now `tokens.space`. Felixworks-UI is now the source of truth, with `SYNC.md` and a two-way `ds-sync` workflow. CI fails when generated token files are out of date. | — | No |
+
 ## 0.4.0 (2026-12-02)
 
 | Date | PR | Change | Spec | Breaking |

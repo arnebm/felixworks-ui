@@ -1,6 +1,6 @@
 # felixworks-ui
 
-Felixworks design system for Vue 3, built on Bootstrap 5.3. The spec is the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude; this library is its production build.
+Felixworks design system for Vue 3, built on Bootstrap 5.3. This repo is the design system's source of truth; the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and follows it (see [SYNC.md](SYNC.md)). Tokens are W3C design tokens in `src/tokens/*.tokens.json`, built with Style Dictionary (`yarn tokens`).
 
 ## Development
 
@@ -51,7 +51,7 @@ Every story file gets a `Themes` story (Beige and Blue wall side by side). Check
 
 ```jsonc
 // package.json: vue, bootstrap and @phosphor-icons/web are peer dependencies
-"felixworks-ui": "github:arnebm/felixworks-ui#v0.1.0"
+"felixworks-ui": "github:arnebm/felixworks-ui#v0.5.0"
 ```
 
 ```ts
@@ -80,4 +80,4 @@ Load the Phosphor weights the components use: `@phosphor-icons/web/regular`, `/b
 
 ### Font
 
-The library ships Basier Circle (400, 500, 600) in `style.css`, inlined as woff2. The app doesn't load its own copy. The `@font-face` rules are generated from the spec's `tokens.json` (`type.fonts`) by `yarn tokens`; the files live in `src/fonts/`.
+The library ships Basier Circle (400, 500, 600) in `style.css`, inlined as woff2. The app doesn't load its own copy. The `@font-face` rules are generated from `font.sans` in `primitive.tokens.json` by `yarn tokens`; the files live in `src/fonts/`.

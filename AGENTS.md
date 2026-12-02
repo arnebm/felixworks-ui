@@ -1,6 +1,6 @@
 # Agent guide: Felixworks UI
 
-A Vue 3 component library (Vite library mode, TypeScript, SCSS, Storybook, Vitest) built on Bootstrap 5.3. Components are prefixed `Fw`. It is the production build of the [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude, and Felixworks-Frontend installs it as a git dependency on a release tag.
+A Vue 3 component library (Vite library mode, TypeScript, SCSS, Storybook, Vitest) built on Bootstrap 5.3. Components are prefixed `Fw`. It is the source of truth for the Felixworks design system: the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and is kept in sync with this repo. Felixworks-Frontend installs it as a git dependency on a release tag.
 
 **Read [README.md](README.md) first.** Its "Adding a component" and "Styling conventions" sections are mandatory rules, not suggestions. This file adds the spec workflow and the agent workflow on top of them.
 
@@ -17,10 +17,10 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Unit tests | `yarn vitest run` (`yarn test:unit` starts watch mode, so don't use it in a script) |
 | Library build | `yarn build-only` |
 | Storybook build | `yarn build-storybook` |
-| Tokens from the spec | Replace `src/tokens/tokens.json` with the spec's, then `yarn tokens` |
+| Token build | `yarn tokens` (Style Dictionary, after changing a `src/tokens/*.tokens.json` file) |
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
 
-`src/tokens/_css-variables.scss`, `src/tokens/_font-faces.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand.
+`src/tokens/_css-variables.scss`, `src/tokens/_font-faces.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
 
 CI runs all of these. Before you say the work is done, run lint:check, stylelint, type-check, the tests and the library build, and all of them must pass.
 
@@ -28,14 +28,27 @@ CI runs all of these. Before you say the work is done, run lint:check, stylelint
 
 | Layer | Location | Owner |
 | --- | --- | --- |
-| Spec: tokens, component APIs, visuals, guidelines | [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) (Claude artifact) | Design (Mika) |
-| Production tokens + components, Storybook | this repo | Frontend |
+| Tokens, components, Storybook: **the source of truth** | this repo, `main` | Design and Frontend |
+| Design workspace: visuals, guidelines, explorations | [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) (Claude artifact), kept in sync with `main` | Design |
+| Sync log | [SYNC.md](SYNC.md) | Whoever syncs |
 | Usage rules in the app | `DESIGN_SYSTEM.md` in Felixworks-Frontend | Frontend |
 
-- Components are **rebuilt from the spec**, never copied from the artifact. The spec's `.vue` files and `bundle.css` are a reference for the API and the look. The build follows this repo's rules: lint, types, accessibility, tests.
-- The spec is not final. When it lacks something (a state, a variant, a prop), ask design to add it to the spec. Don't invent it in code.
+- Components are **rebuilt from the artifact**, never copied from it. The artifact's `.vue` files and `bundle.css` are a reference for the API and the look. The build follows this repo's rules: lint, types, accessibility, tests.
 - The artifact's domain components (`FwHoursTable`, `FwWorkplacePlanning`, `FwEventDetails` and similar) are **reference designs**, not library components. Apps build them from library components.
-- To read the spec, open `project/README.md` and `project/components/<Name>/` in the artifact.
+- To read the artifact, open `project/README.md` and `project/components/<Name>/`.
+
+## Tokens
+
+Tokens are W3C design tokens (DTCG format: `$value`, `$type`, `$description`, aliases like `{blue.900}`) in `src/tokens/`, built with Style Dictionary by `yarn tokens` ([scripts/build-tokens.ts](scripts/build-tokens.ts)):
+
+| File | Contents |
+| --- | --- |
+| `primitive.tokens.json` | Primitives and plain tokens: colours (`blue.900`), `space`, `radius`, `font`, `text` (typography) |
+| `theme.light.tokens.json` | Semantic tokens for the Beige wall (`color.bg.field`, `shadow.overlay`). Default theme. |
+| `theme.dark.tokens.json` | The same tokens for the Blue wall. The build fails if a theme file misses a token. |
+| `component.tokens.json` | Component tokens (`dropdown.*`) |
+
+The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-field`. Colour and dimension values are CSS strings. Font files are listed on `font.sans` under `$extensions.felixworks.fontFaces`.
 
 ## Building a component from the spec
 
@@ -53,16 +66,26 @@ CI runs all of these. Before you say the work is done, run lint:check, stylelint
 8. **Changelog:** add a `CHANGELOG.md` entry that names the spec version it implements.
 9. Where the build has to differ from the spec (accessibility, a technical constraint), note it under "Differences from the spec" in the README and in the PR, and ask design to update the spec.
 
-## Changing a component
+## Changing tokens or components
 
-A change starts in the spec, never in code.
+Changes go both ways, always through a pull request on this repo labelled `ds-sync` (the PR template has a section for it). `main` is the reference; the artifact catches up.
 
-1. Design changes the spec in the artifact and adds a changelog entry there: date, component, what changed, breaking or not, and a Jira key.
-2. Jira ticket "DS change: Fw<Name>: <change>" under the design system epic, linking the changelog entry. A change requested from code (a missing state, a bug in the spec) goes to design first as a Jira ticket.
-3. Rebuild the change here, update the stories and tests, and bump the "built from" version in the component's README.
-4. Design reviews the change in Storybook before merge.
-5. `CHANGELOG.md` entry, then a release (see below).
-6. Breaking changes (a removed or renamed prop, token or event) are a major version. Felixworks-Frontend migrates every usage in the PR that bumps the tag.
+**Design → code**
+
+1. The designer changes the artifact and exports the changed `*.tokens.json` files and component spec.
+2. A `ds-sync` PR brings them into this repo, opened by the designer or a developer. For a component, a developer rebuilds the change: stories, tests, README ("built from" version), `CHANGELOG.md`.
+3. Add a row to `SYNC.md` in the PR. A developer reviews; the designer checks the result in Storybook.
+4. Merge, then release (see below).
+
+**Code → design**
+
+1. A developer changes tokens or a component in a `ds-sync` PR, with stories, tests and a `CHANGELOG.md` entry as usual.
+2. After merge, the designer applies the diff since the last `SYNC.md` commit to the artifact (see the command in `SYNC.md`).
+3. When the artifact matches, add a `SYNC.md` row with the merged commit.
+
+**Conflicts:** when both sides changed the same token or component, `main` wins. The side that syncs second starts from `main` and redoes its change on top.
+
+**Breaking changes** (a removed or renamed prop, token or event) are a major version. Felixworks-Frontend migrates every usage in the PR that bumps the tag.
 
 ## Releases
 
@@ -73,7 +96,7 @@ A change starts in the spec, never in code.
 ## Rules that are easy to miss
 
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`) and override them through Bootstrap's CSS variables (`--bs-btn-*`). Never import Bootstrap's JS: components own their behaviour.
-- **Tokens only.** Use the spec's tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names are the spec's, with no prefix. Reference semantic tokens (`color-{property}-{role}-{state}`) and component tokens (`{component}-{part}-{property}-{context}`), never primitives (`blue-900`). A missing token is a spec change: ask design, don't hard-code it. Opacity values and 1px borders are fine to hard-code.
+- **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{state}`) and component tokens (`{component}-{part}-{property}-{context}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Opacity values and 1px borders are fine to hard-code.
 - **Walls:** the Beige wall (`light`) and the Blue wall (`dark`) from the spec, set with `data-theme="light|dark"` on any element. The Beige wall is the default on `:root`. Where a component looks different per wall beyond its colour tokens, declare its own switch variables on `:root, [data-theme="light"]` and `[data-theme="dark"]` (see FwDropdown). Components never check the theme; tokens change per theme. Stories show both themes side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.
