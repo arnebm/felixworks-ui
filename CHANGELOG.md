@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | ds-sync | Token changed: `red.500` is `#cf4039` (was `#eb564f`), so `color-border-error` and `color-icon-error` are darker on both walls. Contrast notes on those tokens updated. | — (code → design) | No |
 | 2026-12-02 | ds-sync | New: FwTextInput, a single-line text field with a label in the FwDropdown look. Types text, email, number, search (magnifying glass and clear button), password (show toggle), tel, date and time; states required, disabled, `error` (red line, warning icon, `aria-invalid`) and `confirmed` (green check). Validation stays in the app. Other attributes go to the `<input>`. | Sync PoC FwTextInput, version 1796203523-226b | No |
 | 2026-12-02 | ds-sync | FwDropdown's field is named by its label followed by its value (`aria-labelledby` on the field and its value), so screen readers hear the chosen option. README: up to about 15 options, a name is required, `v-model:open` caveat, multi-select note removed. | Sync PoC FwDropdown, version 1796203523-226b | No |
 | 2026-12-02 | ds-sync | Tokens added: `red.500`, `green.600`, `color.border.error`, `color.icon.error`, `color.bg.success`, `color.icon.on-success` (same on both walls), `text.type-label-sm`, `input.height`. | Sync PoC tokens, version 1796203523-226b | No |

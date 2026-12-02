@@ -56,7 +56,7 @@
       "error": {
         "$type": "color",
         "$value": "{red.500}",
-        "$description": "2px bottom line of a field with an error. 3.5:1 on white, 3.2:1 on beige, 4.2:1 on blue-800; just under 3:1 on the hover fills."
+        "$description": "2px bottom line of a field with an error. 4.7:1 on white, 4.3:1 on beige, 3.9:1 on the beige-wall hover fill; 3.1:1 on blue-800, 3.4:1 on blue-900, 2.3:1 on the blue-wall hover fill (blue-600)."
       }
     },
     "text": {

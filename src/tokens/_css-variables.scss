@@ -10,7 +10,7 @@
   --neutral-400: #aeaeae; /* Primitive. Mid grey: field line on the page. */
   --slate-300: #a4acb3; /* Primitive. Blue-grey: placeholders. */
   --slate-600: #5d7080; /* Primitive. Dark blue-grey: secondary text. */
-  --red-500: #eb564f; /* Primitive. Felixworks red: errors. */
+  --red-500: #cf4039; /* Primitive. Felixworks red: errors. */
   --green-600: #529758; /* Primitive. Felixworks dark green: confirmed values. */
   --space-1: 0.25rem; /* Gap between an option label and its description. */
   --space-2: 0.5rem; /* Gap between icon and text in a field or option. */
@@ -42,7 +42,7 @@
   --color-border-field: var(--neutral-400); /* 1px bottom line of a field on color-bg-page. */
   --color-border-field-on-card: var(--neutral-150); /* 1px bottom line of a field on color-bg-card. */
   --color-border-focus: var(--blue-900); /* 2px bottom line of a hovered, focused or open field. Cyan on blue-800 is 9.2:1. */
-  --color-border-error: var(--red-500); /* 2px bottom line of a field with an error. 3.5:1 on white, 3.2:1 on beige, 4.2:1 on blue-800; just under 3:1 on the hover fills. */
+  --color-border-error: var(--red-500); /* 2px bottom line of a field with an error. 4.7:1 on white, 4.3:1 on beige, 3.9:1 on the beige-wall hover fill; 3.1:1 on blue-800, 3.4:1 on blue-900, 2.3:1 on the blue-wall hover fill (blue-600). */
   --color-text-default: var(--blue-900); /* Field value, options and icons on every field fill. 16.1:1 on white, 14.6:1 on blue-800. */
   --color-text-secondary: var(--slate-600); /* Option descriptions. 5.1:1 on white, 4.7:1 on beige; 6.4:1 on blue-800. */
   --color-text-placeholder: var(--slate-300); /* Placeholder while nothing is chosen. 2.3:1 on white (kept as in the product, never for essential text); 6.4:1 on blue-800. */
@@ -61,7 +61,7 @@
   --color-border-field: var(--neutral-150); /* 1px bottom line of a field on color-bg-page. */
   --color-border-field-on-card: var(--neutral-150); /* 1px bottom line of a field on color-bg-card. */
   --color-border-focus: var(--cyan-400); /* 2px bottom line of a hovered, focused or open field. Cyan on blue-800 is 9.2:1. */
-  --color-border-error: var(--red-500); /* 2px bottom line of a field with an error. 3.5:1 on white, 3.2:1 on beige, 4.2:1 on blue-800; just under 3:1 on the hover fills. */
+  --color-border-error: var(--red-500); /* 2px bottom line of a field with an error. 4.7:1 on white, 4.3:1 on beige, 3.9:1 on the beige-wall hover fill; 3.1:1 on blue-800, 3.4:1 on blue-900, 2.3:1 on the blue-wall hover fill (blue-600). */
   --color-text-default: var(--neutral-0); /* Field value, options and icons on every field fill. 16.1:1 on white, 14.6:1 on blue-800. */
   --color-text-secondary: var(--slate-300); /* Option descriptions. 5.1:1 on white, 4.7:1 on beige; 6.4:1 on blue-800. */
   --color-text-placeholder: var(--slate-300); /* Placeholder while nothing is chosen. 2.3:1 on white (kept as in the product, never for essential text); 6.4:1 on blue-800. */
