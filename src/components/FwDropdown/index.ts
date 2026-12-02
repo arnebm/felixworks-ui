@@ -1,2 +1,2 @@
 export { default as FwDropdown } from './FwDropdown.vue'
-export type { FwDropdownProps, RadioOption } from './FwDropdown.types'
+export type { FwDropdownOption, FwDropdownProps } from './FwDropdown.types'

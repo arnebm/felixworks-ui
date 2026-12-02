@@ -1,16 +1,15 @@
-import { onMounted, reactive, useTemplateRef } from 'vue'
+import { reactive } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwDropdown from './FwDropdown.vue'
 
-import type { RadioOption } from './FwDropdown.types'
+import type { FwDropdownOption } from './FwDropdown.types'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-const locations: RadioOption[] = [
-    { id: 1, label: 'Amsterdam Centrum', value: 'ams-centrum' },
-    { id: 2, label: 'Amsterdam Zuid', value: 'ams-zuid', description: '(2 diensten open)' },
-    { id: 3, label: 'Rotterdam', value: 'rotterdam' },
-    { id: 4, label: 'Utrecht', value: 'utrecht', disabled: true },
-    { id: 5, label: 'Den Haag', value: 'den-haag' },
+const ownership: FwDropdownOption[] = [
+    { value: 'client', label: 'Klant voert uren in' },
+    { value: 'agency', label: 'Uitzendbureau voert uren in', description: 'De klant keurt de uren goed of af.' },
+    { value: 'first', label: 'Wie het eerst komt, het eerst maalt' },
+    { value: 'none', label: 'Niemand', disabled: true },
 ]
 
 const meta = {
@@ -18,20 +17,25 @@ const meta = {
     component: FwDropdown,
     tags: ['autodocs'],
     args: {
-        options: locations,
+        options: ownership,
         modelValue: null,
-        placeholder: 'Kies een locatie',
-        loadingLabel: 'Laden',
+        open: false,
+        placeholder: 'Selecteer',
+        ariaLabel: 'Eigenaarschap urenregistratie',
     },
     render: args => ({
         components: { FwDropdown },
         setup: () => {
             const [, updateArgs] = useArgs()
-            return { args, update: (value: RadioOption | null) => updateArgs({ modelValue: value }) }
+            return {
+                args,
+                updateValue: (modelValue: number | string | null) => updateArgs({ modelValue }),
+                updateOpen: (open: boolean) => updateArgs({ open }),
+            }
         },
         template: `
-            <div style="width: 320px; padding-bottom: 260px;">
-                <FwDropdown v-bind="args" @update:model-value="update" />
+            <div style="width: 300px; padding-bottom: 240px;">
+                <FwDropdown v-bind="args" @update:model-value="updateValue" @update:open="updateOpen" />
             </div>
         `,
     }),
@@ -43,82 +47,44 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Selected: Story = {
-    args: { modelValue: locations[1] },
+    args: { modelValue: 'client' },
 }
 
 export const Open: Story = {
-    args: { modelValue: locations[1] },
+    args: { modelValue: 'agency', open: true },
+}
+
+export const OnCard: Story = {
+    args: { surface: 'card' },
     render: args => ({
         components: { FwDropdown },
-        setup: () => {
-            const dropdown = useTemplateRef<InstanceType<typeof FwDropdown>>('dropdown')
-            onMounted(() => dropdown.value?.open())
-            return { args }
-        },
+        setup: () => ({ args, state: reactive({ value: null as number | string | null, open: false }) }),
         template: `
-            <div style="width: 320px; padding-bottom: 260px;">
-                <FwDropdown ref="dropdown" v-bind="args" />
+            <div style="width: 300px; padding: var(--space-4); padding-bottom: 240px; border-radius: var(--radius-md); background: var(--color-bg-card);">
+                <FwDropdown v-bind="args" v-model="state.value" v-model:open="state.open" />
             </div>
         `,
     }),
-}
-
-export const Loading: Story = {
-    args: { options: [], loading: true, placeholder: 'Locaties laden' },
-}
-
-export const LoadingMore: Story = {
-    args: { loading: true },
 }
 
 export const Disabled: Story = {
-    args: { disabled: true, modelValue: locations[0] },
-}
-
-export const BeigeOnCard: Story = {
-    args: { beige: true },
-    render: args => ({
-        components: { FwDropdown },
-        setup: () => ({ args, selected: reactive({ value: null as RadioOption | null }) }),
-        template: `
-            <div style="width: 352px; padding: var(--space-4); padding-bottom: 260px; border-radius: var(--radius-md); background: var(--color-bg-menu);">
-                <FwDropdown v-bind="args" v-model="selected.value" />
-            </div>
-        `,
-    }),
+    args: { disabled: true, modelValue: 'client' },
 }
 
 export const LongList: Story = {
     args: {
-        options: Array.from({ length: 24 }, (_, index) => ({ id: index + 1, label: `Werkplek ${index + 1}`, value: index + 1 })),
+        options: Array.from({ length: 24 }, (_, index) => ({ value: index + 1, label: `Werkplek ${index + 1}` })),
+        modelValue: 18,
+        open: true,
         placeholder: 'Kies een werkplek',
+        ariaLabel: 'Werkplek',
     },
     render: args => ({
         components: { FwDropdown },
-        setup: () => {
-            const dropdown = useTemplateRef<InstanceType<typeof FwDropdown>>('dropdown')
-            onMounted(() => dropdown.value?.open())
-            return { args }
-        },
+        setup: () => ({ args }),
         template: `
-            <div style="width: 320px; padding-bottom: 440px;">
-                <FwDropdown ref="dropdown" v-bind="args" />
-            </div>
-        `,
-    }),
-}
-
-export const CustomTrigger: Story = {
-    render: args => ({
-        components: { FwDropdown },
-        setup: () => ({ args, selected: reactive({ value: locations[2] as RadioOption | null }) }),
-        template: `
-            <div style="width: 320px; padding-bottom: 260px;">
-                <FwDropdown v-bind="args" v-model="selected.value">
-                    <template #default="{ selected }">
-                        <span>Locatie: <strong>{{ selected ? selected.label : '—' }}</strong></span>
-                    </template>
-                </FwDropdown>
+            <div style="width: 300px; padding-bottom: 440px;">
+                <FwDropdown v-bind="args" />
             </div>
         `,
     }),
@@ -128,21 +94,40 @@ export const Themes: Story = {
     render: args => ({
         components: { FwDropdown },
         setup: () => {
-            const selected = reactive<Record<string, RadioOption | null>>({ light: locations[1], dark: locations[1], lightEmpty: null, darkEmpty: null })
-            return { args, themes: ['light', 'dark'], selected }
+            const state = reactive({
+                page: 'client' as number | string | null,
+                card: null as number | string | null,
+                blue: 'agency' as number | string | null,
+                open: 'page' as string | null,
+            })
+            const panels = [
+                { key: 'page', theme: 'light', title: 'Beige wall', surface: 'page', bg: 'var(--color-bg-page)' },
+                { key: 'card', theme: 'light', title: 'White card · surface="card"', surface: 'card', bg: 'var(--color-bg-card)' },
+                { key: 'blue', theme: 'dark', title: 'Blue wall', surface: 'page', bg: 'var(--color-bg-page)' },
+            ] as const
+            const setOpen = (key: string, open: boolean) => {
+                if (open) state.open = key
+                else if (state.open === key) state.open = null
+            }
+            return { args, state, panels, setOpen }
         },
         template: `
-            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; padding-bottom: 240px;">
                 <div
-                    v-for="theme in themes"
-                    :key="theme"
-                    :data-theme="theme"
-                    style="display: grid; gap: var(--space-4); align-content: start; min-height: 520px; padding: var(--space-8); background: var(--color-bg-page); color: var(--color-text-default);"
+                    v-for="panel in panels"
+                    :key="panel.key"
+                    :data-theme="panel.theme"
+                    :style="{ width: '300px', padding: 'var(--space-4)', borderRadius: 'var(--radius-md)', background: panel.bg, color: 'var(--color-text-default)' }"
                 >
-                    <FwDropdown v-bind="args" :id="theme + '-selected'" v-model="selected[theme]" />
-                    <FwDropdown v-bind="args" :id="theme + '-empty'" v-model="selected[theme + 'Empty']" />
-                    <FwDropdown v-bind="args" :id="theme + '-loading'" :options="[]" loading placeholder="Locaties laden" :model-value="null" />
-                    <FwDropdown v-bind="args" :id="theme + '-disabled'" disabled :model-value="args.options[0]" />
+                    <p style="margin: 0 0 var(--space-2); font: var(--text-type-caption); font-weight: 500;">{{ panel.title }}</p>
+                    <FwDropdown
+                        v-bind="args"
+                        :id="'dd-' + panel.key"
+                        v-model="state[panel.key]"
+                        :open="state.open === panel.key"
+                        :surface="panel.surface"
+                        @update:open="setOpen(panel.key, $event)"
+                    />
                 </div>
             </div>
         `,

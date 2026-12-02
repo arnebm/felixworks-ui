@@ -15,5 +15,5 @@ git diff <commit> main -- src/tokens/*.tokens.json src/components
 
 | Date | Direction | Commit | Artifact version | PR | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-02 | Design → code | abe8e89 | 1796200142-f694 | ds-sync round 1 | Token export from the artifact: FwSelect-style dropdown tokens, rem spacing and type, ratio line heights, `space.2-5`. Breaking. FwDropdown still to be rebuilt in this PR. |
+| 2026-12-02 | Design → code | abe8e89 | 1796200142-f694 | ds-sync round 1 | Token export from the artifact: FwSelect-style dropdown tokens, rem spacing and type, ratio line heights, `space.2-5`. Breaking. FwDropdown rebuilt from the spec at the same version (new API, see `CHANGELOG.md`). |
 | 2026-12-02 | Baseline | 143785e | 1796136560-3804 | — | Artifact tokens seeded from Felixworks-Frontend `dev@d2ad02e2` on 2026-12-01. Tokens converted to the W3C format in 0.5.0 with the same values. |
