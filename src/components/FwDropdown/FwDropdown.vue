@@ -12,9 +12,11 @@
             aria-expanded="false"
             :aria-controls="listId"
             :aria-label="ariaLabel || undefined"
+            :aria-labelledby="`${fieldId} ${fieldId}-value`"
             :disabled="disabled"
         >
-            <span class="fw-dropdown-value" :class="{ 'is-placeholder': !selected }">{{ selected ? selected.label : placeholder }}</span>
+            <!-- The name is the field's own label (aria-label or <label for>) followed by the value, so screen readers hear both. -->
+            <span :id="`${fieldId}-value`" class="fw-dropdown-value" :class="{ 'is-placeholder': !selected }">{{ selected ? selected.label : placeholder }}</span>
             <FwIcon
                 class="fw-dropdown-icon"
                 :name="open ? 'caret-up' : 'caret-down'"

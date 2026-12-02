@@ -2,12 +2,12 @@
 
 A single-choice dropdown: an underlined field that opens an attached list of options. Built on Bootstrap's Dropdown plugin, like the dropdowns in Felixworks-Frontend, with its own option buttons.
 
-Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdown`, version 1796202123-bd4b (2026-12-02).
+Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdown`, version 1796203523-226b (2026-12-02).
 
 ## When to use
 
-- Choosing one value from a short or medium list (up to a few dozen), such as an ownership setting, a location or a status.
-- For several values use a multi-select; for two or three options that should stay visible use radio buttons or a segmented control.
+- Choosing one value from a short list, up to about 15 options, such as an ownership setting or a status. Bootstrap's dropdown moves one option per arrow key, with no Home, End or typing to jump, so longer lists are slow by keyboard; use a select with search for those.
+- For two or three options that should stay visible, use radio buttons.
 
 ## Use
 
@@ -25,9 +25,10 @@ Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSR
 
 - `options`: `FwDropdownOption[]` with a unique `value`, translated `label`, optional `description` (a second line) and `disabled`.
 - `v-model`: the chosen `value`, or `null`.
-- `placeholder` and `aria-label`, translated. Leave `aria-label` out when a `<label for="id">` names the field.
+- A name: `aria-label` (translated) or a visible `<label for="id">`. One of them is required. Screen readers hear the name followed by the chosen value or placeholder, e.g. "Eigenaarschap urenregistratie, Klant voert uren in".
+- `placeholder`, translated.
 - `surface="card"` when the field sits on a white card.
-- `v-model:open` controls the list, e.g. to show it open in docs and mockups.
+- `v-model:open` sets whether the list is open, e.g. open at the start in docs and mockups. Bootstrap still closes it on a click outside, Escape or a choice, and then sets `open` back to `false`. Only one dropdown on the page is open at a time.
 - The field fills its container's width.
 - The wall: inside `data-theme="light"` (Beige wall, the default) or `data-theme="dark"` (Blue wall).
 - Needs Bootstrap 5.3 (CSS and the `Dropdown` plugin) and `@popperjs/core`, both peer dependencies.
@@ -48,7 +49,7 @@ Bootstrap's Dropdown handles the keyboard, as everywhere in the app:
 - Enter or Space on the field opens and closes the list. Arrow Down or Up opens it and moves focus into the options; the arrow keys move between the enabled options.
 - Enter or Space on an option chooses it and returns focus to the field.
 - Escape closes and returns focus to the field. A click outside, or tabbing away, closes.
-- The field has `aria-expanded` and `aria-controls`; the options are `menuitemradio` buttons with `aria-checked`.
+- The field has `aria-expanded` and `aria-controls`, and is named by its label plus its value (`aria-labelledby` on the field itself and its value). The options are `menuitemradio` buttons with `aria-checked`.
 
 ## Differences from the spec
 

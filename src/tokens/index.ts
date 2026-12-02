@@ -11,18 +11,24 @@ export const themes = {
         "neutral-400": "#aeaeae",
         "slate-300": "#a4acb3",
         "slate-600": "#5d7080",
+        "red-500": "#eb564f",
+        "green-600": "#529758",
         "color-bg-page": "#f7f5f1",
         "color-bg-card": "#ffffff",
         "color-bg-field": "#ffffff",
         "color-bg-field-hover": "#eaeaea",
         "color-bg-field-on-card": "#f7f5f1",
         "color-bg-field-hover-on-card": "#eaeaea",
+        "color-bg-success": "#529758",
         "color-border-field": "#aeaeae",
         "color-border-field-on-card": "#eaeaea",
         "color-border-focus": "#03233a",
+        "color-border-error": "#eb564f",
         "color-text-default": "#03233a",
         "color-text-secondary": "#5d7080",
         "color-text-placeholder": "#a4acb3",
+        "color-icon-error": "#eb564f",
+        "color-icon-on-success": "#ffffff",
         "shadow-overlay": "0 16px 16px rgba(0, 0, 0, 0.05)"
     },
     "dark": {
@@ -36,18 +42,24 @@ export const themes = {
         "neutral-400": "#aeaeae",
         "slate-300": "#a4acb3",
         "slate-600": "#5d7080",
+        "red-500": "#eb564f",
+        "green-600": "#529758",
         "color-bg-page": "#03233a",
         "color-bg-card": "#03233a",
         "color-bg-field": "#162a3f",
         "color-bg-field-hover": "#2f4053",
         "color-bg-field-on-card": "#03233a",
         "color-bg-field-hover-on-card": "#2f4053",
+        "color-bg-success": "#529758",
         "color-border-field": "#eaeaea",
         "color-border-field-on-card": "#eaeaea",
         "color-border-focus": "#4be1e1",
+        "color-border-error": "#eb564f",
         "color-text-default": "#ffffff",
         "color-text-secondary": "#a4acb3",
         "color-text-placeholder": "#a4acb3",
+        "color-icon-error": "#eb564f",
+        "color-icon-on-success": "#ffffff",
         "shadow-overlay": "0 16px 16px rgba(0, 0, 0, 0.05)"
     }
 } as const
@@ -67,6 +79,9 @@ export const tokens = {
     "dropdown": {
         "dropdown-height": "40px",
         "dropdown-menu-max-height": "400px"
+    },
+    "input": {
+        "input-height": "40px"
     }
 } as const
 
