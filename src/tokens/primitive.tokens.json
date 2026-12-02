@@ -62,7 +62,7 @@
   "red": {
     "500": {
       "$type": "color",
-      "$value": "#eb564f",
+      "$value": "#cf4039",
       "$description": "Primitive. Felixworks red: errors."
     }
   },
