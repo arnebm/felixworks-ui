@@ -23,22 +23,23 @@ const meta = {
         placeholder: 'Selecteer',
         ariaLabel: 'Eigenaarschap urenregistratie',
     },
-    render: args => ({
-        components: { FwDropdown },
-        setup: () => {
-            const [, updateArgs] = useArgs()
-            return {
+    // useArgs is a Storybook hook: call it in the render function, not in Vue's setup(), or the docs page breaks.
+    render: (args) => {
+        const [, updateArgs] = useArgs()
+        return {
+            components: { FwDropdown },
+            setup: () => ({
                 args,
                 updateValue: (modelValue: number | string | null) => updateArgs({ modelValue }),
                 updateOpen: (open: boolean) => updateArgs({ open }),
-            }
-        },
-        template: `
+            }),
+            template: `
             <div style="width: 300px; padding-bottom: 240px;">
                 <FwDropdown v-bind="args" @update:model-value="updateValue" @update:open="updateOpen" />
             </div>
         `,
-    }),
+        }
+    },
 } satisfies Meta<typeof FwDropdown>
 
 export default meta
