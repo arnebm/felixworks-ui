@@ -2,469 +2,391 @@
     <div
         ref="root"
         class="fw-dropdown"
-        :class="{ 'is-open': isOpen, 'fw-dropdown-beige': beige, 'is-disabled': disabled }"
-        @focusout="onFocusout"
+        :class="{ 'is-open': open, 'is-disabled': disabled, 'fw-dropdown-on-card': surface === 'card' }"
     >
         <button
-            :id="toggleId"
-            ref="toggle"
-            class="fw-dropdown-trigger"
+            :id="fieldId"
             type="button"
+            class="fw-dropdown-control"
+            role="combobox"
+            aria-haspopup="listbox"
+            :aria-expanded="open ? 'true' : 'false'"
+            :aria-controls="listId"
+            :aria-activedescendant="open && active >= 0 ? optionId(active) : undefined"
+            :aria-label="ariaLabel || undefined"
             :disabled="disabled"
-            aria-haspopup="true"
-            :aria-expanded="isOpen ? 'true' : 'false'"
-            :aria-controls="menuId"
-            @click="toggleMenu"
-            @keydown="onTriggerKeydown"
+            @click="toggle"
+            @keydown="onKey"
         >
-            <slot :selected="model">
-                <span class="fw-dropdown-value" :class="{ 'is-placeholder': !model }">
-                    {{ model ? model.label : placeholder }}
-                    <svg
-                        v-if="loading"
-                        class="fw-dropdown-spinner fw-dropdown-spinner-inline"
-                        viewBox="0 0 256 256"
-                        aria-hidden="true"
-                        focusable="false"
-                    >
-                        <path fill="currentColor" :d="spinnerPath" />
-                    </svg>
-                </span>
-                <span v-if="showCaretDown" class="fw-dropdown-caret-wrap">
-                    <svg
-                        class="fw-dropdown-caret"
-                        viewBox="0 0 256 256"
-                        aria-hidden="true"
-                        focusable="false"
-                    >
-                        <path fill="currentColor" :d="caretPath" />
-                    </svg>
-                </span>
-            </slot>
+            <span class="fw-dropdown-value" :class="{ 'is-placeholder': !selected }">{{ selected ? selected.label : placeholder }}</span>
+            <FwIcon
+                class="fw-dropdown-icon"
+                :name="open ? 'caret-up' : 'caret-down'"
+                weight="fill"
+                size="sm"
+            />
         </button>
-        <div
-            v-show="isOpen"
-            :id="menuId"
-            ref="menu"
-            class="fw-dropdown-menu"
-            @keydown="onMenuKeydown"
+        <ul
+            v-show="open"
+            :id="listId"
+            ref="list"
+            class="fw-dropdown-list"
+            role="listbox"
+            :aria-label="ariaLabel || undefined"
+            :aria-labelledby="ariaLabel ? undefined : fieldId"
         >
-            <ul
-                class="fw-dropdown-list"
-                role="radiogroup"
-                :aria-labelledby="toggleId"
-                :aria-busy="loading ? 'true' : 'false'"
+            <li
+                v-for="(option, index) in options"
+                :id="optionId(index)"
+                :key="option.value"
+                class="fw-dropdown-option"
+                :class="{ 'is-selected': option.value === model, 'is-active': index === active, 'is-disabled': option.disabled }"
+                role="option"
+                :aria-selected="option.value === model ? 'true' : 'false'"
+                :aria-disabled="option.disabled ? 'true' : undefined"
+                @mousedown.prevent
+                @mouseenter="hover(index)"
+                @click="choose(index)"
             >
-                <li v-for="option in options" :key="option.id" class="fw-dropdown-option">
-                    <input
-                        :id="optionId(option)"
-                        type="radio"
-                        :name="baseId"
-                        :value="option.value"
-                        :checked="isSelected(option)"
-                        :disabled="option.disabled"
-                        :required="required"
-                        @change="select(option)"
-                    >
-                    <label
-                        :for="optionId(option)"
-                        :class="{ 'is-selected': isSelected(option) }"
-                        @click="onOptionClick(option)"
-                    >
-                        <span class="fw-dropdown-option-text">
-                            {{ option.label }}
-                            <span v-if="option.description" class="fw-dropdown-description">{{ option.description }}</span>
-                        </span>
-                    </label>
-                </li>
-                <li v-if="loading" class="fw-dropdown-loading">
-                    <svg
-                        class="fw-dropdown-spinner"
-                        viewBox="0 0 256 256"
-                        aria-hidden="true"
-                        focusable="false"
-                    >
-                        <path fill="currentColor" :d="spinnerPath" />
-                    </svg>
-                    <span v-if="loadingLabel" class="fw-dropdown-sr">{{ loadingLabel }}</span>
-                </li>
-            </ul>
-        </div>
+                <span class="fw-dropdown-option-text">
+                    <span>{{ option.label }}</span>
+                    <span v-if="option.description" class="fw-dropdown-option-description">{{ option.description }}</span>
+                </span>
+                <FwIcon
+                    v-if="option.value === model"
+                    class="fw-dropdown-icon"
+                    name="check"
+                    size="sm"
+                />
+            </li>
+        </ul>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { FwIcon } from '../FwIcon'
 
-import type { FwDropdownProps, RadioOption } from './FwDropdown.types'
+import type { FwDropdownProps } from './FwDropdown.types'
 
 const props = withDefaults(defineProps<FwDropdownProps>(), {
-    beige: false,
+    ariaLabel: '',
     disabled: false,
-    loading: false,
-    required: false,
-    showCaretDown: true,
+    placeholder: '',
+    surface: 'page',
 })
 
-const emit = defineEmits<{
-    (e: 'change', option: RadioOption): void
-    (e: 'open'): void
-    (e: 'close'): void
-}>()
-
-const model = defineModel<RadioOption | null>({ default: null })
-
-const caretPath = 'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z'
-const spinnerPath = 'M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a12,12,0,0,1,10,21.81C63.64,68.83,48,94.9,48,128a80,80,0,0,0,160,0c0-33.1-15.64-59.17-42.66-73.46a12,12,0,1,1,10-21.81C208.19,49.64,232,87,232,128Z'
+/** The chosen option's `value`, or `null`. */
+const model = defineModel<number | string | null>({ default: null })
+/** Whether the list is open; bind `v-model:open` to show it open in docs and mockups. */
+const open = defineModel<boolean>('open', { default: false })
 
 const root = useTemplateRef<HTMLDivElement>('root')
-const toggle = useTemplateRef<HTMLButtonElement>('toggle')
-const menu = useTemplateRef<HTMLDivElement>('menu')
+const list = useTemplateRef<HTMLUListElement>('list')
 
-const isOpen = ref(false)
 const autoId = useId()
-const baseId = computed(() => props.id || `fw-dropdown-${autoId}`)
-const toggleId = computed(() => `dropdown-toggle-${baseId.value}`)
-const menuId = computed(() => `dropdown-menu-${baseId.value}`)
+const fieldId = computed(() => props.id || `fw-dropdown-${autoId}`)
+const listId = computed(() => `${fieldId.value}-list`)
+const optionId = (index: number) => `${fieldId.value}-opt-${index}`
 
-const optionId = (option: RadioOption) => `radio-${baseId.value}-${option.id}`
-const isSelected = (option: RadioOption) => !!model.value && model.value.id === option.id
+const active = ref(-1)
+const selectedIndex = computed(() => props.options.findIndex(option => option.value === model.value))
+const selected = computed(() => props.options[selectedIndex.value])
 
-function focusOption() {
-    const target = menu.value?.querySelector<HTMLInputElement>('input:checked:not(:disabled)')
-      ?? menu.value?.querySelector<HTMLInputElement>('input:not(:disabled)')
-    target?.focus()
+/** The first enabled option from `from`, stepping by `step` and wrapping around; -1 if there is none. */
+function firstEnabled(from = 0, step = 1) {
+    const count = props.options.length
+    for (let k = 0; k < count; k++) {
+        const index = (((from + k * step) % count) + count) % count
+        if (!props.options[index].disabled) return index
+    }
+    return -1
+}
+
+function scrollToActive() {
+    if (active.value < 0) return
+    list.value?.children[active.value]?.scrollIntoView?.({ block: 'nearest' })
 }
 
 function onOutside(event: PointerEvent) {
-    if (root.value && !root.value.contains(event.target as Node)) close()
+    if (root.value && !root.value.contains(event.target as Node)) open.value = false
 }
 
-function open(focusFirst = false) {
-    if (props.disabled || isOpen.value) return
-    isOpen.value = true
-    emit('open')
-    document.addEventListener('pointerdown', onOutside, true)
-    if (focusFirst) nextTick(focusOption)
-}
-
-function close(returnFocus = false) {
-    if (!isOpen.value) return
-    isOpen.value = false
-    emit('close')
-    document.removeEventListener('pointerdown', onOutside, true)
-    if (returnFocus) toggle.value?.focus()
-}
-
-function toggleMenu() {
-    if (isOpen.value) close()
-    else open()
-}
-
-function select(option: RadioOption) {
-    model.value = option
-    emit('change', option)
-}
-
-function onOptionClick(option: RadioOption) {
-    if (option.disabled) return
-    setTimeout(() => close(true), 0)
-}
-
-function onTriggerKeydown(event: KeyboardEvent) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault()
-        if (isOpen.value) focusOption()
-        else open(true)
+watch(open, (isOpen) => {
+    if (isOpen) {
+        active.value = selectedIndex.value >= 0 ? selectedIndex.value : firstEnabled()
+        document.addEventListener('pointerdown', onOutside, true)
+        nextTick(scrollToActive)
     }
-    else if (event.key === 'Escape' && isOpen.value) {
-        event.preventDefault()
-        close(true)
+    else {
+        document.removeEventListener('pointerdown', onOutside, true)
     }
-}
-
-function onMenuKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-        event.preventDefault()
-        close(true)
-    }
-    else if (event.key === 'Enter') {
-        event.preventDefault()
-        const input = event.target as HTMLInputElement
-        if (input.tagName === 'INPUT' && !input.checked && !input.disabled) input.click()
-        close(true)
-    }
-}
-
-function onFocusout(event: FocusEvent) {
-    const next = event.relatedTarget as Node | null
-    if (isOpen.value && root.value && next && !root.value.contains(next)) close()
-}
+}, { immediate: true })
 
 onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside, true))
 
-defineExpose({ open, close })
+function toggle() {
+    if (!props.disabled) open.value = !open.value
+}
+
+function choose(index: number) {
+    const option = props.options[index]
+    if (!option || option.disabled) return
+    model.value = option.value
+    open.value = false
+}
+
+function hover(index: number) {
+    if (!props.options[index].disabled) active.value = index
+}
+
+function move(index: number) {
+    active.value = index
+    nextTick(scrollToActive)
+}
+
+function onKey(event: KeyboardEvent) {
+    if (props.disabled) return
+    const count = props.options.length
+
+    switch (event.key) {
+        case 'ArrowDown':
+        case 'ArrowUp': {
+            event.preventDefault()
+            if (!open.value) {
+                open.value = true
+                return
+            }
+            if (!count) return
+            const step = event.key === 'ArrowDown' ? 1 : -1
+            move(firstEnabled(active.value + step, step))
+            break
+        }
+        case 'Home':
+        case 'End':
+            if (!open.value || !count) return
+            event.preventDefault()
+            move(event.key === 'Home' ? firstEnabled(0, 1) : firstEnabled(count - 1, -1))
+            break
+        case 'Enter':
+        case ' ':
+            event.preventDefault()
+            if (open.value && active.value >= 0) choose(active.value)
+            else open.value = true
+            break
+        case 'Escape':
+            if (!open.value) return
+            event.preventDefault()
+            open.value = false
+            break
+        case 'Tab':
+            open.value = false
+            break
+    }
+}
 </script>
 
 <style lang="scss">
-:root,
-[data-theme="light"] {
-    --fw-dropdown-trigger-corners: var(--dropdown-trigger-radius) var(--dropdown-trigger-radius) 0 0;
-    --fw-dropdown-trigger-underline: 1px;
-    --fw-dropdown-menu-corners: 0 0 var(--dropdown-menu-radius) var(--dropdown-menu-radius);
-    --fw-dropdown-menu-offset: 2px;
-    --fw-dropdown-beige-bg: var(--color-bg-page);
-}
-
-[data-theme="dark"] {
-    --fw-dropdown-trigger-corners: var(--dropdown-trigger-radius-blue-wall);
-    --fw-dropdown-trigger-underline: 0px;
-    --fw-dropdown-menu-corners: var(--dropdown-menu-radius-blue-wall);
-    --fw-dropdown-menu-offset: var(--space-2);
-    --fw-dropdown-beige-bg: var(--color-bg-field);
-}
-
 .fw-dropdown {
+    --fw-dropdown-bg: var(--color-bg-field);
+    --fw-dropdown-line: var(--color-border-field);
+    --fw-dropdown-hover: var(--color-bg-field-hover);
+
     position: relative;
     width: 100%;
     color: var(--color-text-default);
-    font: var(--text-type-body-md);
+    font-family: var(--font-sans);
 
     *,
     *::before,
     *::after {
         box-sizing: border-box;
     }
+
+    &.is-disabled {
+        opacity: var(--opacity-disabled);
+    }
 }
 
-.fw-dropdown-trigger {
+// On a white card: beige fill and a lighter line; the list follows the field.
+.fw-dropdown-on-card {
+    --fw-dropdown-bg: var(--color-bg-field-on-card);
+    --fw-dropdown-line: var(--color-border-field-on-card);
+    --fw-dropdown-hover: var(--color-bg-field-hover-on-card);
+}
+
+.fw-dropdown-control {
+    position: relative;
     display: flex;
-    gap: var(--space-1);
+    gap: var(--space-2);
     align-items: center;
-    justify-content: space-between;
     width: 100%;
+    min-height: var(--dropdown-height);
     margin: 0;
-    padding: var(--space-3);
-    border: 0 solid transparent;
-    border-bottom: var(--fw-dropdown-trigger-underline) solid var(--color-border-field);
-    border-radius: var(--fw-dropdown-trigger-corners);
-    background: var(--color-bg-field);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--fw-dropdown-line);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--fw-dropdown-bg);
     color: var(--color-text-default);
-    font: inherit;
+    font: var(--text-type-body-sm);
     text-align: left;
-    white-space: normal;
     cursor: pointer;
 
-    &:hover {
-        border-color: var(--color-border-focus);
-        background: var(--color-bg-field-hover);
-        box-shadow: var(--shadow-field-hover);
-    }
-
-    &:focus,
-    &:active {
-        border-color: var(--color-border-focus);
-        outline: none;
-        background: var(--color-bg-field-pressed);
-    }
-
-    &:focus-visible {
-        border-color: var(--color-border-focus);
-        background: var(--color-bg-field-hover);
-        box-shadow: var(--shadow-focus-field);
-    }
-
-    &:active {
-        transform: translateY(1px);
-    }
-
     &:disabled {
-        border-color: transparent;
-        box-shadow: none;
         cursor: not-allowed;
-        opacity: 0.3;
-        transform: none;
     }
 
-    &:disabled:hover {
-        background: var(--color-bg-field);
+    &:hover:not(:disabled, :focus) {
+        background: var(--fw-dropdown-hover);
     }
 
-    .fw-dropdown-beige &:not(:hover, :focus, :active) {
-        background: var(--fw-dropdown-beige-bg);
+    &:focus {
+        outline: 0;
+    }
+
+    // The hover and focus line: 2px in color-border-focus, grown from the left.
+    &::after {
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        background: var(--color-border-focus);
+        content: '';
+        transform: scaleX(0);
+        transform-origin: left center;
+        pointer-events: none;
+    }
+
+    &:hover:not(:disabled, :focus)::after,
+    &:focus::after,
+    .is-open > &::after {
+        transform: scaleX(1);
     }
 }
 
 .fw-dropdown-value {
-    display: inline-flex;
-    gap: var(--space-1);
-    align-items: center;
+    flex: 1 1 auto;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.is-placeholder {
+        color: var(--color-text-placeholder);
+    }
 }
 
-.fw-dropdown-caret-wrap {
-    display: inline-flex;
+.fw-dropdown-icon {
     flex: none;
 }
 
-.fw-dropdown-caret {
-    display: block;
-    width: 1em;
-    height: 1em;
-}
-
-.fw-dropdown-menu {
+// Attached under the field: square top, rounded bottom.
+.fw-dropdown-list {
     position: absolute;
     top: 100%;
+    right: 0;
     left: 0;
-    z-index: 1000;
-    width: 100%;
+    z-index: 10;
     max-height: var(--dropdown-menu-max-height);
-    margin-top: var(--fw-dropdown-menu-offset);
-    padding: var(--space-2) 0;
+    margin: 0;
+    padding: 0 0 var(--space-3);
     overflow-y: auto;
-    border-radius: var(--fw-dropdown-menu-corners);
-    background: var(--color-bg-menu);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: var(--fw-dropdown-bg);
     color: var(--color-text-default);
+    font: var(--text-type-body-md);
+    list-style: none;
     box-shadow: var(--shadow-overlay);
 }
 
-.fw-dropdown-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
 .fw-dropdown-option {
-    position: relative;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: var(--dropdown-height);
+    padding: var(--space-2-5) var(--space-3);
+    cursor: pointer;
 
-    input {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 0;
-        margin: 0;
-        opacity: 0;
+    &:hover:not(.is-disabled),
+    &.is-active {
+        background: var(--fw-dropdown-hover);
     }
 
-    label {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        margin: 0;
-        padding: var(--space-2) var(--space-4);
-        background: none;
-        color: var(--color-text-default);
-        cursor: pointer;
-        user-select: none;
+    &.is-selected {
+        font: var(--text-type-label-md);
     }
 
-    label:hover,
-    input:focus-visible + label {
-        background: var(--color-bg-option-hover);
-    }
-
-    label:active,
-    input:focus-visible:hover + label {
-        background: var(--color-bg-option-pressed);
-    }
-
-    input:disabled + label {
-        background: var(--color-bg-option-disabled);
+    &.is-disabled {
+        opacity: var(--opacity-disabled);
         cursor: not-allowed;
     }
-
-    label.is-selected {
-        font-weight: 500;
-    }
 }
 
-.fw-dropdown-description {
-    margin-left: var(--space-1);
-    color: var(--color-text-muted);
-}
-
-.fw-dropdown-spinner {
-    display: block;
-    color: var(--color-icon-accent);
-    animation: fw-dropdown-spin 3s linear infinite;
-}
-
-.fw-dropdown-spinner-inline {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-}
-
-.fw-dropdown-loading {
+.fw-dropdown-option-text {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-1);
-
-    .fw-dropdown-spinner {
-        width: 16px;
-        height: 16px;
-    }
-
-    &:first-child {
-        padding: var(--space-2) var(--space-4);
-    }
-
-    &:first-child .fw-dropdown-spinner {
-        width: 32px;
-        height: 32px;
-    }
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
 }
 
-.fw-dropdown-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-@keyframes fw-dropdown-spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+.fw-dropdown-option-description {
+    color: var(--color-text-secondary);
+    font: var(--text-type-body-sm);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .fw-dropdown-trigger {
-        transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
-    }
+    .fw-dropdown-control {
+        transition: background-color 120ms ease;
 
-    .fw-dropdown-option label {
-        transition: background-color 0.15s;
-    }
+        // Shrinks back to the left more slowly than it grows.
+        &::after {
+            transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-    .fw-dropdown-spinner {
-        animation-duration: 1s;
+        &:hover:not(:disabled, :focus)::after {
+            transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        &:focus::after,
+        .is-open > &::after {
+            transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+        }
     }
 }
 
+// High contrast: the line and fills vanish, so the field gets a real border and focus and the active option an outline.
 @media (forced-colors: active) {
-    .fw-dropdown-trigger {
-        border: 1px solid ButtonText;
+    .fw-dropdown-control {
+        border: 1px solid CanvasText;
+        border-radius: var(--radius-md);
+
+        &::after {
+            display: none;
+        }
+
+        &:hover:not(:disabled, :focus) {
+            border-color: Highlight;
+        }
+
+        &:focus,
+        .is-open > & {
+            outline: 2px solid Highlight;
+            outline-offset: 1px;
+        }
+
+        &:disabled {
+            border-color: GrayText;
+        }
     }
 
-    .fw-dropdown-trigger:focus-visible {
-        outline: 2px solid Highlight;
-    }
-
-    .fw-dropdown-menu {
+    .fw-dropdown-list {
         border: 1px solid CanvasText;
     }
 
-    .fw-dropdown-option input:focus-visible + label {
+    .fw-dropdown-option.is-active {
         outline: 2px solid Highlight;
         outline-offset: -2px;
     }

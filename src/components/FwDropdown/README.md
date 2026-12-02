@@ -1,52 +1,56 @@
 # FwDropdown
 
-A single-select dropdown: a trigger that shows the chosen option and opens a menu of radio options.
+A single-choice dropdown: an underlined field that opens an attached list of options.
 
-Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdown`, version 1796136560-3804 (2026-12-01).
+Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdown`, version 1796200142-f694 (2026-12-02).
 
 ## When to use
 
-- Choosing one value from a short or medium list (up to a few dozen), such as a location, a function or a status.
+- Choosing one value from a short or medium list (up to a few dozen), such as an ownership setting, a location or a status.
 - For several values use a multi-select; for two or three options that should stay visible use radio buttons or a segmented control.
 
 ## Use
 
 ```vue
 <FwDropdown
-    id="location"
-    v-model="location"
-    :options="locations"
-    :placeholder="t('general.forms.dropdown.selectOption')"
-    :loading="loadingLocations"
-    :loading-label="t('general.loading')"
+    v-model="ownership"
+    :options="[
+        { value: 'client', label: t('hours.ownership.client') },
+        { value: 'agency', label: t('hours.ownership.agency') },
+    ]"
+    :aria-label="t('hours.ownership.label')"
+    :placeholder="t('common.select')"
 />
 ```
 
-- `options`: `RadioOption[]` with `id`, translated `label`, `value`, optional `description` and `disabled`. The selection is matched by `id`.
-- `v-model`: the selected option, or `null`. `change` fires with the chosen option; `open` and `close` with the menu.
-- `placeholder`: what to choose ("Kies een locatie"), not "Select".
-- `id`: a stable base for the element ids (`dropdown-toggle-{id}`, `dropdown-menu-{id}`, `radio-{id}-{option.id}`) when the dropdown sits in a form or tests look for it.
-- The dropdown fills its container's width.
-- The wall: inside `data-theme="light"` (beige wall, the default) or `data-theme="dark"` (blue wall).
-- `beige`: on a white card on the beige wall, the trigger takes the page beige so it stands out.
-- The default slot (scoped: `{ selected }`) replaces the trigger content.
-- `open()` and `close()` are exposed, e.g. to show the menu open in docs.
+- `options`: `FwDropdownOption[]` with a unique `value`, translated `label`, optional `description` (a second line) and `disabled`.
+- `v-model`: the chosen `value`, or `null`.
+- `placeholder` and `aria-label`, translated. Leave `aria-label` out when a `<label for="id">` names the field.
+- `surface="card"` when the field sits on a white card.
+- `v-model:open` controls the list, e.g. to show it open in docs and mockups.
+- The field fills its container's width.
+- The wall: inside `data-theme="light"` (Beige wall, the default) or `data-theme="dark"` (Blue wall).
 
-## Behaviour
+## Looks
 
-- Click the trigger to open or close. Clicking an option selects it and closes the menu; clicking outside or tabbing out closes it.
-- Keyboard: ArrowDown or ArrowUp on the trigger opens the menu and focuses the selected (or first) option. Arrow keys move through the options and select them. Enter or Escape closes the menu and returns focus to the trigger.
-- `loading` shows a spinner in the trigger and at the end of the list; with no options yet, the list shows one large spinner.
-- `disabled` options are shown but can't be chosen. The selected option is set in medium weight.
+- Field: `dropdown-height` high, `space-3` side padding, `text-type-body-sm` value, filled caret-down that turns to caret-up while open. Top corners `radius-md`, 1px bottom line in `color-border-field`; the placeholder in `color-text-placeholder`.
+- Hover fills the field with `color-bg-field-hover` and grows a 2px `color-border-focus` line from the left; focus and open show the same line. Dark blue on the Beige wall, cyan on the Blue wall.
+- List: attached under the field with a square top, `radius-md` bottom corners, `shadow-overlay`, `space-3` bottom padding; it scrolls beyond `dropdown-menu-max-height`. Rows are `dropdown-height` with `space-2-5` × `space-3` padding in `text-type-body-md`. The hovered or keyboard-active row takes `color-bg-field-hover`.
+- The chosen row is `text-type-label-md` with a check icon, so the choice never depends on colour. A `description` is a second `text-type-body-sm` line in `color-text-secondary`.
+- `disabled` (field or option) uses `opacity-disabled`.
+- On a white card (`surface="card"`) the field and its list take `color-bg-field-on-card`, `color-bg-field-hover-on-card` and the lighter `color-border-field-on-card` line.
 
-## Looks per wall
+## Keyboard
 
-- Beige wall: white trigger (`color-bg-field`) with a grey underline (`color-border-field`) that turns orange on hover and focus. Top corners `dropdown-trigger-radius`; menu with `shadow-overlay` and bottom corners `dropdown-menu-radius`.
-- Blue wall: a medium-blue pill (`dropdown-trigger-radius-blue-wall`), no underline, cyan focus ring. The menu floats `space-2` below with `dropdown-menu-radius-blue-wall` corners and no shadow.
-- The menu scrolls beyond `dropdown-menu-max-height`.
+- Arrow keys open the list and move through the enabled options, wrapping around; Home and End jump to the first and last. Enter or Space chooses; Escape and Tab close; a click or tap outside closes.
+- Focus stays on the field: it is a `combobox` with `aria-activedescendant`, the list a `listbox` of `option`s with `aria-selected`.
 
 ## Differences from the spec
 
-- No text inside the component: `placeholder` has no default ("Selecteer een optie" in the spec), and a `loadingLabel` prop replaces the spec's hard-coded `aria-label="Laden"`. The label is rendered as visually hidden text, because an `aria-label` on a plain list item isn't announced.
-- Font weight 500 (selected option) and opacity 0.3 (disabled trigger) are values, because the spec has no tokens for them.
-- The spinner turns once a second only when the user allows motion (3s otherwise), the same speeds as the spec.
+- Class names follow this repo's convention (`.fw-dropdown-control`, `.fw-dropdown-on-card`) instead of the spec's BEM names (`.fw-dropdown__control`, `.is-card`).
+- Icons are Phosphor `caret-down`, `caret-up` (fill) and `check` (regular) through `FwIcon`, not inline SVGs.
+- Home and End keys, and scrolling the active option into view in a long list, are added for keyboard users.
+- Clicks outside are caught on `pointerdown` (also touch), and the listener is only attached while the list is open.
+- Without an `aria-label`, the list is labelled by the field (`aria-labelledby`).
+- Transitions run only with `prefers-reduced-motion: no-preference`. In forced-colours mode the list gets a border and the active option an outline.
+- `color-text-placeholder` is 2.3:1 on white on the Beige wall, below 4.5:1. Kept as in the spec (and the product); the placeholder is never essential text.
