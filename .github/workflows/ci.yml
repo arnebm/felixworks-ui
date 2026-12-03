@@ -15,9 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # setup-node v5 caches automatically when package.json has "packageManager",
+      # and runs the global Yarn 1 to find the cache before Corepack is enabled. Turn that off.
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - run: corepack enable
 
