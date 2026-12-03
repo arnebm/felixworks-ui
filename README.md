@@ -36,7 +36,7 @@ src/components/FwButton/
 └── index.ts              # re-exports the component and its types
 ```
 
-Every story file gets a `Themes` story (one panel per theme in `src/tokens`, side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
+Every story file gets a `Themes` story: every theme in `src/tokens` side by side, each on the page (the wall) and on a card, through the Storybook-only `SurfaceGrid` in `src/storybook/`. The **Theme** and **Surface** toolbars put any other story on any wall, on the page or on a card. Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
 
 ### Styling conventions
 

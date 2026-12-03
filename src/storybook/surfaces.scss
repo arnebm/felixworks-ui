@@ -1,0 +1,45 @@
+// Storybook only: the surfaces a component sits on. Not part of the library build.
+
+// A wall: the page background of the theme set by the nearest data-theme.
+.sb-surface-page {
+    padding: var(--space-6);
+    color: var(--color-text-default);
+    background: var(--color-bg-page);
+}
+
+// A card on that wall.
+.sb-surface-card {
+    padding: var(--space-6);
+    color: var(--color-text-default);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.sb-surface-label {
+    margin: 0 0 var(--space-3);
+    font: var(--type-label-sm);
+    color: var(--color-text-muted);
+}
+
+// Every theme side by side, each with a page panel holding a card panel.
+.sb-surface-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-4);
+}
+
+.sb-surface-grid .sb-surface-page {
+    border-radius: var(--radius-lg);
+}
+
+.sb-surface-grid .sb-surface-card {
+    margin-top: var(--space-6);
+}
+
+.sb-surface-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+}
