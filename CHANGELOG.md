@@ -12,7 +12,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
 | 2026-12-03 | ds-sync | Foundation tokens from the audit of Felixworks-Frontend: type styles `type-heading-lg/md/sm`, `type-body-md/sm`, `type-label-md/sm`, `type-caption` (rem, also written as `-size`, `-line-height` and `-weight` parts for Bootstrap's variables), `font-weight-regular/medium/semibold`, spacing `space-0-5` to `space-20` (rem), `radius-sm` to `radius-2xl`, `radius-pill`, `radius-circle`, `border-width-1/2` and `size-control-sm/md/lg`, `size-icon-sm/md` (px). `docs/foundations-mapping.md` maps every old value to its token. Tooling: `yarn ds:tokens` leaves the design system's provisional tokens out of code. | Felixworks design system, version 1796307368-ccee | No |
-2026-12-03 | ds-sync | Tooling: `yarn ds:tokens to-artifact` keeps the design system's token order, which is the order its page shows. A new token goes next to the neighbour whose name it shares most of (`blue-700` before `blue-900`). Before, every sync re-sorted the tokens in repo order. | — | No |
+| 2026-12-03 | ds-sync | Tooling: `yarn ds:tokens to-artifact` keeps the design system's token order, which is the order its page shows. A new token goes next to the neighbour whose name it shares most of (`blue-700` before `blue-900`). Before, every sync re-sorted the tokens in repo order. | — | No |
 
 ## 0.6.0 (2026-12-03)
 
