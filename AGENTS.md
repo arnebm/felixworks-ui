@@ -49,7 +49,7 @@ Tokens are W3C design tokens (DTCG format: `$value`, `$type`, `$description`, al
 | `theme.<id>.tokens.json` | Semantic tokens for one theme (wall), one file per theme. The one with `$extensions.felixworks.theme.default` is the default. The build fails if a theme file misses a token another one has. |
 | `component.tokens.json` | Component tokens (`{component}.*`) |
 
-The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today colour (with the themes `beige`, `blue` and `coperama`), type, spacing, radius, borders and sizes are in. The build works without theme files.
+The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today colour (with the themes `beige`, `blue` and `coperama`), type, spacing, radius, borders, sizes, shadows, focus, opacity and motion are in; layout follows. The build works without theme files.
 
 The colour tokens hold only the **core** semantic roles. The design system artifact has more, marked "Provisional" in their usage note; a provisional token comes into this repo in the PR of the first component that needs it, never before. [docs/colour-mapping.md](docs/colour-mapping.md) maps every colour of Felixworks-Frontend to its primitive and the semantic token to use instead.
 
@@ -66,8 +66,17 @@ Naming (the full word lists are in the artifact's README, "Token tiers and namin
 | Radius | `radius-{sm\|md\|lg\|xl\|2xl\|pill\|circle}` | `radius-md` |
 | Border width | `border-width-{px}` | `border-width-1` |
 | Size | `size-{thing}-{sm\|md\|lg}` | `size-control-md`, `size-icon-sm` |
+| Shadow | `shadow-{role}`, a value per theme | `shadow-card`, `shadow-tooltip` |
+| Focus | `focus-ring-{width\|offset}` | `focus-ring-width` |
+| Opacity | `opacity-{state}` | `opacity-disabled` |
+| Motion | `motion-duration-{fast\|md\|slow}`, `motion-easing-{standard\|enter\|exit}` | `motion-duration-fast` |
 
-Units: spacing, font sizes and line heights in rem (they follow the browser's text size); radius, borders, shadows and sizes in px.
+Units: spacing, font sizes and line heights in rem (they follow the browser's text size); radius, borders, shadows and sizes in px; durations in ms.
+
+Two Sass mixins from `src/tokens` (`@use '../../tokens' as *;`) keep focus and motion the same everywhere:
+
+- `@include focus-ring;` draws the focus ring on `:focus-visible`: a `focus-ring-width` outline in `color-border-default-focus`, `focus-ring-offset` away, `Highlight` in forced-colors mode. Pass `$offset: 0` for small controls inside a field, or `$color` for a dark surface (`color-border-default-focus-on-inverse`, once promoted). Underlined fields draw a 2px bottom line instead.
+- `@include motion { … }` wraps transitions and animations in `@media (prefers-reduced-motion: no-preference)`.
 
 A type style is a `font` shorthand, so `font: var(--type-body-md)` sets size, line height, weight and family at once. The build also writes its parts, `--type-body-md-size`, `-line-height` and `-weight`, for Bootstrap's own variables:
 
@@ -149,16 +158,16 @@ A change reaches Felixworks-Frontend only when it is released: the app installs 
 
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`, `.dropdown`) and override them through Bootstrap's CSS variables (`--bs-btn-*`, `--bs-dropdown-*`).
 - **Bootstrap's JavaScript** may be used where Bootstrap already has the behaviour, so components behave like the rest of the app. Import the single plugin (`import { Dropdown } from 'bootstrap'`), create it in `onMounted` with `getOrCreateInstance` and `dispose()` it in `onBeforeUnmount`; keep `v-model` state in step with its events (`shown.bs.dropdown`, `hidden.bs.dropdown`). Bootstrap and `@popperjs/core` are peer dependencies and stay external in the build. Where Bootstrap has no plugin for the behaviour, the component owns it.
-- **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{emphasis}-{state}-{context}`) and component tokens (`{component}-{part}-{property}-{state}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Opacity values are fine to hard-code.
+- **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{emphasis}-{state}-{context}`) and component tokens (`{component}-{part}-{property}-{state}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Durations and easings come from the `motion-*` tokens, disabled states from `opacity-disabled`.
 - **Themes (walls):** the themes in `src/tokens`, set with `data-theme="<id>"` on any element; the default theme is on `:root`. Where a component looks different per theme beyond its colour tokens, declare its own switch variables per theme. Components never check the theme; tokens change per theme. Stories show every theme side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.
 - **Presentational only:** no store, router, API, i18n or app imports.
 - **Accessibility is required:**
   - native semantics and keyboard support;
-  - a visible focus state using the spec's `focus-ring` token;
+  - a visible focus state with `@include focus-ring` (or a field's 2px bottom line);
   - a `@media (forced-colors: active)` block for any state shown only by colour or background;
-  - motion only inside `@media (prefers-reduced-motion: no-preference)`;
+  - motion only inside `@include motion { … }` (`prefers-reduced-motion: no-preference`);
   - contrast of at least 4.5:1 for text and 3:1 for UI parts and icons, in every theme.
 - **Dev warnings** use `isDev()` from [src/utils/env.ts](src/utils/env.ts), never `import.meta.env.DEV`.
 - **Icons:** Phosphor Icons 2.1 from `@phosphor-icons/web`, a peer dependency. Weights regular, bold and fill only. It is external in the build, so don't bundle it or copy SVGs from it.

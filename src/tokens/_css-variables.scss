@@ -16,6 +16,8 @@
   --cyan-50: #e2f5fa; /* No core semantic token uses it yet. Planned: color-bg-info-subtle. */
   --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue. */
   --cyan-600: #00abab; /* Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama). */
+  --focus-ring-offset: 2px; /* Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0. */
+  --focus-ring-width: 2px; /* Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode. */
   --font-sans: "Basier Circle", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-medium: 500; /* Buttons, labels, tabs, the chosen option. 112 uses in the app, including --font-medium (450, which renders as 500 because Basier Circle has no 450). */
   --font-weight-regular: 400; /* Body text, fields, headings. 59 uses in the app. */
@@ -30,6 +32,13 @@
   --grey-250: #dde2e6; /* No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app. */
   --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama), color-border-field (beige, coperama). Replaces --grey-2. */
   --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama). */
+  --motion-duration-fast: 150ms; /* Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these. */
+  --motion-duration-md: 300ms; /* Small movement: a line growing under a field, a dropdown or popover opening, a fade. The app's most used duration (0.3s). */
+  --motion-duration-slow: 500ms; /* Larger movement: a panel sliding in, a section expanding. 0.5s in the app. */
+  --motion-easing-enter: cubic-bezier(0.2, 0, 0, 1); /* Things that appear or grow: fast start, soft landing. The field focus line and the tab indicator. */
+  --motion-easing-exit: cubic-bezier(0.4, 0, 0.2, 1); /* Things that close or shrink back. */
+  --motion-easing-standard: ease; /* Colour and opacity changes: the browser's default curve, which most of the app uses. */
+  --opacity-disabled: 0.5; /* Disabled controls: the whole control at half strength, still readable as a control that is off. 22 uses in the app (0.3 in 11 more, from the old design system, moves here). Never the only cue: disabled controls also get the disabled attribute or aria-disabled. */
   --orange-50: #fef0dc; /* Used by color-bg-warning-subtle. */
   --orange-200: #ffcf98; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-selected (planning selection). */
   --orange-300: #ffbb6e; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-hover. */
@@ -146,6 +155,8 @@
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
+  --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. Stronger on the blue wall, where 5% black would not show. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). */
 }
 [data-theme="blue"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -185,6 +196,8 @@
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
+  --shadow-card: 0 16px 16px #0000004d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. Stronger on the blue wall, where 5% black would not show. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000066; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). */
 }
 [data-theme="coperama"] {
   --color-bg-accent: var(--teal-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -224,4 +237,6 @@
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
+  --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. Stronger on the blue wall, where 5% black would not show. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). */
 }

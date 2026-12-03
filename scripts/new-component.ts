@@ -75,13 +75,18 @@ withDefaults(defineProps<${name}Props>(), {
 </script>
 
 <style lang="scss">
+@use '../../tokens' as *;
+
 .${cls} {
     /* Placeholder. Style with tokens only (var(--…) from src/tokens), never literal values. */
     display: block;
+
+    /* Keyboard focus: the shared ring. Transitions go inside @include motion { … }. */
+    @include focus-ring;
 }
 
 .${cls}-disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
 }
 </style>
 `,

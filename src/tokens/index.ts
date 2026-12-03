@@ -80,7 +80,9 @@ export const themes = {
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
         "color-text-muted": "#5d7080",
-        "color-text-success": "#198754"
+        "color-text-success": "#198754",
+        "shadow-card": "0 16px 16px #0000000d",
+        "shadow-tooltip": "2px 4px 4px #00000026"
     },
     "blue": {
         "beige-50": "#f7f5f1",
@@ -162,7 +164,9 @@ export const themes = {
         "color-text-default": "#ffffff",
         "color-text-default-disabled": "#5d7080",
         "color-text-muted": "#a4acb3",
-        "color-text-success": "#86ce8f"
+        "color-text-success": "#86ce8f",
+        "shadow-card": "0 16px 16px #0000004d",
+        "shadow-tooltip": "2px 4px 4px #00000066"
     },
     "coperama": {
         "beige-50": "#f7f5f1",
@@ -244,7 +248,9 @@ export const themes = {
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
         "color-text-muted": "#5d7080",
-        "color-text-success": "#198754"
+        "color-text-success": "#198754",
+        "shadow-card": "0 16px 16px #0000000d",
+        "shadow-tooltip": "2px 4px 4px #00000026"
     }
 } as const
 
@@ -252,6 +258,10 @@ export const tokens = {
     "border": {
         "border-width-1": "1px",
         "border-width-2": "2px"
+    },
+    "focus": {
+        "focus-ring-offset": "2px",
+        "focus-ring-width": "2px"
     },
     "radius": {
         "radius-2xl": "32px",

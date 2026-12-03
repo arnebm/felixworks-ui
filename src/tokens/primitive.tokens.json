@@ -87,6 +87,18 @@
       "$value": "#00abab"
     }
   },
+  "focus": {
+    "ring-offset": {
+      "$description": "Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0.",
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "ring-width": {
+      "$description": "Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode.",
+      "$type": "dimension",
+      "$value": "2px"
+    }
+  },
   "font": {
     "sans": {
       "$extensions": {
@@ -187,6 +199,39 @@
       "$description": "Used by color-text-default-disabled (beige, coperama).",
       "$type": "color",
       "$value": "#737373"
+    }
+  },
+  "motion": {
+    "duration-fast": {
+      "$description": "Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these.",
+      "$value": "150ms"
+    },
+    "duration-md": {
+      "$description": "Small movement: a line growing under a field, a dropdown or popover opening, a fade. The app's most used duration (0.3s).",
+      "$value": "300ms"
+    },
+    "duration-slow": {
+      "$description": "Larger movement: a panel sliding in, a section expanding. 0.5s in the app.",
+      "$value": "500ms"
+    },
+    "easing-enter": {
+      "$description": "Things that appear or grow: fast start, soft landing. The field focus line and the tab indicator.",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "easing-exit": {
+      "$description": "Things that close or shrink back.",
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "easing-standard": {
+      "$description": "Colour and opacity changes: the browser's default curve, which most of the app uses.",
+      "$value": "ease"
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$description": "Disabled controls: the whole control at half strength, still readable as a control that is off. 22 uses in the app (0.3 in 11 more, from the old design system, moves here). Never the only cue: disabled controls also get the disabled attribute or aria-disabled.",
+      "$type": "number",
+      "$value": 0.5
     }
   },
   "orange": {
