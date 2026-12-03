@@ -13,6 +13,7 @@ export default [
         'dist/**',
         'storybook-static/**',
         'coverage/**',
+        '.ds-sync/**',
         'src/tokens/index.ts',
         'src/tokens/*.tokens.json',
         'src/components/FwIcon/phosphor-icons.ts',

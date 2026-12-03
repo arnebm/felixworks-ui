@@ -19,6 +19,7 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Storybook build | `yarn build-storybook` |
 | Token build | `yarn tokens` (Style Dictionary, after changing a `src/tokens/*.tokens.json` file) |
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
+| Design system tokens | `yarn ds:tokens <diff\|from-artifact\|to-artifact> <artifact tokens.json> [--base <meta.ref>]` (used by `/ds-sync`) |
 
 `src/tokens/_css-variables.scss`, `src/tokens/_font-faces.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
 
@@ -71,23 +72,25 @@ The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-fie
 
 Changes go both ways, always through a pull request on this repo labelled `ds-sync` (the PR template has a section for it). `main` is the reference; the artifact catches up.
 
+The `/ds-sync` skill ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/SKILL.md)) runs each step below in Claude Code: `/ds-sync status` shows what is out of sync in each direction, and `design-to-code`, `code-to-design` and `mark-synced` do the work. Tokens are converted between the two formats by `yarn ds:tokens` ([scripts/ds-tokens.ts](scripts/ds-tokens.ts)), never by hand. With `--base <meta.ref>` it compares three ways, so each direction carries only its own side's changes.
+
 **Design → code**
 
-1. The designer changes the artifact and exports the changed `*.tokens.json` files and component spec.
-2. A `ds-sync` PR brings them into this repo, opened by the designer or a developer. For a component, a developer rebuilds the change: stories, tests, README ("built from" version), `CHANGELOG.md`.
+1. The designer changes the artifact.
+2. `/ds-sync design-to-code` brings the changes into a `ds-sync` PR: tokens through `yarn ds:tokens from-artifact`, components rebuilt to the rules here (stories, tests, README "built from" version), a `CHANGELOG.md` row naming the artifact version. The designer or a developer runs it.
 3. A developer reviews; the designer checks the result in Storybook.
-4. Merge, then release (see below). The designer sets the artifact's `meta.ref` to the merged commit.
+4. Merge, then release (see below). `/ds-sync mark-synced` sets the artifact's `meta.ref` to the merged commit.
 
 **Code → design**
 
 1. A developer changes tokens or a component in a `ds-sync` PR, with stories, tests and a `CHANGELOG.md` entry as usual.
-2. After merge, the designer applies what the artifact is missing and sets its `meta.ref` to the commit applied. No PR on this repo:
+2. After merge, `/ds-sync code-to-design` applies what the artifact is missing and sets its `meta.ref` to the commit applied. No PR on this repo. What it applies:
 
    ```sh
    git diff <meta.ref> main -- src/tokens src/components
    ```
 
-   Several merged PRs are applied together; use the `main` commit you diffed against, not a later one.
+   Several merged PRs are applied together; `meta.ref` is the `main` commit diffed against, not a later one.
 
 **Conflicts:** when both sides changed the same token or component, `main` wins. The side that syncs second starts from `main` and redoes its change on top.
 

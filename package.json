@@ -42,6 +42,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.ts",
+    "ds:tokens": "node scripts/ds-tokens.ts",
     "icons": "node scripts/sync-phosphor-icons.ts"
   },
   "peerDependencies": {
