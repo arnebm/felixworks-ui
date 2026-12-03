@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-03 | ds-sync | Foundation tokens, step 2, from the audit of Felixworks-Frontend: `shadow-card` and `shadow-tooltip` (a value per theme, stronger on the blue wall), `focus-ring-width` and `focus-ring-offset` (2px each: a solid ring in `color-border-default-focus` replaces the app's orange glow), `opacity-disabled` (0.5), `motion-duration-fast/md/slow` (150, 300, 500ms) and `motion-easing-standard/enter/exit`. New Sass mixins in `felixworks-ui/tokens`: `focus-ring` and `motion` (reduced-motion aware). The component generator uses both. `docs/foundations-mapping.md` gains shadows, focus, opacity and motion. | Felixworks design system, version 1796308495-11fc | No |
+| 2026-12-03 | ds-sync | Foundation tokens, step 2, from the audit of Felixworks-Frontend: `shadow-card` and `shadow-tooltip` (a value per theme, for now the same on every wall as in the old design system), `focus-ring-width` and `focus-ring-offset` (2px each: a solid ring in `color-border-default-focus` replaces the app's orange glow), `opacity-disabled` (0.5), `motion-duration-fast/md/slow` (150, 300, 500ms) and `motion-easing-standard/enter/exit`. New Sass mixins in `felixworks-ui/tokens`: `focus-ring` and `motion` (reduced-motion aware). The component generator uses both. `docs/foundations-mapping.md` gains shadows, focus, opacity and motion. | Felixworks design system, version 1796308936-81e9 | No |
 
 ## 0.7.0 (2026-12-03)
 

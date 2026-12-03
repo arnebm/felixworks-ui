@@ -165,8 +165,8 @@ export const themes = {
         "color-text-default-disabled": "#5d7080",
         "color-text-muted": "#a4acb3",
         "color-text-success": "#86ce8f",
-        "shadow-card": "0 16px 16px #0000004d",
-        "shadow-tooltip": "2px 4px 4px #00000066"
+        "shadow-card": "0 16px 16px #0000000d",
+        "shadow-tooltip": "2px 4px 4px #00000026"
     },
     "coperama": {
         "beige-50": "#f7f5f1",
