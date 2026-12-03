@@ -1,6 +1,7 @@
 import { themes } from '../src/tokens'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '../src/styles/index.scss'
+import '../src/fonts/fonts.css'
 import '@phosphor-icons/web/regular'
 import '@phosphor-icons/web/bold'
 import '@phosphor-icons/web/fill'

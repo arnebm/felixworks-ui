@@ -26,7 +26,7 @@ jobs:
       - name: Token drift check
         run: |
           yarn tokens
-          git diff --exit-code -- src/tokens || (echo "Generated token files are out of date: run yarn tokens and commit the result." && exit 1)
+          git diff --exit-code -- src/tokens src/fonts || (echo "Generated token files are out of date: run yarn tokens and commit the result." && exit 1)
 
       - name: Lint
         run: yarn lint:check
