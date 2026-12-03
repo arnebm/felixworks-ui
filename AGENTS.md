@@ -48,7 +48,17 @@ Tokens are W3C design tokens (DTCG format: `$value`, `$type`, `$description`, al
 | `theme.<id>.tokens.json` | Semantic tokens for one theme (wall), one file per theme. The one with `$extensions.felixworks.theme.default` is the default. The build fails if a theme file misses a token another one has. |
 | `component.tokens.json` | Component tokens (`{component}.*`) |
 
-The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today only `font.sans` does. The build works without theme files.
+The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today colour (with the themes `beige`, `blue` and `coperama`) and `font.sans` are in. The build works without theme files.
+
+The colour tokens hold only the **core** semantic roles. The design system artifact has more, marked "Provisional" in their usage note; a provisional token comes into this repo in the PR of the first component that needs it, never before. [docs/colour-mapping.md](docs/colour-mapping.md) maps every colour of Felixworks-Frontend to its primitive and the semantic token to use instead.
+
+Naming (the full word lists are in the artifact's README, "Token tiers and naming"):
+
+| Tier | Pattern | Example |
+| --- | --- | --- |
+| Primitive | `{hue}-{step}`, steps 50–950, higher is darker | `blue-900`, `grey-150` |
+| Semantic | `color-{property}-{role}-{emphasis}-{state}-{context}`, the last three optional | `color-bg-page`, `color-bg-danger-subtle`, `color-border-field-focus` |
+| Component | `{component}-{part}-{property}-{state}` | `button-height` |
 
 The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-field`. Colour and dimension values are CSS strings. Font files are listed on `font.sans` under `$extensions.felixworks.fontFaces`, with paths relative to `src/`. Their `@font-face` rules go to `src/fonts/fonts.css`, which ships next to the font files and is not part of `style.css`.
 
@@ -106,7 +116,7 @@ The `/ds-sync` skill ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/S
 
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`, `.dropdown`) and override them through Bootstrap's CSS variables (`--bs-btn-*`, `--bs-dropdown-*`).
 - **Bootstrap's JavaScript** may be used where Bootstrap already has the behaviour, so components behave like the rest of the app. Import the single plugin (`import { Dropdown } from 'bootstrap'`), create it in `onMounted` with `getOrCreateInstance` and `dispose()` it in `onBeforeUnmount`; keep `v-model` state in step with its events (`shown.bs.dropdown`, `hidden.bs.dropdown`). Bootstrap and `@popperjs/core` are peer dependencies and stay external in the build. Where Bootstrap has no plugin for the behaviour, the component owns it.
-- **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{state}`) and component tokens (`{component}-{part}-{property}-{context}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Opacity values and 1px borders are fine to hard-code.
+- **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{emphasis}-{state}-{context}`) and component tokens (`{component}-{part}-{property}-{state}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Opacity values and 1px borders are fine to hard-code.
 - **Themes (walls):** the themes in `src/tokens`, set with `data-theme="<id>"` on any element; the default theme is on `:root`. Where a component looks different per theme beyond its colour tokens, declare its own switch variables per theme. Components never check the theme; tokens change per theme. Stories show every theme side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.

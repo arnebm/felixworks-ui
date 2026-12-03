@@ -1,0 +1,205 @@
+{
+  "color": {
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "Page background: the wall."
+      },
+      "card": {
+        "$type": "color",
+        "$value": "{blue.850}",
+        "$description": "Cards, panels, popovers and modals on the page."
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{blue.850}",
+        "$description": "Field background on the page."
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "Field and option hover."
+      },
+      "field-on-card": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "Field background on a card."
+      },
+      "action-primary": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "Primary button."
+      },
+      "action-primary-hover": {
+        "$type": "color",
+        "$value": "{cyan.600}",
+        "$description": "Primary button, hover."
+      },
+      "action-secondary": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "Secondary button."
+      },
+      "action-secondary-hover": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Secondary button, hover."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{orange.500}",
+        "$description": "Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{orange.600}",
+        "$description": "Accent fill, hover."
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "{orange.700}",
+        "$description": "Accent fill, pressed."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "Error toast bar and danger fills."
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{red.900}",
+        "$description": "Danger badge and row background."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "Success toast bar and fills."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{teal.900}",
+        "$description": "Success badge background."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{yellow.400}",
+        "$description": "Warning toast bar."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{orange.50}",
+        "$description": "Warning badge background."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "Info toast bar."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Body text, labels and headings."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{slate.300}",
+        "$description": "Secondary and muted text: column heads, descriptions, times."
+      },
+      "default-disabled": {
+        "$type": "color",
+        "$value": "{slate.600}",
+        "$description": "Disabled text."
+      },
+      "action-primary": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "Text on the primary button."
+      },
+      "action-secondary": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on the secondary button."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "Borders and dividers."
+      },
+      "default-subtle": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "Light dividers and table lines."
+      },
+      "default-strong": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "Stronger dividers and selected tab lines."
+      },
+      "default-focus": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "Focus ring."
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{grey.150}",
+        "$description": "Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1)."
+      },
+      "field-focus": {
+        "$type": "color",
+        "$value": "{cyan.400}",
+        "$description": "Field focus line."
+      },
+      "danger-strong": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "Field error line."
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Icons."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{slate.300}",
+        "$description": "Decorative and muted icons. 2.3:1 on white: never the only cue."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "Error and delete icons."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "Success icons."
+      }
+    }
+  },
+  "$extensions": {
+    "felixworks": {
+      "theme": {
+        "id": "blue",
+        "name": "Blue (agency)"
+      }
+    }
+  }
+}
