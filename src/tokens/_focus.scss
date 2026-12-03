@@ -1,0 +1,19 @@
+// The focus ring every interactive element uses. Include it in the element's own rule:
+//   .fw-button { @include focus-ring; }
+//   .fw-chip-remove { @include focus-ring($offset: 0); }
+//   .fw-menu-item { @include focus-ring($color: var(--color-border-default-focus-on-inverse)); }
+// A 2px outline (focus-ring-width) in color-border-default-focus, 2px away from the element (focus-ring-offset),
+// on keyboard focus only. An outline follows the border radius and stays visible in forced-colors mode,
+// where box-shadows are removed. Underlined fields draw a bottom line instead and don't use this.
+@mixin focus-ring($color: var(--color-border-default-focus), $offset: var(--focus-ring-offset)) {
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid $color;
+        outline-offset: $offset;
+    }
+
+    @media (forced-colors: active) {
+        &:focus-visible {
+            outline-color: Highlight;
+        }
+    }
+}
