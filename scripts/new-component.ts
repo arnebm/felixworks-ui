@@ -92,7 +92,7 @@ withDefaults(defineProps<${name}Props>(), {
 `,
 
     [`${name}.stories.ts`]: `import ${name} from './${name}.vue'
-import { themes } from '../../tokens'
+import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
@@ -119,25 +119,17 @@ export const Disabled: Story = {
     args: { disabled: true },
 }
 
-// One panel per theme in src/tokens; a single panel while the design system has no themes.
-const themeIds = Object.keys(themes)
-
+// Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets \`surface\` and \`theme\`.
 export const Themes: Story = {
+    parameters: { surface: false },
     render: args => ({
-        components: { ${name} },
-        setup: () => ({ args, themes: themeIds.length ? themeIds : [undefined] }),
+        components: { ${name}, SurfaceGrid },
+        setup: () => ({ args }),
         template: \`
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem;">
-                <div
-                    v-for="theme in themes"
-                    :key="theme ?? 'default'"
-                    :data-theme="theme"
-                    style="display: grid; gap: 1rem; padding: 1.5rem;"
-                >
-                    <${name} v-bind="args">Default</${name}>
-                    <${name} v-bind="args" disabled>Disabled</${name}>
-                </div>
-            </div>
+            <SurfaceGrid>
+                <${name} v-bind="args">Default</${name}>
+                <${name} v-bind="args" disabled>Disabled</${name}>
+            </SurfaceGrid>
         \`,
     }),
 }

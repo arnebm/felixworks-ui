@@ -11,7 +11,7 @@ export default defineConfig({
             entryRoot: 'src',
             include: ['src', 'env.d.ts', 'vue-shims.d.ts'],
             compilerOptions: { rootDir: 'src' },
-            exclude: ['src/**/*.stories.ts', 'src/**/__tests__/**'],
+            exclude: ['src/**/*.stories.ts', 'src/**/__tests__/**', 'src/storybook/**'],
         }),
     ],
     resolve: {

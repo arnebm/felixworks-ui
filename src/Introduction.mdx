@@ -6,7 +6,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 The source of truth for the Felixworks design system. The [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and is kept in sync with this repo. Storybook shows every component in every variant and state.
 
-The design system is being rebuilt from the Felixworks codebase: one token family at a time, then one component at a time, each in its own pull request. The colour tokens are in, with three themes: Beige and Blue (the walls) and Coperama. The toolbar switches between them.
+The design system is being rebuilt from the Felixworks codebase: one token family at a time, then one component at a time, each in its own pull request. The colour tokens are in, with three themes: Beige and Blue (the walls) and Coperama. The **Theme** toolbar switches between them; the canvas is that theme's wall. Every component has to work on the wall and on a card: the **Surface** toolbar puts a story on a card, each `Themes` story shows every theme on both, and `Foundations/Surfaces` shows the surfaces themselves.
 
 ## Structure
 
@@ -17,6 +17,7 @@ The design system is being rebuilt from the Felixworks codebase: one token famil
 | `src/tokens/_css-variables.scss` | CSS custom properties, shipped in `felixworks-ui/style.css` (CLAUD-76) |
 | `src/tokens/index.ts` | Tokens for script code, such as chart palettes |
 | `src/components/` | One folder per `Fw*` component, with its stories, tests and README |
+| `src/storybook/` | Storybook only, not in the build: `SurfaceGrid` and the surface styles |
 | `src/index.ts` | Public entry: `import { … } from 'felixworks-ui'` |
 | `CHANGELOG.md` | Version history |
 | `SYNC.md` | Sync log until 2026-12-02; the sync record is now `meta.ref` in the artifact |
