@@ -24,13 +24,43 @@
         "$type": "color",
         "$value": "{orange.700}"
       },
+      "action-accent": {
+        "$description": "Accent button: Cancel in modals. Dark text on it.",
+        "$type": "color",
+        "$value": "{orange.500}"
+      },
+      "action-accent-hover": {
+        "$description": "Accent button, hover: lighter, so the dark text gains contrast.",
+        "$type": "color",
+        "$value": "{orange.300}"
+      },
+      "action-danger": {
+        "$description": "Danger button. Dark text on it (4.6:1; white is 3.5:1).",
+        "$type": "color",
+        "$value": "{red.500}"
+      },
+      "action-danger-hover": {
+        "$description": "Danger button, hover: lighter, so the dark text gains contrast (6.2:1).",
+        "$type": "color",
+        "$value": "{red.400}"
+      },
+      "action-dark": {
+        "$description": "Dark button: export-type actions. On beige only: on the blue wall it does not stand out.",
+        "$type": "color",
+        "$value": "{blue.950}"
+      },
+      "action-dark-hover": {
+        "$description": "Dark button, hover.",
+        "$type": "color",
+        "$value": "{blue.800}"
+      },
       "action-primary": {
         "$description": "Primary button.",
         "$type": "color",
         "$value": "{cyan.400}"
       },
       "action-primary-hover": {
-        "$description": "Primary button, hover.",
+        "$description": "Primary button, hover. On hover a button with dark text gets lighter, one with light text darker, so the text never loses contrast; pressed is the hover fill plus a 1px press.",
         "$type": "color",
         "$value": "{cyan.600}"
       },
@@ -43,6 +73,26 @@
         "$description": "Secondary button, hover.",
         "$type": "color",
         "$value": "{blue.600}"
+      },
+      "action-success": {
+        "$description": "Success (confirm) button. Dark text on it (5.8:1).",
+        "$type": "color",
+        "$value": "{green.500}"
+      },
+      "action-success-hover": {
+        "$description": "Success button, hover: lighter, so the dark text gains contrast.",
+        "$type": "color",
+        "$value": "{green.400}"
+      },
+      "action-tertiary": {
+        "$description": "Tertiary button: neutral actions (Bekijken). Slate with white text on beige, white with navy text on blue.",
+        "$type": "color",
+        "$value": "{white}"
+      },
+      "action-tertiary-hover": {
+        "$description": "Tertiary button, hover.",
+        "$type": "color",
+        "$value": "{grey.150}"
       },
       "card": {
         "$description": "Cards, panels, popovers and modals on the page.",
@@ -58,6 +108,11 @@
         "$description": "Danger badge and row background.",
         "$type": "color",
         "$value": "{red.900}"
+      },
+      "default-hover": {
+        "$description": "Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline).",
+        "$type": "color",
+        "$value": "{blue.800}"
       },
       "field": {
         "$description": "Field background on the page.",
@@ -165,6 +220,26 @@
       }
     },
     "text": {
+      "accent": {
+        "$description": "Accent text: links and titles. Navy on beige (orange text fails there), orange on blue.",
+        "$type": "color",
+        "$value": "{orange.500}"
+      },
+      "action-accent": {
+        "$description": "Text on the accent button.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
+      "action-danger": {
+        "$description": "Text on the danger button.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
+      "action-dark": {
+        "$description": "Text on the dark button.",
+        "$type": "color",
+        "$value": "{white}"
+      },
       "action-primary": {
         "$description": "Text on the primary button.",
         "$type": "color",
@@ -174,6 +249,16 @@
         "$description": "Text on the secondary button.",
         "$type": "color",
         "$value": "{white}"
+      },
+      "action-success": {
+        "$description": "Text on the success button.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
+      "action-tertiary": {
+        "$description": "Text on the tertiary button.",
+        "$type": "color",
+        "$value": "{blue.900}"
       },
       "danger": {
         "$description": "Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1.",
