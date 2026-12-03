@@ -25,3 +25,6 @@ coverage
 .yarn/*
 !.yarn/patches
 !.yarn/releases
+
+# /ds-sync work folder
+.ds-sync

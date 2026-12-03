@@ -1,6 +1,6 @@
 # felixworks-ui
 
-Felixworks design system for Vue 3, built on Bootstrap 5.3. This repo is the design system's source of truth; the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and follows it. The artifact's `tokens.json` → `meta.ref` is the `main` commit it matches (see "Changing tokens or components" in [AGENTS.md](AGENTS.md)). Tokens are W3C design tokens in `src/tokens/*.tokens.json`, built with Style Dictionary (`yarn tokens`).
+Felixworks design system for Vue 3, built on Bootstrap 5.3. This repo is the design system's source of truth; the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude is the designer's workspace and follows it. How the two stay in step is under [Syncing with the design system](#syncing-with-the-design-system). Tokens are W3C design tokens in `src/tokens/*.tokens.json`, built with Style Dictionary (`yarn tokens`).
 
 ## Development
 
@@ -46,6 +46,34 @@ Every story file gets a `Themes` story (one panel per theme in `src/tokens`, sid
 - Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
 - Check custom-drawn states (checked, selected) under `@media (forced-colors: active)`.
 - Dev-only warnings: use `isDev()` from `src/utils/env.ts`, not `import.meta.env.DEV`. The library build hard-codes the latter to `false`.
+
+## Syncing with the design system
+
+The design system lives in two places: this repo (tokens, Vue components, Storybook) and the [design system artifact](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) in Claude, where design changes tokens and guidelines. `main` is the reference. The artifact records the `main` commit it matches in its `tokens.json` → `meta.ref`.
+
+Changes go both ways:
+
+| Direction | Who starts it | What happens | Pull request |
+| --- | --- | --- | --- |
+| Design → code | A designer changes the artifact | `/ds-sync design-to-code` brings the token changes into `src/tokens`, rebuilds changed components to this repo's rules, and opens a PR labelled `ds-sync`. After a review and the designer's check in Storybook, it's merged; `/ds-sync mark-synced` then sets `meta.ref` to the merge commit. | One, on this repo |
+| Code → design | A developer merges a `ds-sync` PR that changes tokens or components | `/ds-sync code-to-design` applies what `main` has to the artifact (tokens, component guidelines, previews and bundle) and sets `meta.ref` to the commit it applied. | None |
+
+`/ds-sync status` shows what is out of sync in each direction. `/ds-sync` is a Claude Code skill in this repo ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/SKILL.md)), so anyone with Claude Code and edit access to the artifact can run it. It asks before it pushes, opens a PR or publishes to the artifact.
+
+**Tokens** are kept in two formats: W3C design tokens here, one list per family in the artifact. `yarn ds:tokens` ([scripts/ds-tokens.ts](scripts/ds-tokens.ts)) converts between them, so nobody converts by hand:
+
+```sh
+yarn ds:tokens diff <artifact tokens.json> --base <meta.ref>           # what changed where
+yarn ds:tokens from-artifact <artifact tokens.json> --base <meta.ref>  # design → src/tokens, then yarn tokens
+yarn ds:tokens to-artifact <artifact tokens.json> --base <meta.ref> --ref <sha>  # src/tokens → the artifact's tokens.json
+```
+
+- A token's artifact name is its path joined with `-`: `color.bg.field-hover` is `color-bg-field-hover`. The converter warns about a path whose name doesn't read back to the same path.
+- `--base` compares three ways: the tokens at `meta.ref`, `main` and the artifact. Each direction carries only its own side's changes, so neither undoes work the other side hasn't synced yet. When both sides changed the same token, `main` wins and the other side redoes its change on top.
+- A token whose value didn't change is left alone, so its aliases (`{blue.900}`) stay. A token on only one side is reported and kept; `--prune` removes it.
+- The JSON it writes has its keys in alphabetical order, as the linter wants.
+
+The rules behind all this (naming, conflicts, releases, breaking changes) are in "Changing tokens or components" in [AGENTS.md](AGENTS.md).
 
 ## Usage in an app
 
