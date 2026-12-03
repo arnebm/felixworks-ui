@@ -145,7 +145,7 @@ Margins, paddings and gaps. Negative margins use the same step.
 
 ## Shadows
 
-Depth is flat: `shadow-card` (cards, popovers, dropdown panels) and `shadow-tooltip` (tooltips, the navbar, sticky bars) are the only two, with a value per theme. A blur of 10px or more becomes `shadow-card`.
+Depth is flat: `shadow-card` (cards, popovers, dropdown panels) and `shadow-tooltip` (tooltips, the navbar, sticky bars) are the only two, with a value per theme (for now the same on every wall, as in the old design system). A blur of 10px or more becomes `shadow-card`.
 
 | Value | Token | Uses |
 | --- | --- | --- |

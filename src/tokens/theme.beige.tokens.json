@@ -205,7 +205,7 @@
   },
   "shadow": {
     "card": {
-      "$description": "Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. Stronger on the blue wall, where 5% black would not show. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip.",
+      "$description": "Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip.",
       "$type": "shadow",
       "$value": {
         "blur": "16px",
@@ -216,7 +216,7 @@
       }
     },
     "tooltip": {
-      "$description": "Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows).",
+      "$description": "Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall.",
       "$type": "shadow",
       "$value": {
         "blur": "4px",
