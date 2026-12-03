@@ -101,7 +101,9 @@ yarn link --private ../Felixworks-UI
 
 ### Themes
 
-None yet: the colour tokens and their themes (the walls) come in their own `ds-sync` PR. A theme is then set with `data-theme="<id>"` on any element and switches that subtree.
+Three themes, set with `data-theme="<id>"` on any element; it switches that subtree. `beige` (client, the default, also on `:root`) and `blue` (agency) are the walls the screens sit on. `coperama` is the beige wall with teal in place of the orange accent.
+
+Moving the app over: [docs/colour-mapping.md](docs/colour-mapping.md) maps every app variable and hard-coded colour to its new token.
 
 ### Icons
 
