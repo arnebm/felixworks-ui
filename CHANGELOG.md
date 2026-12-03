@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+2026-12-03 | ds-sync | Tooling: `yarn ds:tokens to-artifact` keeps the design system's token order, which is the order its page shows. A new token goes next to the neighbour whose name it shares most of (`blue-700` before `blue-900`). Before, every sync re-sorted the tokens in repo order. | — | No |
 
 ## 0.6.0 (2026-12-03)
 

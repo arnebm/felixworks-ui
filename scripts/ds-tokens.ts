@@ -443,6 +443,33 @@ export function threeWay(base: DsTokens, code: DsTokens, design: DsTokens): Thre
 
 // Repo → artifact file
 
+/**
+ * Puts merged items in the artifact's order, because that order is what the design system page shows.
+ * Items the artifact already has keep their place. A new one goes next to its neighbour in `merged` whose
+ * name shares the longer prefix (`blue-700` before `blue-900`, not after `beige-50`).
+ */
+export function keepOrder<T extends { name: string }>(merged: T[], existing: T[]): T[] {
+    const byName = new Map(merged.map(item => [item.name, item]))
+    const result = existing.filter(item => byName.has(item.name)).map(item => byName.get(item.name)!)
+    const placed = new Set(result.map(item => item.name))
+    const shared = (a: string, b?: string) => {
+        let length = 0
+        while (b && length < a.length && a[length] === b[length]) length++
+        return length
+    }
+    merged.forEach((item, index) => {
+        if (placed.has(item.name)) return
+        const previous = merged.slice(0, index).reverse().find(other => placed.has(other.name))?.name
+        const next = merged.slice(index + 1).find(other => placed.has(other.name))?.name
+        const at = next !== undefined && (previous === undefined || shared(item.name, next) > shared(item.name, previous))
+            ? result.findIndex(other => other.name === next)
+            : previous === undefined ? result.length : result.findIndex(other => other.name === previous) + 1
+        result.splice(at, 0, item)
+        placed.add(item.name)
+    })
+    return result
+}
+
 export interface MergeOptions {
     /** Only these keys (from `threeWay`) come from the repo; the rest keep the artifact's side. */
     only?: Set<string>
@@ -479,7 +506,7 @@ export function mergeIntoArtifact(existing: DsTokens, fromRepo: DsTokens, option
             kept.push(`${family}/${token.name}`)
             if (!options.prune) tokens.push(token)
         }
-        return tokens
+        return keepOrder(tokens, oldTokens)
     }
 
     const families = [...new Set(['color', ...familyKeys(fromRepo), ...familyKeys(existing)])]
@@ -523,7 +550,7 @@ export function mergeIntoArtifact(existing: DsTokens, fromRepo: DsTokens, option
         kept.push(`fonts/${font.family}`)
         if (!options.prune) typeOut.fonts.push(font)
     }
-    const groupNames = [...new Set([...repoType.groups.map(group => group.name), ...(oldType.groups ?? []).map(group => group.name)])]
+    const groupNames = keepOrder([...new Set([...repoType.groups.map(group => group.name), ...(oldType.groups ?? []).map(group => group.name)])].map(name => ({ name })), oldType.groups ?? []).map(group => group.name)
     for (const name of groupNames) {
         const repoGroup = repoType.groups.find(group => group.name === name)
         const oldGroup = (oldType.groups ?? []).find(group => group.name === name)
@@ -543,7 +570,7 @@ export function mergeIntoArtifact(existing: DsTokens, fromRepo: DsTokens, option
             kept.push(`style/${name}/${style.name}`)
             if (!options.prune) styles.push(style)
         }
-        if (styles.length) typeOut.groups.push({ ...oldGroup, ...repoGroup, name, styles })
+        if (styles.length) typeOut.groups.push({ ...oldGroup, ...repoGroup, name, styles: keepOrder(styles, oldGroup?.styles ?? []) })
     }
 
     // Keep the file's other keys. The file is written with sorted keys (sortedJson), so order doesn't matter here.
