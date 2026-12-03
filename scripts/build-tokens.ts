@@ -8,11 +8,11 @@
  * - theme.<id>.tokens.json: semantic tokens of one wall, with `$extensions.felixworks.theme`
  * - component.tokens.json: component tokens
  *
- * Writes src/tokens/_css-variables.scss, src/tokens/_font-faces.scss and src/tokens/index.ts.
+ * Writes src/tokens/_css-variables.scss, src/tokens/index.ts and src/fonts/fonts.css.
  * Runs with plain Node (native TypeScript type stripping), so only erasable TS syntax is allowed here.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import StyleDictionary from 'style-dictionary'
 
@@ -42,6 +42,7 @@ interface FontFace {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tokensDir = join(root, 'src/tokens')
+const fontsDir = join(root, 'src/fonts')
 const primitiveFile = join(tokensDir, 'primitive.tokens.json')
 const componentFile = join(tokensDir, 'component.tokens.json')
 
@@ -121,13 +122,13 @@ const fontFaces = plainTokens.filter(token => token.$extensions?.felixworks?.fon
     const [family] = token.$value as string[]
     return faces.map(face => `@font-face {
   font-family: "${family}";
-  src: url("../${face.file}") format("woff2");
+  src: url("./${relative(fontsDir, join(root, 'src', face.file))}") format("woff2");
   font-weight: ${face.weight};
   font-style: ${face.style};
   font-display: swap;
 }`)
 })
-writeFileSync(join(tokensDir, '_font-faces.scss'), `${[header('/*') + ' */', ...fontFaces].join('\n')}\n`)
+writeFileSync(join(fontsDir, 'fonts.css'), `${[header('/*') + ' */', ...fontFaces].join('\n')}\n`)
 
 const resolvedThemes = Object.fromEntries(themes.map(theme => [
     theme.id,

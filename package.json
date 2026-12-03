@@ -6,6 +6,7 @@
   "type": "module",
   "files": [
     "dist",
+    "src/fonts/*",
     "src/tokens/*.scss"
   ],
   "main": "./dist/felixworks-ui.umd.cjs",
@@ -18,6 +19,8 @@
       "require": "./dist/felixworks-ui.umd.cjs"
     },
     "./style.css": "./dist/felixworks-ui.css",
+    "./fonts.css": "./src/fonts/fonts.css",
+    "./fonts/*": "./src/fonts/*",
     "./tokens": {
       "sass": "./src/tokens/_index.scss",
       "default": "./src/tokens/_index.scss"

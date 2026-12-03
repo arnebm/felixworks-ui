@@ -21,7 +21,7 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
 | Design system tokens | `yarn ds:tokens <diff\|from-artifact\|to-artifact> <artifact tokens.json> [--base <meta.ref>]` (used by `/ds-sync`) |
 
-`src/tokens/_css-variables.scss`, `src/tokens/_font-faces.scss`, `src/tokens/index.ts` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
+`src/tokens/_css-variables.scss`, `src/tokens/index.ts`, `src/fonts/fonts.css` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
 
 CI runs all of these. Before you say the work is done, run lint:check, stylelint, type-check, the tests and the library build, and all of them must pass.
 
@@ -50,7 +50,7 @@ Tokens are W3C design tokens (DTCG format: `$value`, `$type`, `$description`, al
 
 The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today only `font.sans` does. The build works without theme files.
 
-The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-field`. Colour and dimension values are CSS strings. Font files are listed on `font.sans` under `$extensions.felixworks.fontFaces`.
+The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-field`. Colour and dimension values are CSS strings. Font files are listed on `font.sans` under `$extensions.felixworks.fontFaces`, with paths relative to `src/`. Their `@font-face` rules go to `src/fonts/fonts.css`, which ships next to the font files and is not part of `style.css`.
 
 ## Building a component from the spec
 

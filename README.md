@@ -85,6 +85,7 @@ The rules behind all this (naming, conflicts, releases, breaking changes) are in
 ```ts
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'felixworks-ui/style.css'
+import 'felixworks-ui/fonts.css'
 import { FwButton } from 'felixworks-ui'
 ```
 
@@ -108,4 +109,6 @@ Load the Phosphor weights the components use: `@phosphor-icons/web/regular`, `/b
 
 ### Font
 
-The library ships Basier Circle (400, 500, 600) in `style.css`, inlined as woff2. The app doesn't load its own copy. The `@font-face` rules are generated from `font.sans` in `primitive.tokens.json` by `yarn tokens`; the files live in `src/fonts/`.
+The library ships Basier Circle (400, 500, 600) as separate woff2 files. Import `felixworks-ui/fonts.css` once, after `style.css`: the app's bundler resolves its `url()`s and emits the files, so the browser fetches only the weights a page uses and caches them apart from the CSS. The app doesn't load its own copy. The files themselves are exported as `felixworks-ui/fonts/<file>.woff2`, for a `<link rel="preload">` or anything else that needs them.
+
+The `@font-face` rules in `src/fonts/fonts.css` are generated from `font.sans` in `primitive.tokens.json` by `yarn tokens`.
