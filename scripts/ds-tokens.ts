@@ -787,6 +787,19 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
 
 // CLI
 
+/**
+ * The design system without its provisional tokens: those whose usage starts with "Provisional". They stay in the
+ * design system until the first component that needs them brings them into code, in that component's PR.
+ */
+export function withoutProvisional(ds: DsTokens): DsTokens {
+    const out: DsTokens = { ...ds }
+    for (const family of familyKeys(ds)) {
+        const tokens = (ds[family] as DsFamily).tokens
+        out[family] = { ...(ds[family] as DsFamily), tokens: tokens.filter(token => !token.usage?.startsWith('Provisional')) }
+    }
+    return out
+}
+
 function readArtifact(file: string): DsTokens {
     if (!existsSync(file)) throw new Error(`No artifact tokens file at ${file}. Read project/tokens.json from the artifact first.`)
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -839,9 +852,11 @@ function main() {
     }
     const warnings: string[] = []
     const artifact = readArtifact(artifactFile)
+    // Provisional tokens are design-only: never applied to code, never reported as a difference.
+    const core = withoutProvisional(artifact)
     const repo = loadRepo()
 
-    const sides = values.base ? threeWay(repoToDs(loadRepo(values.base)), repoToDs(repo), artifact) : undefined
+    const sides = values.base ? threeWay(repoToDs(loadRepo(values.base)), repoToDs(repo), core) : undefined
     if (sides && command !== 'diff') {
         for (const key of sides.conflict) console.log(`! ${key} changed on both sides since ${values.base}: main wins${command === 'from-artifact' ? ', so it is not applied. Redo the design change on top of main.' : '.'}`)
     }
@@ -858,7 +873,7 @@ function main() {
     }
     else if (command === 'from-artifact') {
         const only = sides && new Set(sides.design)
-        const result = applyArtifact(repo, artifact, { componentGroups: componentGroups(), only, prune: values.prune })
+        const result = applyArtifact(repo, core, { componentGroups: componentGroups(), only, prune: values.prune })
         for (const line of result.changes) console.log(line)
         for (const line of result.problems) console.log(`! ${line}`)
         if (!values['dry-run']) {
@@ -884,7 +899,7 @@ function main() {
             }
         }
         else {
-            const changes = compare(code, artifact)
+            const changes = compare(code, core)
             if (values.json) console.log(JSON.stringify(changes, null, 2))
             else if (!changes.length) console.log('✔ In sync')
             else for (const change of changes) console.log(`${{ added: 'only in the artifact', changed: `differs (${change.what})`, removed: 'only in the repo' }[change.kind]}: ${change.key}`)

@@ -89,7 +89,13 @@ function css(value: unknown, type?: string): string {
 }
 
 const comment = (description?: string) => (description ? ` /* ${description} */` : '')
-const declaration = (token: TransformedToken, value: unknown) => `  --${token.name}: ${css(value, token.$type)};${comment(token.$description)}`
+// A type style is a `font` shorthand, plus its parts for Bootstrap's variables (`--bs-btn-font-size` and the like).
+function declaration(token: TransformedToken, value: unknown): string {
+    const main = `  --${token.name}: ${css(value, token.$type)};${comment(token.$description)}`
+    if (token.$type !== 'typography') return main
+    const { fontSize, fontWeight, lineHeight } = value as Record<string, unknown>
+    return [main, `  --${token.name}-size: ${css(fontSize)};`, `  --${token.name}-line-height: ${css(lineHeight)};`, `  --${token.name}-weight: ${css(fontWeight)};`].join('\n')
+}
 const block = (selector: string, tokens: TransformedToken[], resolved = false) =>
     `${selector} {\n${tokens.map(token => declaration(token, resolved ? token.$value : token.original.$value)).join('\n')}\n}`
 

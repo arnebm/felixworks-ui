@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyArtifact, compare, cssToShadow, mergeIntoArtifact, nameToPath, repoToDs, shadowToCss, sortedJson, threeWay } from '../ds-tokens'
+import { applyArtifact, compare, cssToShadow, mergeIntoArtifact, nameToPath, repoToDs, shadowToCss, sortedJson, threeWay, withoutProvisional } from '../ds-tokens'
 
 import type { DsFamily, DsTokens, Repo } from '../ds-tokens'
 
@@ -153,6 +153,15 @@ describe('ds-tokens', () => {
         }
         const { tokens } = mergeIntoArtifact(existing, ds)
         expect((tokens.color as DsFamily).tokens.map(token => token.name)).toEqual(['color-bg-page', 'blue-700', 'blue-900', 'beige-50'])
+    })
+
+    it('leaves provisional tokens in the design system', () => {
+        const ds = repoToDs(fixture())
+        ds.color!.tokens.push({ name: 'color-bg-muted', usage: 'Provisional: added in the pull request of the first component that needs it.', value: '{beige-50}' })
+        const repo = fixture()
+        applyArtifact(repo, withoutProvisional(ds))
+        expect(repo.themes[0].data).not.toHaveProperty('color.bg.muted')
+        expect(compare(repoToDs(repo), withoutProvisional(ds))).toEqual([])
     })
 
     it('tells which side changed a token', () => {

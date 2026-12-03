@@ -1,241 +1,115 @@
 {
-  "white": {
-    "$type": "color",
-    "$value": "#ffffff",
-    "$description": "Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue)."
-  },
   "beige": {
     "50": {
+      "$description": "Used by color-bg-page (beige, coperama), color-bg-field-on-card (beige, coperama). Replaces --beige.",
       "$type": "color",
-      "$value": "#f7f5f1",
-      "$description": "Used by color-bg-page (beige, coperama), color-bg-field-on-card (beige, coperama). Replaces --beige."
-    }
-  },
-  "grey": {
-    "150": {
-      "$type": "color",
-      "$value": "#eaeaea",
-      "$description": "Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue). Replaces --grey-1."
-    },
-    "200": {
-      "$type": "color",
-      "$value": "#dddddd",
-      "$description": "Used by color-border-default (beige, coperama)."
-    },
-    "250": {
-      "$type": "color",
-      "$value": "#dde2e6",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app."
-    },
-    "400": {
-      "$type": "color",
-      "$value": "#aeaeae",
-      "$description": "Used by color-border-default-strong (beige, coperama), color-border-field (beige, coperama). Replaces --grey-2."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#737373",
-      "$description": "Used by color-text-default-disabled (beige, coperama)."
-    }
-  },
-  "slate": {
-    "300": {
-      "$type": "color",
-      "$value": "#a4acb3",
-      "$description": "Used by color-text-muted (blue), color-icon-muted. Replaces --grey-4."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#5d7080",
-      "$description": "Used by color-text-muted (beige, coperama), color-text-default-disabled (blue). Replaces --grey-3, --dark-blue-secondary."
-    }
-  },
-  "blue": {
-    "200": {
-      "$type": "color",
-      "$value": "#a8b9d8",
-      "$description": "No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour."
-    },
-    "300": {
-      "$type": "color",
-      "$value": "#719ece",
-      "$description": "No core semantic token uses it yet. Planned: component token event-border; not a semantic colour."
-    },
-    "500": {
-      "$type": "color",
-      "$value": "#056ab2",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-action-primary-pressed (beige wall); its focus shadow goes to the shadow family."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#445d79",
-      "$description": "Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue)."
-    },
-    "700": {
-      "$type": "color",
-      "$value": "#2f4053",
-      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue). Replaces --medium-blue, --dark-blue (coperama)."
-    },
-    "800": {
-      "$type": "color",
-      "$value": "#18344a",
-      "$description": "Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue)."
-    },
-    "850": {
-      "$type": "color",
-      "$value": "#162a3f",
-      "$description": "Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input."
-    },
-    "900": {
-      "$type": "color",
-      "$value": "#03233a",
-      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text."
-    },
-    "950": {
-      "$type": "color",
-      "$value": "#121c25",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-inverse-strong (darkest fills: dark button, agency card)."
-    }
-  },
-  "cyan": {
-    "50": {
-      "$type": "color",
-      "$value": "#e2f5fa",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-info-subtle."
-    },
-    "400": {
-      "$type": "color",
-      "$value": "#4be1e1",
-      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#00abab",
-      "$description": "Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama)."
-    }
-  },
-  "teal": {
-    "500": {
-      "$type": "color",
-      "$value": "#159b8b",
-      "$description": "Used by color-bg-accent (coperama). Replaces --orange (coperama)."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#117e72",
-      "$description": "Used by color-bg-accent-hover (coperama)."
-    },
-    "700": {
-      "$type": "color",
-      "$value": "#0d6258",
-      "$description": "Used by color-bg-accent-pressed (coperama)."
-    },
-    "900": {
-      "$type": "color",
-      "$value": "#183e3d",
-      "$description": "Used by color-bg-success-subtle (blue)."
-    }
-  },
-  "green": {
-    "100": {
-      "$type": "color",
-      "$value": "#def1e1",
-      "$description": "Used by color-bg-success-subtle (beige, coperama). Replaces --light-green."
-    },
-    "300": {
-      "$type": "color",
-      "$value": "#86ce8f",
-      "$description": "Used by color-bg-success, color-text-success (blue), color-icon-success (blue). Replaces --green."
-    },
-    "500": {
-      "$type": "color",
-      "$value": "#4caf50",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1)."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#529758",
-      "$description": "Used by color-icon-success (beige, coperama). Replaces --dark-green."
-    },
-    "700": {
-      "$type": "color",
-      "$value": "#198754",
-      "$description": "Used by color-text-success (beige, coperama)."
-    }
-  },
-  "yellow": {
-    "400": {
-      "$type": "color",
-      "$value": "#ffc107",
-      "$description": "Used by color-bg-warning. From Figma (Action Yellow); not in the app."
-    }
-  },
-  "orange": {
-    "50": {
-      "$type": "color",
-      "$value": "#fef0dc",
-      "$description": "Used by color-bg-warning-subtle."
-    },
-    "200": {
-      "$type": "color",
-      "$value": "#ffcf98",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-accent-subtle-selected (planning selection)."
-    },
-    "300": {
-      "$type": "color",
-      "$value": "#ffbb6e",
-      "$description": "No core semantic token uses it yet. Planned: color-bg-accent-subtle-hover."
-    },
-    "500": {
-      "$type": "color",
-      "$value": "#fe9a28",
-      "$description": "Used by color-bg-accent (beige, blue). Replaces --orange."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#df7700",
-      "$description": "Used by color-bg-accent-hover (beige, blue). Replaces --orange-hover."
-    },
-    "700": {
-      "$type": "color",
-      "$value": "#be6500",
-      "$description": "Used by color-bg-accent-pressed (beige, blue). Replaces --orange-active."
-    }
-  },
-  "red": {
-    "100": {
-      "$type": "color",
-      "$value": "#fbdddc",
-      "$description": "Used by color-bg-danger-subtle (beige, coperama)."
-    },
-    "500": {
-      "$type": "color",
-      "$value": "#eb564f",
-      "$description": "Used by color-bg-danger, color-text-danger (blue), color-border-danger-strong (blue), color-icon-danger. Replaces --red."
-    },
-    "600": {
-      "$type": "color",
-      "$value": "#dc3545",
-      "$description": "Used by color-border-danger-strong (beige, coperama)."
-    },
-    "800": {
-      "$type": "color",
-      "$value": "#9e2531",
-      "$description": "Used by color-text-danger (beige, coperama)."
-    },
-    "900": {
-      "$type": "color",
-      "$value": "#382c3d",
-      "$description": "Used by color-bg-danger-subtle (blue)."
+      "$value": "#f7f5f1"
     }
   },
   "black": {
+    "$description": "No core semantic token uses it yet. Planned: shadow family only (with transparency); not a semantic colour.",
     "$type": "color",
-    "$value": "#000000",
-    "$description": "No core semantic token uses it yet. Planned: shadow family only (with transparency); not a semantic colour."
+    "$value": "#000000"
+  },
+  "blue": {
+    "200": {
+      "$description": "No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour.",
+      "$type": "color",
+      "$value": "#a8b9d8"
+    },
+    "300": {
+      "$description": "No core semantic token uses it yet. Planned: component token event-border; not a semantic colour.",
+      "$type": "color",
+      "$value": "#719ece"
+    },
+    "500": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-action-primary-pressed (beige wall); its focus shadow goes to the shadow family.",
+      "$type": "color",
+      "$value": "#056ab2"
+    },
+    "600": {
+      "$description": "Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue).",
+      "$type": "color",
+      "$value": "#445d79"
+    },
+    "700": {
+      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue). Replaces --medium-blue, --dark-blue (coperama).",
+      "$type": "color",
+      "$value": "#2f4053"
+    },
+    "800": {
+      "$description": "Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue).",
+      "$type": "color",
+      "$value": "#18344a"
+    },
+    "850": {
+      "$description": "Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input.",
+      "$type": "color",
+      "$value": "#162a3f"
+    },
+    "900": {
+      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text.",
+      "$type": "color",
+      "$value": "#03233a"
+    },
+    "950": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-inverse-strong (darkest fills: dark button, agency card).",
+      "$type": "color",
+      "$value": "#121c25"
+    }
+  },
+  "border": {
+    "width-1": {
+      "$description": "Default line: field underline, card and table borders, dividers. 70 uses in the app.",
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "width-2": {
+      "$description": "Emphasis line: focus and selected states, the active tab, a field in error. 37 uses in the app.",
+      "$type": "dimension",
+      "$value": "2px"
+    }
+  },
+  "cyan": {
+    "400": {
+      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue.",
+      "$type": "color",
+      "$value": "#4be1e1"
+    },
+    "50": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-info-subtle.",
+      "$type": "color",
+      "$value": "#e2f5fa"
+    },
+    "600": {
+      "$description": "Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama).",
+      "$type": "color",
+      "$value": "#00abab"
+    }
   },
   "font": {
     "sans": {
+      "$extensions": {
+        "felixworks": {
+          "fontFaces": [
+            {
+              "file": "fonts/basiercircle-regular-webfont.woff2",
+              "style": "normal",
+              "weight": 400
+            },
+            {
+              "file": "fonts/basiercircle-medium-webfont.woff2",
+              "style": "normal",
+              "weight": 500
+            },
+            {
+              "file": "fonts/basiercircle-semibold-webfont.woff2",
+              "style": "normal",
+              "weight": 600
+            }
+          ]
+        }
+      },
       "$type": "fontFamily",
       "$value": [
         "Basier Circle",
@@ -243,28 +117,399 @@
         "-apple-system",
         "Segoe UI",
         "sans-serif"
-      ],
-      "$extensions": {
-        "felixworks": {
-          "fontFaces": [
-            {
-              "file": "fonts/basiercircle-regular-webfont.woff2",
-              "weight": 400,
-              "style": "normal"
-            },
-            {
-              "file": "fonts/basiercircle-medium-webfont.woff2",
-              "weight": 500,
-              "style": "normal"
-            },
-            {
-              "file": "fonts/basiercircle-semibold-webfont.woff2",
-              "weight": 600,
-              "style": "normal"
-            }
-          ]
-        }
+      ]
+    },
+    "weight-medium": {
+      "$description": "Buttons, labels, tabs, the chosen option. 112 uses in the app, including --font-medium (450, which renders as 500 because Basier Circle has no 450).",
+      "$type": "number",
+      "$value": 500
+    },
+    "weight-regular": {
+      "$description": "Body text, fields, headings. 59 uses in the app.",
+      "$type": "number",
+      "$value": 400
+    },
+    "weight-semibold": {
+      "$description": "Strong emphasis: amounts, totals, names. 28 uses in the app, including 700 and bold (rendered as 600: there is no bold file).",
+      "$type": "number",
+      "$value": 600
+    }
+  },
+  "green": {
+    "100": {
+      "$description": "Used by color-bg-success-subtle (beige, coperama). Replaces --light-green.",
+      "$type": "color",
+      "$value": "#def1e1"
+    },
+    "300": {
+      "$description": "Used by color-bg-success, color-text-success (blue), color-icon-success (blue). Replaces --green.",
+      "$type": "color",
+      "$value": "#86ce8f"
+    },
+    "500": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1).",
+      "$type": "color",
+      "$value": "#4caf50"
+    },
+    "600": {
+      "$description": "Used by color-icon-success (beige, coperama). Replaces --dark-green.",
+      "$type": "color",
+      "$value": "#529758"
+    },
+    "700": {
+      "$description": "Used by color-text-success (beige, coperama).",
+      "$type": "color",
+      "$value": "#198754"
+    }
+  },
+  "grey": {
+    "150": {
+      "$description": "Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue). Replaces --grey-1.",
+      "$type": "color",
+      "$value": "#eaeaea"
+    },
+    "200": {
+      "$description": "Used by color-border-default (beige, coperama).",
+      "$type": "color",
+      "$value": "#dddddd"
+    },
+    "250": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app.",
+      "$type": "color",
+      "$value": "#dde2e6"
+    },
+    "400": {
+      "$description": "Used by color-border-default-strong (beige, coperama), color-border-field (beige, coperama). Replaces --grey-2.",
+      "$type": "color",
+      "$value": "#aeaeae"
+    },
+    "600": {
+      "$description": "Used by color-text-default-disabled (beige, coperama).",
+      "$type": "color",
+      "$value": "#737373"
+    }
+  },
+  "orange": {
+    "200": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-accent-subtle-selected (planning selection).",
+      "$type": "color",
+      "$value": "#ffcf98"
+    },
+    "300": {
+      "$description": "No core semantic token uses it yet. Planned: color-bg-accent-subtle-hover.",
+      "$type": "color",
+      "$value": "#ffbb6e"
+    },
+    "50": {
+      "$description": "Used by color-bg-warning-subtle.",
+      "$type": "color",
+      "$value": "#fef0dc"
+    },
+    "500": {
+      "$description": "Used by color-bg-accent (beige, blue). Replaces --orange.",
+      "$type": "color",
+      "$value": "#fe9a28"
+    },
+    "600": {
+      "$description": "Used by color-bg-accent-hover (beige, blue). Replaces --orange-hover.",
+      "$type": "color",
+      "$value": "#df7700"
+    },
+    "700": {
+      "$description": "Used by color-bg-accent-pressed (beige, blue). Replaces --orange-active.",
+      "$type": "color",
+      "$value": "#be6500"
+    }
+  },
+  "radius": {
+    "2xl": {
+      "$description": "Modals. Not in the app's styles yet: it comes from the old design system's modal.",
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "circle": {
+      "$description": "Circles: avatars, indicator dots, round icon buttons. 35 uses in the app.",
+      "$type": "dimension",
+      "$value": "50%"
+    },
+    "lg": {
+      "$description": "Content cards: event, registration, hours and employee cards. 12 uses in the app (with 15px folded in).",
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "md": {
+      "$description": "Buttons, fields, dropdown panels, tables and calendars. 121 uses in the app (with 10px, 12px folded in).",
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "pill": {
+      "$description": "Fully rounded ends: segmented control, period navigator, search field, round field. 13 uses in the app (100px, 1000px and 160px).",
+      "$type": "dimension",
+      "$value": "9999px"
+    },
+    "sm": {
+      "$description": "Small parts: chips, tags, tooltips, the toast's left corners, checkboxes. 60 uses in the app (with 2px, 3.2px, 5px, 6px folded in).",
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "xl": {
+      "$description": "Large panels and round dropdown panels: event detail panel, dress-code bar. 19 uses in the app (with 20px folded in).",
+      "$type": "dimension",
+      "$value": "24px"
+    }
+  },
+  "red": {
+    "100": {
+      "$description": "Used by color-bg-danger-subtle (beige, coperama).",
+      "$type": "color",
+      "$value": "#fbdddc"
+    },
+    "500": {
+      "$description": "Used by color-bg-danger, color-text-danger (blue), color-border-danger-strong (blue), color-icon-danger. Replaces --red.",
+      "$type": "color",
+      "$value": "#eb564f"
+    },
+    "600": {
+      "$description": "Used by color-border-danger-strong (beige, coperama).",
+      "$type": "color",
+      "$value": "#dc3545"
+    },
+    "800": {
+      "$description": "Used by color-text-danger (beige, coperama).",
+      "$type": "color",
+      "$value": "#9e2531"
+    },
+    "900": {
+      "$description": "Used by color-bg-danger-subtle (blue).",
+      "$type": "color",
+      "$value": "#382c3d"
+    }
+  },
+  "size": {
+    "control-lg": {
+      "$description": "Height of large fields, toasts and the add button. Also the minimum touch target on small screens.",
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "control-md": {
+      "$description": "Default height of buttons, fields, segmented controls and the period navigator.",
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "control-sm": {
+      "$description": "Height of small buttons, small fields and compact controls.",
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "icon-md": {
+      "$description": "Default icon size.",
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "icon-sm": {
+      "$description": "Icons in small buttons and fields.",
+      "$type": "dimension",
+      "$value": "16px"
+    }
+  },
+  "slate": {
+    "300": {
+      "$description": "Used by color-text-muted (blue), color-icon-muted. Replaces --grey-4.",
+      "$type": "color",
+      "$value": "#a4acb3"
+    },
+    "600": {
+      "$description": "Used by color-text-muted (beige, coperama), color-text-default-disabled (blue). Replaces --grey-3, --dark-blue-secondary.",
+      "$type": "color",
+      "$value": "#5d7080"
+    }
+  },
+  "space": {
+    "0-5": {
+      "$description": "Hairline gaps: an underline offset, a badge inside a field. 14 uses in the app (with 2.4px folded in).",
+      "$type": "dimension",
+      "$value": "0.125rem"
+    },
+    "1": {
+      "$description": "Label to field, icon to text in tight controls, Bootstrap 1. 138 uses in the app (with 5px folded in).",
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "1-5": {
+      "$description": "Vertical padding of compact panels. 31 uses in the app (with 5.6px, 6.4px, 7px folded in).",
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "10": {
+      "$description": "Navbar side padding, gap between menu columns. 8 uses in the app.",
+      "$type": "dimension",
+      "$value": "2.5rem"
+    },
+    "12": {
+      "$description": "Space between page sections, Bootstrap 5. 24 uses in the app (with 52px, 56px folded in).",
+      "$type": "dimension",
+      "$value": "3rem"
+    },
+    "16": {
+      "$description": "Large gaps, such as before the break field in an allocation row. 1 use in the app.",
+      "$type": "dimension",
+      "$value": "4rem"
+    },
+    "2": {
+      "$description": "Icon to label in buttons, field to helper text, rows in a list, Bootstrap 2. 322 uses in the app (with 7.2px folded in).",
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "2-5": {
+      "$description": "Vertical padding of fields and medium buttons. 12 uses in the app (with 10.4px folded in).",
+      "$type": "dimension",
+      "$value": "0.625rem"
+    },
+    "20": {
+      "$description": "Page top and bottom spacing on large screens. 4 uses in the app.",
+      "$type": "dimension",
+      "$value": "5rem"
+    },
+    "3": {
+      "$description": "Horizontal padding of fields and options, gaps in a toolbar. 127 uses in the app (with 13.6px folded in).",
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "4": {
+      "$description": "Button horizontal padding, card padding on small screens, Bootstrap 3. The most used step. 347 uses in the app.",
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "5": {
+      "$description": "Padding of compact cards and list rows. 50 uses in the app.",
+      "$type": "dimension",
+      "$value": "1.25rem"
+    },
+    "6": {
+      "$description": "Gaps between stacked groups, toast padding, Bootstrap 4. 78 uses in the app (with 28px folded in).",
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "8": {
+      "$description": "Card and modal padding, gap between modal header, body and footer. 109 uses in the app.",
+      "$type": "dimension",
+      "$value": "2rem"
+    }
+  },
+  "teal": {
+    "500": {
+      "$description": "Used by color-bg-accent (coperama). Replaces --orange (coperama).",
+      "$type": "color",
+      "$value": "#159b8b"
+    },
+    "600": {
+      "$description": "Used by color-bg-accent-hover (coperama).",
+      "$type": "color",
+      "$value": "#117e72"
+    },
+    "700": {
+      "$description": "Used by color-bg-accent-pressed (coperama).",
+      "$type": "color",
+      "$value": "#0d6258"
+    },
+    "900": {
+      "$description": "Used by color-bg-success-subtle (blue).",
+      "$type": "color",
+      "$value": "#183e3d"
+    }
+  },
+  "type": {
+    "body-md": {
+      "$description": "Body text, options, toasts. 16px on 20px. 93 font-size uses in the app (with 15.2px, 17.6px, 18px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": "1.25rem"
       }
+    },
+    "body-sm": {
+      "$description": "Field values, table rows, helper text, small screens. 14px on 20px. 109 font-size uses in the app (with 13.6px, 14.4px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": "1.25rem"
+      }
+    },
+    "caption": {
+      "$description": "Captions, meta text, badges. 12px on 16px. 54 font-size uses in the app (with 12.8px, 10.4px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "0.75rem",
+        "fontWeight": 400,
+        "lineHeight": "1rem"
+      }
+    },
+    "heading-lg": {
+      "$description": "Page titles. 32px on 40px. 18 font-size uses in the app (with 40px, 48px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "2rem",
+        "fontWeight": 400,
+        "lineHeight": "2.5rem"
+      }
+    },
+    "heading-md": {
+      "$description": "Section titles, modal titles. 24px on 30px. 65 font-size uses in the app (with 28px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "1.5rem",
+        "fontWeight": 400,
+        "lineHeight": "1.875rem"
+      }
+    },
+    "heading-sm": {
+      "$description": "Card titles, subsections (h4 in the app). 20px on 24px. 69 font-size uses in the app (with 19.2px, 21.28px, 22px folded in).",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "1.25rem",
+        "fontWeight": 400,
+        "lineHeight": "1.5rem"
+      }
+    },
+    "label-md": {
+      "$description": "Button labels, tabs, the chosen option. 16px on 20px. Same size as the body style, at medium weight.",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "1rem",
+        "fontWeight": 500,
+        "lineHeight": "1.25rem"
+      }
+    },
+    "label-sm": {
+      "$description": "Field labels, small buttons, column headings. 14px on 20px. Same size as the body style, at medium weight.",
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "lineHeight": "1.25rem"
+      }
+    }
+  },
+  "white": {
+    "$description": "Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue).",
+    "$type": "color",
+    "$value": "#ffffff"
+  },
+  "yellow": {
+    "400": {
+      "$description": "Used by color-bg-warning. From Figma (Action Yellow); not in the app.",
+      "$type": "color",
+      "$value": "#ffc107"
     }
   }
 }
