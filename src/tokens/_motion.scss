@@ -1,0 +1,11 @@
+// Motion only for people who haven't asked their system to reduce it. Put every transition and animation inside:
+//   .fw-button {
+//       @include motion {
+//           transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+//       }
+//   }
+@mixin motion {
+    @media (prefers-reduced-motion: no-preference) {
+        @content;
+    }
+}
