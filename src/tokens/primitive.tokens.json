@@ -158,6 +158,11 @@
       "$type": "color",
       "$value": "#86ce8f"
     },
+    "400": {
+      "$description": "Used by color-bg-action-success-hover: green-500 with 25% white (7.6:1 with dark text).",
+      "$type": "color",
+      "$value": "#79c37c"
+    },
     "500": {
       "$description": "No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1).",
       "$type": "color",
@@ -309,6 +314,11 @@
       "$type": "color",
       "$value": "#fbdddc"
     },
+    "400": {
+      "$description": "Used by color-bg-action-danger-hover: red-500 with 25% white, so dark text gains contrast on hover (6.2:1).",
+      "$type": "color",
+      "$value": "#f0807b"
+    },
     "500": {
       "$description": "Used by color-bg-danger, color-text-danger (blue), color-border-danger-strong (blue), color-icon-danger. Replaces --red.",
       "$type": "color",
@@ -442,6 +452,11 @@
     }
   },
   "teal": {
+    "400": {
+      "$description": "Used by color-bg-action-accent-hover (Coperama): teal-500 with 25% white (6.5:1 with dark text).",
+      "$type": "color",
+      "$value": "#50b4a8"
+    },
     "500": {
       "$description": "Used by color-bg-accent (coperama). Replaces --orange (coperama).",
       "$type": "color",

@@ -24,6 +24,7 @@
   --font-weight-semibold: 600; /* Strong emphasis: amounts, totals, names. 28 uses in the app, including 700 and bold (rendered as 600: there is no bold file). */
   --green-100: #def1e1; /* Used by color-bg-success-subtle (beige, coperama). Replaces --light-green. */
   --green-300: #86ce8f; /* Used by color-bg-success, color-text-success (blue), color-icon-success (blue). Replaces --green. */
+  --green-400: #79c37c; /* Used by color-bg-action-success-hover: green-500 with 25% white (7.6:1 with dark text). */
   --green-500: #4caf50; /* No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1). */
   --green-600: #529758; /* Used by color-icon-success (beige, coperama). Replaces --dark-green. */
   --green-700: #198754; /* Used by color-text-success (beige, coperama). */
@@ -53,6 +54,7 @@
   --radius-sm: 4px; /* Small parts: chips, tags, tooltips, the toast's left corners, checkboxes. 60 uses in the app (with 2px, 3.2px, 5px, 6px folded in). */
   --radius-xl: 24px; /* Large panels and round dropdown panels: event detail panel, dress-code bar. 19 uses in the app (with 20px folded in). */
   --red-100: #fbdddc; /* Used by color-bg-danger-subtle (beige, coperama). */
+  --red-400: #f0807b; /* Used by color-bg-action-danger-hover: red-500 with 25% white, so dark text gains contrast on hover (6.2:1). */
   --red-500: #eb564f; /* Used by color-bg-danger, color-text-danger (blue), color-border-danger-strong (blue), color-icon-danger. Replaces --red. */
   --red-600: #dc3545; /* Used by color-border-danger-strong (beige, coperama). */
   --red-800: #9e2531; /* Used by color-text-danger (beige, coperama). */
@@ -78,6 +80,7 @@
   --space-0-5: 0.125rem; /* Hairline gaps: an underline offset, a badge inside a field. 14 uses in the app (with 2.4px folded in). */
   --space-1-5: 0.375rem; /* Vertical padding of compact panels. 31 uses in the app (with 5.6px, 6.4px, 7px folded in). */
   --space-2-5: 0.625rem; /* Vertical padding of fields and medium buttons. 12 uses in the app (with 10.4px folded in). */
+  --teal-400: #50b4a8; /* Used by color-bg-action-accent-hover (Coperama): teal-500 with 25% white (6.5:1 with dark text). */
   --teal-500: #159b8b; /* Used by color-bg-accent (coperama). Replaces --orange (coperama). */
   --teal-600: #117e72; /* Used by color-bg-accent-hover (coperama). */
   --teal-700: #0d6258; /* Used by color-bg-accent-pressed (coperama). */
@@ -121,13 +124,24 @@
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--orange-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--orange-700); /* Accent fill, pressed. */
+  --color-bg-action-accent: var(--orange-500); /* Accent button: Cancel in modals. Dark text on it. */
+  --color-bg-action-accent-hover: var(--orange-300); /* Accent button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
+  --color-bg-action-danger-hover: var(--red-400); /* Danger button, hover: lighter, so the dark text gains contrast (6.2:1). */
+  --color-bg-action-dark: var(--blue-950); /* Dark button: export-type actions. On beige only: on the blue wall it does not stand out. */
+  --color-bg-action-dark-hover: var(--blue-800); /* Dark button, hover. */
   --color-bg-action-primary: var(--blue-900); /* Primary button. */
-  --color-bg-action-primary-hover: var(--blue-600); /* Primary button, hover. */
+  --color-bg-action-primary-hover: var(--blue-600); /* Primary button, hover. On hover a button with dark text gets lighter, one with light text darker, so the text never loses contrast; pressed is the hover fill plus a 1px press. */
   --color-bg-action-secondary: var(--cyan-400); /* Secondary button. */
   --color-bg-action-secondary-hover: var(--cyan-600); /* Secondary button, hover. */
+  --color-bg-action-success: var(--green-500); /* Success (confirm) button. Dark text on it (5.8:1). */
+  --color-bg-action-success-hover: var(--green-400); /* Success button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-tertiary: var(--blue-700); /* Tertiary button: neutral actions (Bekijken). Slate with white text on beige, white with navy text on blue. */
+  --color-bg-action-tertiary-hover: var(--blue-600); /* Tertiary button, hover. */
   --color-bg-card: var(--white); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
   --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. */
+  --color-bg-default-hover: var(--grey-200); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--white); /* Field background on the page. */
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
@@ -148,8 +162,14 @@
   --color-icon-default: var(--blue-900); /* Icons. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
+  --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
+  --color-text-action-accent: var(--blue-900); /* Text on the accent button. */
+  --color-text-action-danger: var(--blue-900); /* Text on the danger button. */
+  --color-text-action-dark: var(--white); /* Text on the dark button. */
   --color-text-action-primary: var(--white); /* Text on the primary button. */
   --color-text-action-secondary: var(--blue-900); /* Text on the secondary button. */
+  --color-text-action-success: var(--blue-900); /* Text on the success button. */
+  --color-text-action-tertiary: var(--white); /* Text on the tertiary button. */
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
@@ -162,13 +182,24 @@
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--orange-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--orange-700); /* Accent fill, pressed. */
+  --color-bg-action-accent: var(--orange-500); /* Accent button: Cancel in modals. Dark text on it. */
+  --color-bg-action-accent-hover: var(--orange-300); /* Accent button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
+  --color-bg-action-danger-hover: var(--red-400); /* Danger button, hover: lighter, so the dark text gains contrast (6.2:1). */
+  --color-bg-action-dark: var(--blue-950); /* Dark button: export-type actions. On beige only: on the blue wall it does not stand out. */
+  --color-bg-action-dark-hover: var(--blue-800); /* Dark button, hover. */
   --color-bg-action-primary: var(--cyan-400); /* Primary button. */
-  --color-bg-action-primary-hover: var(--cyan-600); /* Primary button, hover. */
+  --color-bg-action-primary-hover: var(--cyan-600); /* Primary button, hover. On hover a button with dark text gets lighter, one with light text darker, so the text never loses contrast; pressed is the hover fill plus a 1px press. */
   --color-bg-action-secondary: var(--blue-700); /* Secondary button. */
   --color-bg-action-secondary-hover: var(--blue-600); /* Secondary button, hover. */
+  --color-bg-action-success: var(--green-500); /* Success (confirm) button. Dark text on it (5.8:1). */
+  --color-bg-action-success-hover: var(--green-400); /* Success button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-tertiary: var(--white); /* Tertiary button: neutral actions (Bekijken). Slate with white text on beige, white with navy text on blue. */
+  --color-bg-action-tertiary-hover: var(--grey-150); /* Tertiary button, hover. */
   --color-bg-card: var(--blue-850); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
   --color-bg-danger-subtle: var(--red-900); /* Danger badge and row background. */
+  --color-bg-default-hover: var(--blue-800); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--blue-850); /* Field background on the page. */
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
@@ -189,8 +220,14 @@
   --color-icon-default: var(--white); /* Icons. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-300); /* Success icons. */
+  --color-text-accent: var(--orange-500); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
+  --color-text-action-accent: var(--blue-900); /* Text on the accent button. */
+  --color-text-action-danger: var(--blue-900); /* Text on the danger button. */
+  --color-text-action-dark: var(--white); /* Text on the dark button. */
   --color-text-action-primary: var(--blue-900); /* Text on the primary button. */
   --color-text-action-secondary: var(--white); /* Text on the secondary button. */
+  --color-text-action-success: var(--blue-900); /* Text on the success button. */
+  --color-text-action-tertiary: var(--blue-900); /* Text on the tertiary button. */
   --color-text-danger: var(--red-500); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
@@ -203,13 +240,24 @@
   --color-bg-accent: var(--teal-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--teal-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--teal-700); /* Accent fill, pressed. */
+  --color-bg-action-accent: var(--teal-500); /* Accent button: Cancel in modals. Dark text on it. */
+  --color-bg-action-accent-hover: var(--teal-400); /* Accent button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
+  --color-bg-action-danger-hover: var(--red-400); /* Danger button, hover: lighter, so the dark text gains contrast (6.2:1). */
+  --color-bg-action-dark: var(--blue-950); /* Dark button: export-type actions. On beige only: on the blue wall it does not stand out. */
+  --color-bg-action-dark-hover: var(--blue-800); /* Dark button, hover. */
   --color-bg-action-primary: var(--blue-900); /* Primary button. */
-  --color-bg-action-primary-hover: var(--blue-600); /* Primary button, hover. */
+  --color-bg-action-primary-hover: var(--blue-600); /* Primary button, hover. On hover a button with dark text gets lighter, one with light text darker, so the text never loses contrast; pressed is the hover fill plus a 1px press. */
   --color-bg-action-secondary: var(--cyan-400); /* Secondary button. */
   --color-bg-action-secondary-hover: var(--cyan-600); /* Secondary button, hover. */
+  --color-bg-action-success: var(--green-500); /* Success (confirm) button. Dark text on it (5.8:1). */
+  --color-bg-action-success-hover: var(--green-400); /* Success button, hover: lighter, so the dark text gains contrast. */
+  --color-bg-action-tertiary: var(--blue-700); /* Tertiary button: neutral actions (Bekijken). Slate with white text on beige, white with navy text on blue. */
+  --color-bg-action-tertiary-hover: var(--blue-600); /* Tertiary button, hover. */
   --color-bg-card: var(--white); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
   --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. */
+  --color-bg-default-hover: var(--grey-200); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--white); /* Field background on the page. */
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
@@ -230,8 +278,14 @@
   --color-icon-default: var(--blue-900); /* Icons. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
+  --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
+  --color-text-action-accent: var(--blue-900); /* Text on the accent button. */
+  --color-text-action-danger: var(--blue-900); /* Text on the danger button. */
+  --color-text-action-dark: var(--white); /* Text on the dark button. */
   --color-text-action-primary: var(--white); /* Text on the primary button. */
   --color-text-action-secondary: var(--blue-900); /* Text on the secondary button. */
+  --color-text-action-success: var(--blue-900); /* Text on the success button. */
+  --color-text-action-tertiary: var(--white); /* Text on the tertiary button. */
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
