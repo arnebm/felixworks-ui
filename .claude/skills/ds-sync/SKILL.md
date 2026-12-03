@@ -51,7 +51,7 @@ A `ds-sync` PR that brings the design system's changes into the repo.
 5. **Records.** A row under `## Unreleased` in `CHANGELOG.md`: date, `ds-sync`, the change, the spec column `<design system title> <what>, version <version>`, and Breaking. Component READMEs name the version they were built from.
 6. **Checks.** All of these must pass: `yarn lint:check`, `yarn stylelint`, `yarn type-check`, `yarn vitest run`, `yarn build-only`. Then run `yarn tokens` and `git diff --exit-code src/tokens`: CI fails on drift.
 7. **PR.** Show the user what changed and ask before you commit, push and open the PR. Commit `[ds-sync] <summary>`, push, then `gh pr create --label ds-sync` with the PR template filled in: direction design → code, tokens changed, components affected, design system version.
-8. Tell the user: a developer reviews, the designer checks Storybook, and after the merge run `/ds-sync mark-synced`.
+8. Tell the user: a developer reviews, the designer checks Storybook, and after the merge run `/ds-sync mark-synced` and, when the change touches the package, release it (`yarn release`, AGENTS.md "Releases").
 
 ## code-to-design
 

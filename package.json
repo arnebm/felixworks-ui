@@ -46,7 +46,8 @@
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.ts",
     "ds:tokens": "node scripts/ds-tokens.ts",
-    "icons": "node scripts/sync-phosphor-icons.ts"
+    "icons": "node scripts/sync-phosphor-icons.ts",
+    "release": "node scripts/release.ts"
   },
   "peerDependencies": {
     "@phosphor-icons/web": "^2.1.2",

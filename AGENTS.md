@@ -19,6 +19,7 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Storybook build | `yarn build-storybook` |
 | Token build | `yarn tokens` (Style Dictionary, after changing a `src/tokens/*.tokens.json` file) |
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
+| Release | `yarn release <major\|minor\|patch>` on an up-to-date `main` (see "Releases") |
 | Design system tokens | `yarn ds:tokens <diff\|from-artifact\|to-artifact> <artifact tokens.json> [--base <meta.ref>]` (used by `/ds-sync`) |
 
 `src/tokens/_css-variables.scss`, `src/tokens/index.ts`, `src/fonts/fonts.css` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
@@ -104,11 +105,25 @@ The `/ds-sync` skill ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/S
 
 **Conflicts:** when both sides changed the same token or component, `main` wins. The side that syncs second starts from `main` and redoes its change on top.
 
-**Breaking changes** (a removed or renamed prop, token or event) are a major version. Felixworks-Frontend migrates every usage in the PR that bumps the tag.
+**Breaking changes** (a removed or renamed prop, token or event) are a major version, or a minor one while the version is `0.x`. Felixworks-Frontend migrates every usage in the PR that bumps the tag.
 
 ## Releases
 
-- Semver. `version` in `package.json` and a `vX.Y.Z` git tag on `main`, with the `CHANGELOG.md` section for that version.
+A change reaches Felixworks-Frontend only when it is released: the app installs a tag, not `main`.
+
+- **When:** after every merge to `main` that changes what the package ships (components, tokens, styles, fonts, exports, peer dependencies), the developer who merged it releases it. Rows that change nothing in the package (docs, tooling) don't need a release of their own; they go out with the next one. Don't let `## Unreleased` pile up: a release with one change is fine.
+- **Which version** (semver): breaking → major (minor while `0.x`); new component, prop, token or feature → minor; fix → patch.
+- **How:** on `main`, clean and up to date with `origin/main`:
+
+  ```sh
+  yarn release minor --dry-run   # check the version and what goes in
+  yarn release minor             # or major, patch, or an exact X.Y.Z
+  git push --atomic origin main vX.Y.Z
+  ```
+
+  `yarn release` refuses a version too small for the breaking rows in `## Unreleased`, runs the library build, sets `version` in `package.json`, renames `## Unreleased` to `## X.Y.Z (YYYY-MM-DD)` with a new empty `## Unreleased` above it, commits `Release vX.Y.Z` and creates the annotated tag. It doesn't push.
+- Then bump the tag in Felixworks-Frontend (with the migration, for a breaking release).
+- `version` in `package.json` and the `vX.Y.Z` tag always match, and the `CHANGELOG.md` section for that version lists what is in it.
 - Consumers install a tag: `"felixworks-ui": "github:arnebm/felixworks-ui#vX.Y.Z"`. Yarn runs `prepack`, which builds `dist/`, so the build must work from a clean checkout.
 - Never move or delete a published tag.
 
