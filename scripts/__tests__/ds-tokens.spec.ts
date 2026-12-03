@@ -138,6 +138,23 @@ describe('ds-tokens', () => {
         expect(mergeIntoArtifact(existing, ds, { prune: true }).tokens.radius).toBeUndefined()
     })
 
+    it('keeps the artifact order and puts a new token after the one it follows in the repo', () => {
+        const repo = fixture()
+        repo.primitive.blue = { 700: { $type: 'color', $value: '#123456' }, 900: { $type: 'color', $value: '#03233a' } }
+        const ds = repoToDs(repo)
+        const existing: DsTokens = {
+            color: { themes: ds.color!.themes, tokens: [
+                { name: 'color-bg-page', value: { dark: '{blue-900}', light: '{beige-50}' } },
+                { name: 'blue-900', value: '#03233a' },
+                { name: 'beige-50', value: '#f7f5f1' },
+            ] },
+            name: 'Felixworks',
+            version: 1,
+        }
+        const { tokens } = mergeIntoArtifact(existing, ds)
+        expect((tokens.color as DsFamily).tokens.map(token => token.name)).toEqual(['color-bg-page', 'blue-700', 'blue-900', 'beige-50'])
+    })
+
     it('tells which side changed a token', () => {
         const base = repoToDs(fixture())
         const code = repoToDs(fixture())
