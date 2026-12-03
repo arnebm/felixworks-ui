@@ -76,11 +76,8 @@ withDefaults(defineProps<${name}Props>(), {
 
 <style lang="scss">
 .${cls} {
+    /* Placeholder. Style with tokens only (var(--…) from src/tokens), never literal values. */
     display: block;
-    padding: var(--space-3);
-    border-bottom: 1px solid var(--color-border-field);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-field);
 }
 
 .${cls}-disabled {
@@ -90,6 +87,7 @@ withDefaults(defineProps<${name}Props>(), {
 `,
 
     [`${name}.stories.ts`]: `import ${name} from './${name}.vue'
+import { themes } from '../../tokens'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
@@ -116,17 +114,20 @@ export const Disabled: Story = {
     args: { disabled: true },
 }
 
+// One panel per theme in src/tokens; a single panel while the design system has no themes.
+const themeIds = Object.keys(themes)
+
 export const Themes: Story = {
     render: args => ({
         components: { ${name} },
-        setup: () => ({ args, themes: ['light', 'dark'] }),
+        setup: () => ({ args, themes: themeIds.length ? themeIds : [undefined] }),
         template: \`
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem;">
                 <div
                     v-for="theme in themes"
-                    :key="theme"
+                    :key="theme ?? 'default'"
                     :data-theme="theme"
-                    style="display: grid; gap: 1rem; padding: 1.5rem; background: var(--color-bg-page); color: var(--color-text-default);"
+                    style="display: grid; gap: 1rem; padding: 1.5rem;"
                 >
                     <${name} v-bind="args">Default</${name}>
                     <${name} v-bind="args" disabled>Disabled</${name}>

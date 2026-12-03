@@ -44,9 +44,10 @@ Tokens are W3C design tokens (DTCG format: `$value`, `$type`, `$description`, al
 | File | Contents |
 | --- | --- |
 | `primitive.tokens.json` | Primitives and plain tokens: colours (`blue.900`), `space`, `radius`, `font`, `text` (typography) |
-| `theme.light.tokens.json` | Semantic tokens for the Beige wall (`color.bg.field`, `shadow.overlay`). Default theme. |
-| `theme.dark.tokens.json` | The same tokens for the Blue wall. The build fails if a theme file misses a token. |
-| `component.tokens.json` | Component tokens (`dropdown.*`) |
+| `theme.<id>.tokens.json` | Semantic tokens for one theme (wall), one file per theme. The one with `$extensions.felixworks.theme.default` is the default. The build fails if a theme file misses a token another one has. |
+| `component.tokens.json` | Component tokens (`{component}.*`) |
+
+The design system is rebuilt one token family at a time, each in its own `ds-sync` PR: colour (with the themes), type, spacing, radius and borders, shadows, opacity and motion, layout. Until a family is in, its file or tokens don't exist; today only `font.sans` does. The build works without theme files.
 
 The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-field`. Colour and dimension values are CSS strings. Font files are listed on `font.sans` under `$extensions.felixworks.fontFaces`.
 
@@ -60,7 +61,7 @@ The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-fie
    It creates `src/components/FwTextInput/` (`.vue`, `.types.ts`, `.stories.ts`, `__tests__/*.spec.ts`, `README.md`, `index.ts`) and adds the export to `src/index.ts`.
 3. **Replace every placeholder** with the spec's props, events, slots, markup and styles. Use the spec's prop and event names. Use the right semantic element (native `<input>`, `<button>`, etc.), not a `div` with ARIA.
 4. **Props** go in `<Name>.types.ts` as an exported interface. Every prop gets a JSDoc comment, because Storybook shows it as the documentation. ESLint requires the interface members to be sorted alphabetically.
-5. **Stories:** keep the generated `Themes` story (Beige and Blue wall side by side) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, skeleton where relevant). Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync. Call `useArgs()` in the story's `render` function, not in Vue's `setup()`: Storybook hooks only work while the story renders, and calling one in `setup()` breaks the docs page.
+5. **Stories:** keep the generated `Themes` story (one panel per theme in `src/tokens`, side by side) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, skeleton where relevant). Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync. Call `useArgs()` in the story's `render` function, not in Vue's `setup()`: Storybook hooks only work while the story renders, and calling one in `setup()` breaks the docs page.
 6. **Tests:** cover the public behaviour: props, emitted events, v-model, slots, keyboard, attribute forwarding and ARIA wiring. Test through the DOM with `@vue/test-utils`, not through component internals.
 7. **README:** when to use it, and the spec version it was built from.
 8. **Changelog:** add a `CHANGELOG.md` entry that names the spec version it implements.
@@ -103,7 +104,7 @@ Changes go both ways, always through a pull request on this repo labelled `ds-sy
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`, `.dropdown`) and override them through Bootstrap's CSS variables (`--bs-btn-*`, `--bs-dropdown-*`).
 - **Bootstrap's JavaScript** may be used where Bootstrap already has the behaviour, so components behave like the rest of the app. Import the single plugin (`import { Dropdown } from 'bootstrap'`), create it in `onMounted` with `getOrCreateInstance` and `dispose()` it in `onBeforeUnmount`; keep `v-model` state in step with its events (`shown.bs.dropdown`, `hidden.bs.dropdown`). Bootstrap and `@popperjs/core` are peer dependencies and stay external in the build. Where Bootstrap has no plugin for the behaviour, the component owns it.
 - **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{state}`) and component tokens (`{component}-{part}-{property}-{context}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Opacity values and 1px borders are fine to hard-code.
-- **Walls:** the Beige wall (`light`) and the Blue wall (`dark`) from the spec, set with `data-theme="light|dark"` on any element. The Beige wall is the default on `:root`. Where a component looks different per wall beyond its colour tokens, declare its own switch variables on `:root, [data-theme="light"]` and `[data-theme="dark"]`. Components never check the theme; tokens change per theme. Stories show both themes side by side in a `Themes` story.
+- **Themes (walls):** the themes in `src/tokens`, set with `data-theme="<id>"` on any element; the default theme is on `:root`. Where a component looks different per theme beyond its colour tokens, declare its own switch variables per theme. Components never check the theme; tokens change per theme. Stories show every theme side by side in a `Themes` story.
 - **Unscoped styles.** Use `<style lang="scss">` without `scoped`, give every element a class prefixed with the component's root class (`.fw-text-input-…`). Low specificity lets parents override.
 - **No user-facing text** inside components. Take it as props or slots; the app translates it.
 - **Presentational only:** no store, router, API, i18n or app imports.
