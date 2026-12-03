@@ -50,11 +50,12 @@ const themes: Theme[] = readdirSync(tokensDir)
     .map(file => ({ ...JSON.parse(readFileSync(join(tokensDir, file), 'utf8')).$extensions.felixworks.theme, file: join(tokensDir, file) }))
     .sort((a: Theme, b: Theme) => Number(Boolean(b.default)) - Number(Boolean(a.default)))
 
-if (themes.length === 0 || !themes[0].default) throw new Error('One theme file needs $extensions.felixworks.theme.default: true')
+// No theme files is valid: the design system then has no themed tokens yet.
+if (themes.length > 0 && !themes[0].default) throw new Error('One theme file needs $extensions.felixworks.theme.default: true')
 
-async function loadTokens(theme: Theme): Promise<TransformedToken[]> {
+async function loadTokens(theme?: Theme): Promise<TransformedToken[]> {
     const sd = new StyleDictionary({
-        source: [primitiveFile, componentFile, theme.file],
+        source: [primitiveFile, componentFile, ...(theme ? [theme.file] : [])],
         platforms: { js: { transforms: ['name/kebab'] } },
         log: { verbosity: 'silent', warnings: 'disabled' },
     })
@@ -93,13 +94,17 @@ const block = (selector: string, tokens: TransformedToken[], resolved = false) =
 
 const byTheme = new Map(await Promise.all(themes.map(async theme => [theme.id, await loadTokens(theme)] as const)))
 const themeTokens = (theme: Theme) => byTheme.get(theme.id)!.filter(token => resolve(token.filePath) === theme.file)
-const [defaultTheme] = themes
-const plainTokens = byTheme.get(defaultTheme.id)!.filter(token => resolve(token.filePath) !== defaultTheme.file)
+const [defaultTheme] = themes as (Theme | undefined)[]
+const plainTokens = defaultTheme
+    ? byTheme.get(defaultTheme.id)!.filter(token => resolve(token.filePath) !== defaultTheme.file)
+    : await loadTokens()
 
 const pathsOf = (theme: Theme) => themeTokens(theme).map(token => token.name).sort().join(',')
-for (const theme of themes.slice(1)) {
-    if (pathsOf(theme) !== pathsOf(defaultTheme)) {
-        throw new Error(`theme.${theme.id}.tokens.json and theme.${defaultTheme.id}.tokens.json must define the same tokens`)
+if (defaultTheme) {
+    for (const theme of themes.slice(1)) {
+        if (pathsOf(theme) !== pathsOf(defaultTheme)) {
+            throw new Error(`theme.${theme.id}.tokens.json and theme.${defaultTheme.id}.tokens.json must define the same tokens`)
+        }
     }
 }
 
@@ -142,4 +147,5 @@ export const tokens = ${JSON.stringify(plain, null, 4)} as const
 export type FwTheme = keyof typeof themes
 `)
 
-console.log(`✔ Built ${plainTokens.length} plain tokens, ${themeTokens(defaultTheme).length} themed tokens and ${fontFaces.length} font faces (themes: ${themes.map(theme => theme.id).join(', ')})`)
+const themed = defaultTheme ? themeTokens(defaultTheme).length : 0
+console.log(`✔ Built ${plainTokens.length} plain tokens, ${themed} themed tokens and ${fontFaces.length} font faces (themes: ${themes.map(theme => theme.id).join(', ') || 'none'})`)

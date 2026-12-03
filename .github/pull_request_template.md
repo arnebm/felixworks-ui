@@ -14,6 +14,6 @@
 ## Checklist
 
 - [ ] `yarn tokens` run after changing a `*.tokens.json` file (CI fails on drift)
-- [ ] Stories and tests updated, checked on both walls
+- [ ] Stories and tests updated, checked in every theme
 - [ ] `CHANGELOG.md` entry
 - [ ] Design → code: the `CHANGELOG.md` row names the artifact version

@@ -36,7 +36,7 @@ src/components/FwButton/
 └── index.ts              # re-exports the component and its types
 ```
 
-Every story file gets a `Themes` story (Beige and Blue wall side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
+Every story file gets a `Themes` story (one panel per theme in `src/tokens`, side by side). Check the **Accessibility** panel in Storybook for axe violations. The full workflow, from spec to release, is in [AGENTS.md](AGENTS.md).
 
 ### Styling conventions
 
@@ -72,7 +72,7 @@ yarn link --private ../Felixworks-UI
 
 ### Themes
 
-The Beige wall is the default. Set `data-theme="dark"` (Blue wall) on any element to switch that subtree; `data-theme="light"` switches back.
+None yet: the colour tokens and their themes (the walls) come in their own `ds-sync` PR. A theme is then set with `data-theme="<id>"` on any element and switches that subtree.
 
 ### Icons
 
