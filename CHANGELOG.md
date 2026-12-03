@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.6.0 (2026-12-03)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-03 | — | Tooling: `yarn release <major\|minor\|patch\|X.Y.Z>` cuts a release from `main`: it checks the version against the breaking rows in Unreleased, builds, sets `version`, dates the CHANGELOG section, commits and tags. AGENTS.md "Releases" now says when to release (after every merge that changes the package) and which version; breaking changes are a minor version while `0.x`. No change to the package. | — | No |
 | 2026-12-03 | ds-sync | Colour tokens from the colour audit of Felixworks-Frontend: 43 primitives (`blue-900`, `orange-500`, …) and 37 core semantic tokens in three themes, `beige` (default), `blue` and `coperama`. New naming: `color-{property}-{role}-{emphasis}-{state}-{context}`. [docs/colour-mapping.md](docs/colour-mapping.md) maps every app variable and hard-coded colour to its new token. Known contrast gaps are noted on `color-border-field`, `color-text-success` and `color-text-danger`. | Felixworks design system, version 1796302345-a6ad | No |
 | 2026-12-03 | ds-sync | Basier Circle ships as separate woff2 files instead of inlined in `style.css`, so `style.css` is about 63 KB smaller. Apps add `import 'felixworks-ui/fonts.css'` after `style.css`; their bundler emits the font files, the browser fetches only the weights in use and caches them on their own. The files are exported as `felixworks-ui/fonts/*`. `yarn tokens` writes the `@font-face` rules to `src/fonts/fonts.css` instead of `src/tokens/_font-faces.scss`. | — (code → design) | Yes |
