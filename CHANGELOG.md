@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | ds-sync | New component **FwDivider** (Layout): a thin line between blocks or items, line only. `orientation` `horizontal` (an `<hr>`) or `vertical` (`role="separator"`, stretches to its row, at least 16px, or `length` in px), tones `default`, `strong` and `subtle`, `spacing` `none`, `sm`, `md` and `lg`, `decorative`. No `on-dark` tone until the design system has an on-inverse border token. No skeleton: it never waits for data. No new tokens. | Old Felixworks design system components/FwDivider 1796371826-542a (code → design) | No |
 
 ## 0.10.0 (2026-12-04)
 
