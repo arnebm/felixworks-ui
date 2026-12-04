@@ -98,6 +98,8 @@
         <div
             v-else
             class="fw-rating-faces"
+            @keydown="onKeydown"
+            @pointerdown="moving = false"
         >
             <label
                 v-for="face in faces"
@@ -194,12 +196,21 @@ function onEnter(face: FwRatingValue, event: PointerEvent) {
 
 const inputs = useTemplateRef<HTMLInputElement[]>('inputs')
 
-// A click, Space or an arrow key on a radio. The chosen face again clears it, unless a face is required.
+// The browser fires a click on the radio an arrow key moves to. Such a click only chooses, it never clears.
+const moving = ref(false)
+
+function onKeydown(event: KeyboardEvent) {
+    moving.value = event.key.startsWith('Arrow')
+}
+
+// A click, Space or an arrow key on a radio. A click or Space on the chosen face clears it, unless a face is required.
 function choose(face: FwRatingValue) {
+    const byArrow = moving.value
+    moving.value = false
     if (props.disabled) return
     // The preview has come true; it shows again when the pointer comes back.
     hovered.value = null
-    const next = model.value === face && !props.required ? null : face
+    const next = model.value === face && !props.required && !byArrow ? null : face
     if (next !== model.value) {
         model.value = next
         emit('change', next)
