@@ -57,6 +57,29 @@ describe('ds-tokens', () => {
         expect(nameToPath('dropdown-menu-max-height')).toEqual(['dropdown', 'menu-max-height'])
     })
 
+    it('reads a group with a hyphen in its name back when it knows the group', () => {
+        expect(nameToPath('back-link-color')).toEqual(['back', 'link-color'])
+        expect(nameToPath('back-link-color', ['back-link'])).toEqual(['back-link', 'color'])
+        expect(nameToPath('tab-toggle-indicator-height', ['tab', 'tab-toggle'])).toEqual(['tab-toggle', 'indicator-height'])
+        expect(nameToPath('color-bg-page', ['back-link'])).toEqual(['color', 'bg', 'page'])
+
+        const repo = fixture()
+        repo.component['back-link'] = { color: { $type: 'color', $value: '{beige.50}' } }
+        const warnings: string[] = []
+        const ds = repoToDs(repo, warnings)
+        expect(warnings).toEqual([])
+
+        // Design to code: an existing group, and a new one known only by its component folder.
+        tokenOf(ds, 'color', 'back-link-color')!.value = '{blue-900}'
+        ds.color!.tokens.push({ name: 'tab-toggle-color', value: '{beige-50}' })
+        const result = applyArtifact(repo, ds, { componentGroups: ['back-link', 'tab-toggle'] })
+        expect(result.problems).toEqual([])
+        expect(repo.component).toHaveProperty(['back-link', 'color', '$value'], '{blue.900}')
+        expect(repo.component).toHaveProperty(['tab-toggle', 'color', '$value'], '{beige.50}')
+        expect(repo.component).not.toHaveProperty('back')
+        expect(repo.component).not.toHaveProperty('tab')
+    })
+
     it('converts the repo to the artifact shape', () => {
         const warnings: string[] = []
         const ds = repoToDs(fixture(), warnings)
