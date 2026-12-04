@@ -24,6 +24,9 @@ export type FwButtonVariant =
   | 'tertiary'
   | 'text'
 
+/** A vue-router route location: a path, or an object such as `{ name, params, query }`. */
+export type FwRouteLocation = string | Record<string, unknown>
+
 /** `sm` = 32px, `md` = 40px. */
 export type FwButtonSize = 'md' | 'sm'
 
@@ -54,7 +57,9 @@ export interface FwButtonProps {
     size?: FwButtonSize
     /** `target` of the link. Only with `href`. */
     target?: string
-    /** Native button type. Ignored with `href`. */
+    /** Route to go to: with vue-router in the app it renders a link that navigates through the router (no page load, middle-click still opens a tab). Without the router a string `to` is a plain `href`. Wins over `href`. */
+    to?: FwRouteLocation
+    /** Native button type. Ignored with `href` or `to`. */
     type?: 'button' | 'reset' | 'submit'
     /** Look and emphasis. */
     variant?: FwButtonVariant

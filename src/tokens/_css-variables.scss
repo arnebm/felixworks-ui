@@ -43,7 +43,7 @@
   --orange-50: #fef0dc; /* Used by color-bg-warning-subtle. */
   --orange-200: #ffcf98; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-selected (planning selection). */
   --orange-300: #ffbb6e; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-hover. */
-  --orange-500: #fe9a28; /* Used by color-bg-accent (beige, blue). Replaces --orange. */
+  --orange-500: #fe9a28; /* Used by color-bg-accent (beige, blue), back-link-color (component). Replaces --orange. */
   --orange-600: #df7700; /* Used by color-bg-accent-hover (beige, blue). Replaces --orange-hover. */
   --orange-700: #be6500; /* Used by color-bg-accent-pressed (beige, blue). Replaces --orange-active. */
   --radius-2xl: 32px; /* Modals. Not in the app's styles yet: it comes from the old design system's modal. */
@@ -121,6 +121,7 @@
   --yellow-400: #ffc107; /* Used by color-bg-warning. From Figma (Action Yellow); not in the app. */
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
+  --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {

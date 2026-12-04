@@ -14,7 +14,7 @@
             },
         ]"
         :type="isLink ? undefined : type"
-        :href="isLink && !inert ? href : undefined"
+        :href="isLink && !inert ? linkHref : undefined"
         :target="isLink ? target : undefined"
         :rel="isLink ? rel : undefined"
         :role="isLink && inert ? 'link' : undefined"
@@ -57,11 +57,11 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted } from 'vue'
+import { computed, getCurrentInstance, onMounted } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import { isDev } from '../../utils/env'
 
-import type { FwButtonProps } from './FwButton.types'
+import type { FwButtonProps, FwRouteLocation } from './FwButton.types'
 
 const props = withDefaults(defineProps<FwButtonProps>(), {
     ariaLabel: undefined,
@@ -77,6 +77,7 @@ const props = withDefaults(defineProps<FwButtonProps>(), {
     rel: undefined,
     size: 'md',
     target: undefined,
+    to: undefined,
     type: 'button',
     variant: 'primary',
 })
@@ -95,7 +96,22 @@ const slots = defineSlots<{
     'icon-right'?(): unknown
 }>()
 
-const isLink = computed(() => Boolean(props.href))
+/** The parts of vue-router's router that `to` needs. Found at runtime, so the library does not depend on vue-router. */
+interface RouterLike {
+    push(to: FwRouteLocation): Promise<unknown>
+    resolve(to: FwRouteLocation): { href: string }
+}
+
+const router = getCurrentInstance()?.appContext.config.globalProperties.$router as RouterLike | undefined
+
+const linkHref = computed(() => {
+    if (props.to !== undefined) {
+        if (router) return router.resolve(props.to).href
+        if (typeof props.to === 'string') return props.to
+    }
+    return props.href
+})
+const isLink = computed(() => Boolean(linkHref.value))
 const hasLabel = computed(() => Boolean(props.label) || Boolean(slots.default))
 const inert = computed(() => props.disabled || props.loading)
 const iconSize = computed(() => (props.size === 'sm' ? 'sm' : 'md'))
@@ -113,11 +129,24 @@ function onClick(event: MouseEvent) {
         return
     }
     emit('click', event)
+    // A plain left click on a `to` link goes through the router; a modified click (new tab) is left to the browser.
+    if (props.to !== undefined && router && !event.defaultPrevented && isPlainClick(event)) {
+        event.preventDefault()
+        void router.push(props.to)
+    }
+}
+
+function isPlainClick(event: MouseEvent): boolean {
+    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+      && props.target !== '_blank'
 }
 
 onMounted(() => {
     if (isDev() && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwButton] An icon-only button needs an aria-label.')
+    }
+    if (isDev() && props.to !== undefined && !router && typeof props.to !== 'string') {
+        console.warn('[FwButton] `to` needs vue-router in the app for a route object; it renders a button now.')
     }
 })
 </script>
