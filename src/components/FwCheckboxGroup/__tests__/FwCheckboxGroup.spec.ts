@@ -176,3 +176,29 @@ describe('FwCheckboxGroup', () => {
 function child(value: string, label: string) {
     return h(FwCheckbox, { value, label })
 }
+
+describe('FwCheckboxGroup skeleton', () => {
+    it('shows the legend and every option as a skeleton while loading', () => {
+        const wrapper = mount(FwCheckboxGroup, { props: { skeleton: true, legend: 'Functies', options, selectAllLabel: 'Alles', helperText: 'Hulp' } })
+
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+        expect(wrapper.findAll('.fw-checkbox-skeleton')).toHaveLength(options.length)
+        expect(wrapper.find('input').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+    })
+
+    it('shows three skeleton options without options', () => {
+        const wrapper = mount(FwCheckboxGroup, { props: { skeleton: true, legend: 'Functies' } })
+
+        expect(wrapper.findAll('.fw-checkbox-skeleton')).toHaveLength(3)
+    })
+
+    it('turns FwCheckbox children into skeletons', () => {
+        const wrapper = mount(FwCheckboxGroup, {
+            props: { skeleton: true, legend: 'Functies' },
+            slots: { default: () => [h(FwCheckbox, { value: 'a', label: 'A' }), h(FwCheckbox, { value: 'b', label: 'B' })] },
+        })
+
+        expect(wrapper.findAll('.fw-checkbox-skeleton')).toHaveLength(2)
+    })
+})

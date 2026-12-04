@@ -151,4 +151,13 @@ describe('FwCheckbox', () => {
 
         expect(warn).toHaveBeenCalledWith('[FwCheckbox] A checkbox without a label needs an aria-label.')
     })
+
+    it('shows a skeleton with nothing to click while loading', () => {
+        const wrapper = mount(FwCheckbox, { props: { skeleton: true, label: 'Reistijd', description: 'Uitleg' } })
+
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+        expect(wrapper.findAll('.fw-skeleton').length).toBe(3)
+        expect(wrapper.find('input, button, a').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+    })
 })

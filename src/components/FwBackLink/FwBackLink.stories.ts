@@ -37,6 +37,19 @@ export const Alignment: Story = {
     }),
 }
 
+// The skeleton next to the real thing: the same height, so nothing jumps when the data arrives.
+export const Skeleton: Story = {
+    render: () => ({
+        components: { FwBackLink },
+        template: `
+            <div style="display: flex; flex-direction: column; align-items: flex-start; border-left: 1px dashed var(--color-border-default-strong)">
+                <FwBackLink label="Terug naar planning" href="#" />
+                <FwBackLink skeleton label="Terug naar planning" />
+            </div>
+        `,
+    }),
+}
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
@@ -48,6 +61,7 @@ export const Themes: Story = {
                 <div style="display: flex; flex-direction: column; align-items: flex-start">
                     <FwBackLink v-bind="args" />
                     <FwBackLink label="Terug naar inloggen" />
+                    <FwBackLink skeleton label="Terug naar planning" />
                 </div>
             </SurfaceGrid>
         `,

@@ -96,6 +96,20 @@ export const Disabled: Story = {
     args: { disabled: true },
 }
 
+// The skeleton next to the real thing: the same height, so nothing jumps when the data arrives.
+export const Skeleton: Story = {
+    render: () => ({
+        components: { FwCheckboxGroup },
+        setup: () => ({ functions }),
+        template: `
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 2rem; align-items: start">
+                <FwCheckboxGroup legend="Functies" :options="functions" :model-value="[]" />
+                <FwCheckboxGroup skeleton legend="Functies" :options="functions" />
+            </div>
+        `,
+    }),
+}
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
@@ -114,6 +128,7 @@ export const Themes: Story = {
                     error-text="Kies minstens één functie."
                     :options="functions.slice(1, 3)"
                 />
+                <FwCheckboxGroup skeleton legend="Functies" />
                 </div>
             </SurfaceGrid>
         `,

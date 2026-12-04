@@ -8,10 +8,40 @@
                 'fw-toggle-disabled': disabled,
                 'fw-toggle-error': error,
                 'fw-toggle-loading': loading,
+                'fw-toggle-skeleton': skeleton,
             },
         ]"
+        :aria-busy="skeleton ? 'true' : undefined"
     >
-        <div class="fw-toggle-row">
+        <!-- Loading: the switch and the text lines in their real sizes; nothing to click or focus. -->
+        <div
+            v-if="skeleton"
+            class="fw-toggle-row"
+        >
+            <span class="fw-toggle-control">
+                <FwSkeleton
+                    shape="rect"
+                    :width="40"
+                    :height="24"
+                    radius="pill"
+                />
+            </span>
+            <span class="fw-toggle-text">
+                <FwSkeleton
+                    :type="layout === 'stacked' ? 'label-sm' : 'body-md'"
+                    :width="skeletonWidth(label)"
+                />
+                <FwSkeleton
+                    v-if="hasDescription"
+                    type="body-sm"
+                    width="60%"
+                />
+            </span>
+        </div>
+        <div
+            v-else
+            class="fw-toggle-row"
+        >
             <span class="fw-toggle-control">
                 <input
                     :id="inputId"
@@ -56,12 +86,12 @@
             </span>
         </div>
         <span
-            v-if="loading && loadingLabel"
+            v-if="loading && loadingLabel && !skeleton"
             class="visually-hidden"
             role="status"
         >{{ loadingLabel }}</span>
         <div
-            v-if="hasError"
+            v-if="hasError && !skeleton"
             :id="errorId"
             class="fw-toggle-error-text"
         >
@@ -79,7 +109,9 @@
 <script lang="ts" setup>
 import { computed, nextTick, onMounted, useId, useTemplateRef } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { isDev } from '../../utils/env'
+import { skeletonWidth } from '../../utils/skeleton'
 
 import type { FwToggleProps } from './FwToggle.types'
 
@@ -95,6 +127,7 @@ const props = withDefaults(defineProps<FwToggleProps>(), {
     loading: false,
     loadingLabel: '',
     name: undefined,
+    skeleton: false,
 })
 
 const emit = defineEmits<{
@@ -141,7 +174,7 @@ function onChange(event: Event) {
 }
 
 onMounted(() => {
-    if (isDev() && !hasLabel.value && !props.ariaLabel) {
+    if (isDev() && !props.skeleton && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwToggle] A toggle without a label needs an aria-label.')
     }
 })
@@ -202,6 +235,10 @@ onMounted(() => {
 
     .fw-toggle-loading & {
         cursor: progress;
+    }
+
+    .fw-toggle-skeleton & {
+        cursor: default;
     }
 
     .fw-toggle-between & {

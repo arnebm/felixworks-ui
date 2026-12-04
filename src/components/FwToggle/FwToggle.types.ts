@@ -28,4 +28,6 @@ export interface FwToggleProps {
     loadingLabel?: string
     /** Form field name. */
     name?: string
+    /** Loading: a skeleton switch and label line (and description line) in the real sizes, in the same layout. */
+    skeleton?: boolean
 }

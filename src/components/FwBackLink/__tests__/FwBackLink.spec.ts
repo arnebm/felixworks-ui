@@ -43,4 +43,13 @@ describe('FwBackLink', () => {
 
         expect(push).toHaveBeenCalledWith('/planning')
     })
+
+    it('shows a skeleton with nothing to click while loading', () => {
+        const wrapper = mount(FwBackLink, { props: { skeleton: true, label: 'Terug' } })
+
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+        expect(wrapper.findAll('.fw-skeleton').length).toBe(2)
+        expect(wrapper.find('input, button, a').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+    })
 })

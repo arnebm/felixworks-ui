@@ -11,10 +11,37 @@
                 'fw-checkbox-error': isInvalid,
                 'fw-checkbox-locked': locked,
                 'fw-checkbox-loading': isLoading,
+                'fw-checkbox-skeleton': isSkeleton,
             },
         ]"
+        :aria-busy="isSkeleton ? 'true' : undefined"
     >
-        <span class="fw-checkbox-control">
+        <!-- Loading: a box and the text lines in their real sizes; nothing to click or focus. -->
+        <template v-if="isSkeleton">
+            <span class="fw-checkbox-control">
+                <FwSkeleton
+                    shape="rect"
+                    :width="20"
+                    :height="20"
+                    radius="sm"
+                />
+            </span>
+            <span class="fw-checkbox-text">
+                <FwSkeleton
+                    :type="kind === 'card' ? 'label-md' : 'body-md'"
+                    :width="skeletonWidth(label)"
+                />
+                <FwSkeleton
+                    v-if="hasDescription"
+                    type="body-sm"
+                    width="60%"
+                />
+            </span>
+        </template>
+        <span
+            v-if="!isSkeleton"
+            class="fw-checkbox-control"
+        >
             <input
                 :id="inputId"
                 ref="input"
@@ -54,7 +81,7 @@
             </template>
         </span>
         <span
-            v-if="hasLabel || hasDescription"
+            v-if="!isSkeleton && (hasLabel || hasDescription)"
             class="fw-checkbox-text"
         >
             <label
@@ -69,7 +96,7 @@
             ><slot name="description">{{ description }}</slot></span>
         </span>
         <span
-            v-if="slots.aside"
+            v-if="slots.aside && !isSkeleton"
             class="fw-checkbox-aside"
         ><slot name="aside" /></span>
         <span
@@ -83,8 +110,10 @@
 <script lang="ts" setup>
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, useId, useTemplateRef } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { fwCheckboxGroupKey } from '../FwCheckboxGroup/context'
 import { isDev } from '../../utils/env'
+import { skeletonWidth } from '../../utils/skeleton'
 
 import type { FwCheckboxProps, FwCheckboxValue } from './FwCheckbox.types'
 
@@ -101,6 +130,7 @@ const props = withDefaults(defineProps<FwCheckboxProps>(), {
     locked: false,
     name: undefined,
     preview: false,
+    skeleton: false,
     value: undefined,
     variant: undefined,
 })
@@ -141,6 +171,7 @@ const checked = computed(() => {
 const mixed = computed(() => props.indeterminate && !props.locked)
 const isDisabled = computed(() => props.disabled || Boolean(injected?.disabled))
 const isLoading = computed(() => props.loading || Boolean(injected?.loading))
+const isSkeleton = computed(() => props.skeleton || Boolean(injected?.skeleton))
 const isInvalid = computed(() => props.error || Boolean(group.value?.invalid))
 const kind = computed(() => props.variant ?? injected?.variant ?? 'default')
 // Locked and loading keep focus and stay in the tab order, but a click doesn't change them.
@@ -191,7 +222,7 @@ const input = useTemplateRef<HTMLInputElement>('input')
 const key = Symbol('FwCheckbox')
 onMounted(() => {
     group.value?.register(key, () => ({ disabled: isDisabled.value, locked: props.locked, value: props.value as FwCheckboxValue }))
-    if (isDev() && !hasLabel.value && !props.ariaLabel) {
+    if (isDev() && !isSkeleton.value && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwCheckbox] A checkbox without a label needs an aria-label.')
     }
 })
@@ -242,6 +273,15 @@ onBeforeUnmount(() => injected?.unregister(key))
 
     &.fw-checkbox-loading {
         cursor: progress;
+    }
+}
+
+// Loading: no pointer, no halo.
+.form-check.fw-checkbox.fw-checkbox-skeleton {
+    cursor: default;
+
+    .fw-checkbox-control::before {
+        display: none;
     }
 }
 

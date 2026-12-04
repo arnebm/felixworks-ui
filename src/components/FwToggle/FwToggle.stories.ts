@@ -92,6 +92,23 @@ const LiveToggle = defineComponent({
     template: '<FwToggle v-bind="$attrs" v-model="on" />',
 })
 
+// The skeleton next to the real thing: the same height, so nothing jumps when the data arrives.
+export const Skeleton: Story = {
+    render: () => ({
+        components: { FwToggle },
+        template: `
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 20rem)); gap: 0 2rem; align-items: start">
+                <FwToggle label="Reistijd meetellen" />
+                <FwToggle skeleton label="Reistijd meetellen" />
+                <FwToggle layout="between" label="Meldingen" description="Per e-mail bij nieuwe shifts." />
+                <FwToggle skeleton layout="between" label="Meldingen" description="Per e-mail bij nieuwe shifts." />
+                <FwToggle layout="stacked" label="Zichtbaar voor uitzendbureaus" />
+                <FwToggle skeleton layout="stacked" label="Zichtbaar voor uitzendbureaus" />
+            </div>
+        `,
+    }),
+}
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
@@ -105,6 +122,7 @@ export const Themes: Story = {
                 <LiveToggle label="Ik ga akkoord" error error-text="Je moet akkoord gaan." />
                 <LiveToggle label="Automatisch goedkeuren" initial error error-text="Kan niet aan zonder vaste tarieven." />
                 <LiveToggle label="Uitgeschakeld" initial disabled />
+                <LiveToggle label="Laden" skeleton />
             </SurfaceGrid>
         `,
     }),

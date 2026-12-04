@@ -49,3 +49,7 @@ The white knob on the blue wall's orange track is 2.1:1, a known gap kept to mat
 - Native checkbox with `role="switch"`: Tab, Space, read out as on or off.
 - `aria-describedby` points at the description and the error text; `aria-invalid` with `error`.
 - Forced colors: a `CanvasText` track, on is `Highlight` with a `HighlightText` knob, disabled is `GrayText`.
+
+## Skeleton
+
+`skeleton`: FwSkeleton shapes in the real sizes while the data loads, `aria-busy` on the root, nothing to click. See the Skeleton story.

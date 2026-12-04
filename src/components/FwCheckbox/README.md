@@ -63,6 +63,10 @@ With motion, the fill and the halo fade in `motion-duration-fast` and the mark d
 - Contrast, in every theme, on the wall and on a card: the empty ring 4.7:1 or more, the checked fill 6.9:1 or more, the check on its fill 7.6:1 or more, the locked fill 4.7:1 with its check 5.1:1, the error ring 4.2:1 and the check on the error fill 3.5:1. All above the 3:1 WCAG asks for controls.
 - In forced-colors mode the box keeps a `CanvasText` ring and a checked box fills with `Highlight`.
 
+## Skeleton
+
+`skeleton`: FwSkeleton shapes in the real sizes while the data loads, `aria-busy` on the root, nothing to click. See the Skeleton story.
+
 ## Differences from the spec
 
 - **Bootstrap:** a `.form-check` with a `.form-check-input` and `.form-check-label`, restyled through tokens, instead of a hidden input and a drawn box. The input is the box, so focus, forced colours and hit testing are the browser's own.

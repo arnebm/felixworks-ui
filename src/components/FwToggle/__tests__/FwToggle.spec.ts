@@ -118,4 +118,13 @@ describe('FwToggle', () => {
 
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('[FwToggle]'))
     })
+
+    it('shows a skeleton with nothing to click while loading', () => {
+        const wrapper = mount(FwToggle, { props: { skeleton: true, label: 'Meldingen', description: 'Per e-mail' } })
+
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+        expect(wrapper.findAll('.fw-skeleton').length).toBe(3)
+        expect(wrapper.find('input, button, a').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+    })
 })

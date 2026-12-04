@@ -7,24 +7,30 @@
             {
                 'fw-checkbox-group-disabled': disabled,
                 'fw-checkbox-group-loading': loading,
+                'fw-checkbox-group-skeleton': skeleton,
             },
         ]"
         :aria-label="legend ? undefined : ariaLabel"
-        :aria-busy="loading ? 'true' : undefined"
+        :aria-busy="loading || skeleton ? 'true' : undefined"
         :disabled="disabled"
     >
         <legend
             v-if="legend"
             class="fw-checkbox-group-legend"
         >
-            <span>{{ legend }}</span>
+            <FwSkeleton
+                v-if="skeleton"
+                type="body-sm"
+                :width="skeletonWidth(legend)"
+            />
+            <span v-else>{{ legend }}</span>
             <span
-                v-if="required"
+                v-if="required && !skeleton"
                 class="fw-checkbox-group-required"
                 aria-hidden="true"
             >*</span>
             <span
-                v-if="optionalLabel"
+                v-if="optionalLabel && !skeleton"
                 class="fw-checkbox-group-optional"
             >{{ optionalLabel }}</span>
             <span
@@ -39,7 +45,7 @@
             role="status"
         >{{ loadingLabel }}</span>
         <div
-            v-if="showSelectAll"
+            v-if="showSelectAll && !skeleton"
             class="fw-checkbox-group-select-all"
             @mouseenter="hoveringSelectAll = true"
             @mouseleave="hoveringSelectAll = false"
@@ -55,6 +61,13 @@
         </div>
         <div class="fw-checkbox-group-options">
             <slot>
+                <template v-if="skeleton && !options?.length">
+                    <FwCheckbox
+                        v-for="n in 3"
+                        :key="n"
+                        skeleton
+                    />
+                </template>
                 <FwCheckbox
                     v-for="option in options"
                     :key="option.value"
@@ -67,14 +80,14 @@
             </slot>
         </div>
         <div
-            v-if="helperText"
+            v-if="helperText && !skeleton"
             :id="helperId"
             class="fw-checkbox-group-helper"
         >
             {{ helperText }}
         </div>
         <div
-            v-if="error && errorText"
+            v-if="error && errorText && !skeleton"
             :id="errorId"
             class="fw-checkbox-group-error"
         >
@@ -93,8 +106,10 @@
 import { computed, onMounted, provide, reactive, ref, useId, watchEffect } from 'vue'
 import FwCheckbox from '../FwCheckbox/FwCheckbox.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { fwCheckboxGroupKey } from './context'
 import { isDev } from '../../utils/env'
+import { skeletonWidth } from '../../utils/skeleton'
 
 import type { FwCheckboxGroupContext, FwCheckboxGroupOptionState } from './context'
 import type { FwCheckboxGroupProps } from './FwCheckboxGroup.types'
@@ -115,6 +130,7 @@ const props = withDefaults(defineProps<FwCheckboxGroupProps>(), {
     orientation: 'vertical',
     required: false,
     selectAllLabel: '',
+    skeleton: false,
     variant: 'default',
 })
 
@@ -171,6 +187,7 @@ const context: FwCheckboxGroupContext = {
     get disabled() { return props.disabled },
     get invalid() { return props.error },
     get loading() { return props.loading },
+    get skeleton() { return props.skeleton },
     get name() { return props.name ?? base },
     get preview() { return preview.value },
     get value() { return model.value },
