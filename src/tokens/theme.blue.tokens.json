@@ -144,6 +144,11 @@
         "$type": "color",
         "$value": "{blue.900}"
       },
+      "muted": {
+        "$description": "Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it.",
+        "$type": "color",
+        "$value": "{blue.700}"
+      },
       "muted-strong": {
         "$description": "Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card.",
         "$type": "color",

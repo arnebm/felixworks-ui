@@ -65,4 +65,61 @@ describe('FwDropdownList', () => {
         expect(list({ placement: 'above' }).classes()).toContain('fw-dropdown-list-above')
         expect(list().classes()).toContain('fw-dropdown-list-below')
     })
+
+    describe('multiple', () => {
+        const grouped = [
+            { value: 1, label: 'Ahoy', group: 'Rotterdam' },
+            { value: 2, label: 'Feyenoord', group: 'Rotterdam', disabled: true },
+            { value: 3, label: 'RAI', group: 'Amsterdam' },
+        ]
+
+        it('is a multiselectable listbox with a drawn checkbox in every row and no check at the end', () => {
+            const wrapper = list({ single: false, modelValue: ['bar', 'security'] })
+            const rows = wrapper.findAll('[role="option"]')
+
+            expect(wrapper.find('[role="listbox"]').attributes('aria-multiselectable')).toBe('true')
+            expect(rows.map(row => row.attributes('aria-selected'))).toEqual(['true', 'false', 'true'])
+            expect(rows[0].find('.fw-dropdown-list-box').attributes('aria-hidden')).toBe('true')
+            expect(rows[0].classes()).toContain('fw-dropdown-list-ticked')
+            expect(rows[2].classes()).toContain('fw-dropdown-list-ticked')
+            expect(wrapper.find('.fw-dropdown-list-check').exists()).toBe(false)
+            expect(wrapper.find('input').exists()).toBe(false)
+        })
+
+        it('puts grouped options in a group named by its heading, with ids over the whole list', () => {
+            const wrapper = list({ single: false, options: grouped, modelValue: [] })
+            const groups = wrapper.findAll('[role="group"]')
+
+            expect(groups).toHaveLength(2)
+            expect(groups.map(group => wrapper.find(`#${group.attributes('aria-labelledby')}`).text())).toEqual(['Rotterdam', 'Amsterdam'])
+            expect(groups[1].find('[role="option"]').attributes('id')).toBe('fn-opt-2')
+        })
+
+        it('previews a select all click on the enabled rows it would change', () => {
+            const wrapper = list({ single: false, modelValue: ['bar'], preview: 'select' })
+            const rows = wrapper.findAll('[role="option"]')
+
+            expect(rows.map(row => row.classes().includes('fw-dropdown-list-preview'))).toEqual([false, true, false])
+            expect(rows[1].classes()).toContain('fw-dropdown-list-ticked')
+        })
+
+        it('is a Tab stop with aria-activedescendant when tabbable', () => {
+            const wrapper = list({ single: false, tabbable: true, activeIndex: 1 })
+
+            expect(wrapper.find('[role="listbox"]').attributes()).toMatchObject({ tabindex: '0', 'aria-activedescendant': 'fn-opt-1' })
+        })
+
+        it('keeps the header rows at the top and lets a press there take the focus', () => {
+            const wrapper = mount(FwDropdownList, {
+                props: { listId: 'fn-list', idPrefix: 'fn', ariaLabel: 'Functie', options, single: false },
+                slots: { header: '<input class="search">' },
+            })
+            const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+
+            wrapper.find('.search').element.dispatchEvent(event)
+
+            expect(wrapper.find('.fw-dropdown-list-header .search').exists()).toBe(true)
+            expect(event.defaultPrevented).toBe(false)
+        })
+    })
 })
