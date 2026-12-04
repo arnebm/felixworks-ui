@@ -18,6 +18,13 @@
       "$value": "{orange.500}"
     }
   },
+  "dropdown-list": {
+    "max-height": {
+      "$description": "FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows.",
+      "$type": "dimension",
+      "$value": "20rem"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",

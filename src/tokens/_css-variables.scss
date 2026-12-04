@@ -5,8 +5,8 @@
   --blue-200: #a8b9d8; /* No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour. */
   --blue-300: #719ece; /* No core semantic token uses it yet. Planned: component token event-border; not a semantic colour. */
   --blue-500: #056ab2; /* No core semantic token uses it yet. Planned: color-bg-action-primary-pressed (beige wall); its focus shadow goes to the shadow family. */
-  --blue-600: #445d79; /* Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue). */
-  --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue). Replaces --medium-blue, --dark-blue (coperama). */
+  --blue-600: #445d79; /* Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue), color-bg-skeleton-shine (blue). */
+  --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue). Replaces --medium-blue, --dark-blue (coperama). */
   --blue-800: #18344a; /* Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue). */
   --blue-850: #162a3f; /* Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input. */
   --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text. */
@@ -28,11 +28,11 @@
   --green-500: #4caf50; /* No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1). */
   --green-600: #529758; /* Used by color-icon-success (beige, coperama). Replaces --dark-green. */
   --green-700: #198754; /* Used by color-text-success (beige, coperama). */
-  --grey-150: #eaeaea; /* Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue). Replaces --grey-1. */
-  --grey-200: #dddddd; /* Used by color-border-default (beige, coperama). */
+  --grey-150: #eaeaea; /* Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue), color-bg-skeleton-shine (beige, coperama). Replaces --grey-1. */
+  --grey-200: #dddddd; /* Used by color-border-default (beige, coperama), color-bg-skeleton (beige, coperama). */
   --grey-250: #dde2e6; /* No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app. */
-  --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama), color-border-field (beige, coperama). Replaces --grey-2. */
-  --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama). */
+  --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama). Replaces --grey-2. */
+  --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama). */
   --motion-duration-fast: 150ms; /* Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these. */
   --motion-duration-md: 300ms; /* Small movement: a line growing under a field, a dropdown or popover opening, a fade. The app's most used duration (0.3s). */
   --motion-duration-slow: 500ms; /* Larger movement: a panel sliding in, a section expanding. 0.5s in the app. */
@@ -122,6 +122,7 @@
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
+  --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {
@@ -165,7 +166,7 @@
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
-  --color-border-field: var(--grey-400); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
+  --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
   --color-border-field-focus: var(--blue-900); /* Field focus line. */
   --color-border-field-strong: var(--slate-600); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
   --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */
@@ -232,7 +233,7 @@
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
-  --color-border-field: var(--grey-150); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
+  --color-border-field: var(--grey-150); /* Field underline on the dark field. */
   --color-border-field-focus: var(--cyan-400); /* Field focus line. */
   --color-border-field-strong: var(--slate-300); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
   --color-border-field-strong-hover: var(--white); /* Ring of an empty checkbox or radio, hover. */
@@ -299,7 +300,7 @@
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
-  --color-border-field: var(--grey-400); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
+  --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
   --color-border-field-focus: var(--blue-900); /* Field focus line. */
   --color-border-field-strong: var(--slate-600); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
   --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */

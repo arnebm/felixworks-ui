@@ -213,9 +213,9 @@
         "$value": "{grey.150}"
       },
       "field": {
-        "$description": "Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1).",
+        "$description": "Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1).",
         "$type": "color",
-        "$value": "{grey.400}"
+        "$value": "{grey.600}"
       },
       "field-focus": {
         "$description": "Field focus line.",

@@ -196,12 +196,12 @@
       "$value": "#dde2e6"
     },
     "400": {
-      "$description": "Used by color-border-default-strong (beige, coperama), color-border-field (beige, coperama). Replaces --grey-2.",
+      "$description": "Used by color-border-default-strong (beige, coperama). Replaces --grey-2.",
       "$type": "color",
       "$value": "#aeaeae"
     },
     "600": {
-      "$description": "Used by color-text-default-disabled (beige, coperama).",
+      "$description": "Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama).",
       "$type": "color",
       "$value": "#737373"
     }
