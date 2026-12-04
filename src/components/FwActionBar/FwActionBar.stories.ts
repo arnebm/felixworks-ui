@@ -2,7 +2,7 @@ import { defineComponent, ref } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwActionBar from './FwActionBar.vue'
 import FwButton from '../FwButton/FwButton.vue'
-import FwCheckbox from '../FwCheckbox/FwCheckbox.vue'
+import FwCheckboxGroup from '../FwCheckboxGroup/FwCheckboxGroup.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
@@ -98,16 +98,16 @@ export const Floating: Story = {
     args: { inline: false },
     parameters: { layout: 'fullscreen' },
     render: args => ({
-        components: { FwActionBar, FwCheckbox },
+        components: { FwActionBar, FwCheckboxGroup },
         setup: () => {
-            const selected = ref<string[]>(['anna', 'bram'])
+            const selected = ref<Array<number | string>>(['anna', 'bram'])
             const people = ['Anna de Vries', 'Bram Jansen', 'Chris Bakker', 'Daan Visser', 'Eva Smit'].map(name => ({ value: name.split(' ')[0].toLowerCase(), label: name }))
             const label = () => `${selected.value.length} ${selected.value.length === 1 ? 'medewerker' : 'medewerkers'} geselecteerd`
             return { args, label, people, selected }
         },
         template: `
             <div style="min-height: 28rem; padding: 1.5rem">
-                <FwCheckbox v-for="p in people" :key="p.value" v-model="selected" :value="p.value" :label="p.label" />
+                <FwCheckboxGroup v-model="selected" legend="Medewerkers" select-all-label="Alles selecteren" :options="people" />
                 <FwActionBar v-bind="args" :count="selected.length" :label="label()" @clear="selected = []" />
             </div>
         `,
