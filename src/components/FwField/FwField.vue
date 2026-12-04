@@ -114,6 +114,7 @@ const describedBy = computed(() => [props.helperText && helperId.value, hasError
 
 <style lang="scss">
 @use '../../tokens' as *;
+@use './field-control';
 
 .fw-field {
     display: flex;
