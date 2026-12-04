@@ -88,7 +88,7 @@ export const themes = {
         "color-border-default-focus": "#03233a",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
-        "color-border-field": "#aeaeae",
+        "color-border-field": "#737373",
         "color-border-field-focus": "#03233a",
         "color-border-field-strong": "#5d7080",
         "color-border-field-strong-hover": "#03233a",
@@ -316,7 +316,7 @@ export const themes = {
         "color-border-default-focus": "#03233a",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
-        "color-border-field": "#aeaeae",
+        "color-border-field": "#737373",
         "color-border-field-focus": "#03233a",
         "color-border-field-strong": "#5d7080",
         "color-border-field-strong-hover": "#03233a",
@@ -388,6 +388,9 @@ export const tokens = {
     "avatar": {
         "avatar-size-lg": "64px",
         "avatar-size-xl": "96px"
+    },
+    "dropdown-list": {
+        "dropdown-list-max-height": "20rem"
     }
 } as const
 

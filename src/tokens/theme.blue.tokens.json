@@ -212,7 +212,7 @@
         "$value": "{blue.800}"
       },
       "field": {
-        "$description": "Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1).",
+        "$description": "Field underline on the dark field.",
         "$type": "color",
         "$value": "{grey.150}"
       },
