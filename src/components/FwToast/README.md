@@ -2,7 +2,7 @@
 
 A short message that something happened, on a dark bar with a status edge, an icon, an optional action and a close button (Figma: Toast, Type = Success / Error / Notification / Warning). FwToastStack places toasts on the screen and stacks them; `useToasts()` is the queue behind it.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwToast`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwToast`, version 1796384176-47b1.
 
 It replaces the app's `BootstrapToast` and `ToastDrawerState` with the toast part of `popupStore` (`fireToast`, 151 calls: 94 success, 44 danger, 4 warning, nearly all with a `duration` of 3000 or 5000ms, one with a link to the new invoice) and the styles in `_toast.scss`. The app keeps where its queue lives; the library has no store.
 
