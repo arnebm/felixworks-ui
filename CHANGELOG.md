@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | ds-sync | New component **FwTooltip** (Status & data): a deep-blue bubble with an arrow that explains its trigger on hover and focus. `text` or a `content` slot, `placement` `top` or `bottom` (flips and slides at the screen edge), `delay` (hover only), `open`, a built-in icon trigger (`icon` `info` or `question`, `label` as its name, `size` `sm` or `md`) or the app's own trigger in the default slot, and `truncate` (opens only while the slot's text is cut off). Teleported to `<body>` with `position: fixed`, so tables and scroll containers never clip it; `role="tooltip"` with `aria-describedby` on the trigger, Esc hides it, a tap toggles it, and the pointer can move onto the bubble. No skeleton: it never waits for data. New theme tokens `color-bg-inverse` and `color-text-default-on-inverse` (promoted from provisional), component tokens `tooltip-max-width` and `tooltip-z-index`. | Old Felixworks design system components/FwTooltip 1796371826-542a (code → design) | No |
 
 ## 0.10.0 (2026-12-04)
 

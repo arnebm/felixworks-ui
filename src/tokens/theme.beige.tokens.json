@@ -140,6 +140,11 @@
         "$type": "color",
         "$value": "{cyan.400}"
       },
+      "inverse": {
+        "$description": "Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
       "muted-strong": {
         "$description": "Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card.",
         "$type": "color",
@@ -320,6 +325,11 @@
         "$description": "Disabled text.",
         "$type": "color",
         "$value": "{grey.600}"
+      },
+      "default-on-inverse": {
+        "$description": "Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900.",
+        "$type": "color",
+        "$value": "{white}"
       },
       "muted": {
         "$description": "Secondary and muted text: column heads, descriptions, times.",
