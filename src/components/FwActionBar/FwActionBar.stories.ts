@@ -71,19 +71,23 @@ export const PrimaryLoading: Story = {
     args: { primaryLoading: true, primaryLoadingLabel: 'Bezig met opsturen' },
 }
 
-// Too narrow for one row: the actions wrap under the selection.
-export const Narrow: Story = {
+// The same bar at 210, 400 and 960px: parts wrap between groups first (the actions under the selection, the clear
+// button under the text), and the label only wraps inside itself when it is wider than the bar.
+export const Widths: Story = {
     args: { description: 'Totaal 24:30 uur', count: 4, label: '4 medewerkers geselecteerd' },
     render: args => ({
         components: { FwActionBar, FwButton },
-        setup: () => ({ args }),
+        setup: () => ({ args, widths: ['210px', '400px', '960px'] }),
         template: `
-            <div style="max-width: 22rem">
-                <FwActionBar v-bind="args">
-                    <template #actions>
-                        <FwButton variant="tertiary" label="Maaltijd" />
-                    </template>
-                </FwActionBar>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem">
+                <div v-for="width in widths" :key="width" :style="{ width, maxWidth: '100%' }">
+                    <p style="margin: 0 0 0.5rem; font-size: 0.75rem">{{ width }}</p>
+                    <FwActionBar v-bind="args">
+                        <template #actions>
+                            <FwButton variant="tertiary" label="Maaltijd" />
+                        </template>
+                    </FwActionBar>
+                </div>
             </div>
         `,
     }),
