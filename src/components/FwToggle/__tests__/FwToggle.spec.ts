@@ -74,6 +74,14 @@ describe('FwToggle', () => {
         expect(wrapper.find('#terms-error').text()).toBe('Verplicht')
     })
 
+    it('keeps the error when on', () => {
+        const wrapper = mount(FwToggle, { props: { label: 'A', modelValue: true, error: true, errorText: 'Fout' } })
+
+        expect(wrapper.classes()).toEqual(expect.arrayContaining(['fw-toggle-on', 'fw-toggle-error']))
+        expect(wrapper.find('input').attributes('aria-invalid')).toBe('true')
+        expect(wrapper.find('.fw-toggle-error-text').text()).toBe('Fout')
+    })
+
     it('renders the description slot', () => {
         const wrapper = mount(FwToggle, { props: { label: 'A' }, slots: { description: 'Uit de slot' } })
 

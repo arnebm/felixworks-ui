@@ -71,6 +71,10 @@ export const Invalid: Story = {
     args: { label: 'Ik ga akkoord', error: true, errorText: 'Je moet akkoord gaan om door te gaan.' },
 }
 
+export const InvalidOn: Story = {
+    args: { modelValue: true, label: 'Automatisch goedkeuren', error: true, errorText: 'Kan niet aan zonder vaste tarieven.' },
+}
+
 export const Disabled: Story = {
     args: { modelValue: true, disabled: true, label: 'Uitgeschakeld' },
 }
@@ -99,6 +103,7 @@ export const Themes: Story = {
                 <LiveToggle label="Meldingen" initial />
                 <LiveToggle label="Bezig" initial loading loading-label="Bezig met opslaan" />
                 <LiveToggle label="Ik ga akkoord" error error-text="Je moet akkoord gaan." />
+                <LiveToggle label="Automatisch goedkeuren" initial error error-text="Kan niet aan zonder vaste tarieven." />
                 <LiveToggle label="Uitgeschakeld" initial disabled />
             </SurfaceGrid>
         `,
