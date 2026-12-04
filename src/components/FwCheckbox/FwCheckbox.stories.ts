@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwCheckbox from './FwCheckbox.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
@@ -86,18 +86,45 @@ export const Disabled: Story = {
     args: { label: 'Uitgeschakeld', disabled: true, modelValue: true },
 }
 
-// Several boxes sharing one array.
-export const ArrayModel: Story = {
+// Array v-model: checkboxes spread over a table share one list of ids. For a list of options, use FwCheckboxGroup.
+export const TableRows: Story = {
     render: () => ({
         components: { FwCheckbox },
-        setup: () => ({ days: ref(['sat']) }),
+        setup: () => {
+            const rows = [
+                { id: 1, name: 'Sanne de Vries', role: 'Barmedewerker' },
+                { id: 2, name: 'Daan Bakker', role: 'Gastheer' },
+                { id: 3, name: 'Lotte Jansen', role: 'Keukenhulp' },
+            ]
+            const selected = ref<number[]>([2])
+            const all = computed(() => selected.value.length === rows.length)
+            const some = computed(() => selected.value.length > 0 && !all.value)
+            const toggleAll = (checked: boolean) => {
+                selected.value = checked ? rows.map(row => row.id) : []
+            }
+            return { rows, selected, all, some, toggleAll }
+        },
         template: `
-            <div>
-                <FwCheckbox v-model="days" value="fri" label="Vrijdag" />
-                <FwCheckbox v-model="days" value="sat" label="Zaterdag" />
-                <FwCheckbox v-model="days" value="sun" label="Zondag" />
-                <p style="font: var(--type-caption); color: var(--color-text-muted);">{{ days }}</p>
-            </div>
+            <table style="border-collapse: collapse; font: var(--type-body-sm); color: var(--color-text-default);">
+                <thead>
+                    <tr style="border-bottom: var(--border-width-1) solid var(--color-border-default);">
+                        <th style="width: var(--size-control-md); padding: 0 var(--space-2);">
+                            <FwCheckbox :model-value="all" :indeterminate="some" aria-label="Alle rijen selecteren" @update:model-value="toggleAll" />
+                        </th>
+                        <th style="padding: 0 var(--space-4); text-align: start;">Naam</th>
+                        <th style="padding: 0 var(--space-4); text-align: start;">Functie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="row in rows" :key="row.id" style="border-bottom: var(--border-width-1) solid var(--color-border-default);">
+                        <td style="padding: 0 var(--space-2);">
+                            <FwCheckbox v-model="selected" :value="row.id" :aria-label="'Selecteer ' + row.name" />
+                        </td>
+                        <td style="padding: 0 var(--space-4);">{{ row.name }}</td>
+                        <td style="padding: 0 var(--space-4);">{{ row.role }}</td>
+                    </tr>
+                </tbody>
+            </table>
         `,
     }),
 }
