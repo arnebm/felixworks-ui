@@ -123,6 +123,13 @@
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
+  --navbar-bg-hover: var(--blue-800); /* FwNavbar: the hover fill of the items, the menu and user buttons and the user menu rows on color-bg-inverse, on every wall. White text is 12.9:1 on it. */
+  --navbar-height: 56px; /* FwNavbar: the height of the bar. The app's 54px, on the 4px grid. */
+  --navbar-item-color-hover: var(--cyan-400); /* FwNavbar: the text of an item and of the menu and user buttons on hover, cyan as in the app (10.1:1 on color-bg-inverse). */
+  --navbar-skeleton: var(--blue-700); /* FwNavbar: the skeleton fill on the dark bar, on every wall (the blue wall's color-bg-skeleton). */
+  --navbar-skeleton-shine: var(--blue-600); /* FwNavbar: the shimmer band of the skeleton on the dark bar. */
+  --navbar-text-muted: var(--slate-300); /* FwNavbar: secondary text on the dark bar, such as the company under the user's name (7.0:1 on color-bg-inverse). */
+  --navbar-title-color: var(--cyan-400); /* FwNavbar: the page title, cyan on every wall as in the app (10.1:1 on color-bg-inverse). */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {
@@ -152,6 +159,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the navbar, its menu panel and user menu; later the menu, tooltip and toast. Navy on every theme; on the blue wall the navbar's shadow sets it apart from the page. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -164,6 +172,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -187,6 +196,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse, on every wall: white, 16.1:1 on navy. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -219,6 +229,7 @@
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the navbar, its menu panel and user menu; later the menu, tooltip and toast. Navy on every theme; on the blue wall the navbar's shadow sets it apart from the page. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
   --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -231,6 +242,7 @@
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline on the dark field. */
@@ -254,6 +266,7 @@
   --color-text-danger: var(--red-500); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse, on every wall: white, 16.1:1 on navy. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -286,6 +299,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the navbar, its menu panel and user menu; later the menu, tooltip and toast. Navy on every theme; on the blue wall the navbar's shadow sets it apart from the page. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -298,6 +312,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -321,6 +336,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse, on every wall: white, 16.1:1 on navy. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */

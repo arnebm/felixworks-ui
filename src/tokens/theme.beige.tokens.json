@@ -140,6 +140,11 @@
         "$type": "color",
         "$value": "{cyan.400}"
       },
+      "inverse": {
+        "$description": "Fills that stay dark on every wall: the navbar, its menu panel and user menu; later the menu, tooltip and toast. Navy on every theme; on the blue wall the navbar's shadow sets it apart from the page.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
       "muted-strong": {
         "$description": "Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card.",
         "$type": "color",
@@ -201,6 +206,11 @@
         "$description": "Focus ring.",
         "$type": "color",
         "$value": "{blue.900}"
+      },
+      "default-focus-on-inverse": {
+        "$description": "Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color.",
+        "$type": "color",
+        "$value": "{cyan.400}"
       },
       "default-strong": {
         "$description": "Stronger dividers and selected tab lines.",
@@ -320,6 +330,11 @@
         "$description": "Disabled text.",
         "$type": "color",
         "$value": "{grey.600}"
+      },
+      "default-on-inverse": {
+        "$description": "Text on color-bg-inverse, on every wall: white, 16.1:1 on navy.",
+        "$type": "color",
+        "$value": "{white}"
       },
       "muted": {
         "$description": "Secondary and muted text: column heads, descriptions, times.",

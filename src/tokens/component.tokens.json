@@ -25,6 +25,43 @@
       "$value": "20rem"
     }
   },
+  "navbar": {
+    "bg-hover": {
+      "$description": "FwNavbar: the hover fill of the items, the menu and user buttons and the user menu rows on color-bg-inverse, on every wall. White text is 12.9:1 on it.",
+      "$type": "color",
+      "$value": "{blue.800}"
+    },
+    "height": {
+      "$description": "FwNavbar: the height of the bar. The app's 54px, on the 4px grid.",
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "item-color-hover": {
+      "$description": "FwNavbar: the text of an item and of the menu and user buttons on hover, cyan as in the app (10.1:1 on color-bg-inverse).",
+      "$type": "color",
+      "$value": "{cyan.400}"
+    },
+    "skeleton": {
+      "$description": "FwNavbar: the skeleton fill on the dark bar, on every wall (the blue wall's color-bg-skeleton).",
+      "$type": "color",
+      "$value": "{blue.700}"
+    },
+    "skeleton-shine": {
+      "$description": "FwNavbar: the shimmer band of the skeleton on the dark bar.",
+      "$type": "color",
+      "$value": "{blue.600}"
+    },
+    "text-muted": {
+      "$description": "FwNavbar: secondary text on the dark bar, such as the company under the user's name (7.0:1 on color-bg-inverse).",
+      "$type": "color",
+      "$value": "{slate.300}"
+    },
+    "title-color": {
+      "$description": "FwNavbar: the page title, cyan on every wall as in the app (10.1:1 on color-bg-inverse).",
+      "$type": "color",
+      "$value": "{cyan.400}"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
