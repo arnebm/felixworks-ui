@@ -6,7 +6,7 @@
   --blue-300: #719ece; /* No core semantic token uses it yet. Planned: component token event-border; not a semantic colour. */
   --blue-500: #056ab2; /* No core semantic token uses it yet. Planned: color-bg-action-primary-pressed (beige wall); its focus shadow goes to the shadow family. */
   --blue-600: #445d79; /* Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue), color-bg-skeleton-shine (blue). */
-  --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue). Replaces --medium-blue, --dark-blue (coperama). */
+  --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue), color-bg-muted (blue). Replaces --medium-blue, --dark-blue (coperama). */
   --blue-800: #18344a; /* Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue). */
   --blue-850: #162a3f; /* Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input. */
   --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text. */
@@ -30,7 +30,7 @@
   --green-700: #198754; /* Used by color-text-success (beige, coperama). */
   --grey-150: #eaeaea; /* Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue), color-bg-skeleton-shine (beige, coperama). Replaces --grey-1. */
   --grey-200: #dddddd; /* Used by color-border-default (beige, coperama), color-bg-skeleton (beige, coperama). */
-  --grey-250: #dde2e6; /* No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app. */
+  --grey-250: #dde2e6; /* Used by color-bg-muted (beige, coperama). From Figma (Grey 300); not in the app. */
   --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama). Replaces --grey-2. */
   --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama). */
   --motion-duration-fast: 150ms; /* Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these. */
@@ -155,6 +155,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -222,6 +223,7 @@
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted: var(--blue-700); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
   --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -289,6 +291,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */

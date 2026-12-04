@@ -33,7 +33,7 @@
       "$value": "#445d79"
     },
     "700": {
-      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue). Replaces --medium-blue, --dark-blue (coperama).",
+      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue), color-bg-muted (blue). Replaces --medium-blue, --dark-blue (coperama).",
       "$type": "color",
       "$value": "#2f4053"
     },
@@ -191,7 +191,7 @@
       "$value": "#dddddd"
     },
     "250": {
-      "$description": "No core semantic token uses it yet. Planned: color-bg-muted (skeleton, stepper, calendar range). From Figma (Grey 300); not in the app.",
+      "$description": "Used by color-bg-muted (beige, coperama). From Figma (Grey 300); not in the app.",
       "$type": "color",
       "$value": "#dde2e6"
     },
