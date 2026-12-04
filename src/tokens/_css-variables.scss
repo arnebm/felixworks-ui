@@ -119,6 +119,9 @@
   --type-label-sm-weight: 500;
   --white: #ffffff; /* Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue). */
   --yellow-400: #ffc107; /* Used by color-bg-warning. From Figma (Action Yellow); not in the app. */
+  --action-bar-max-width: 960px; /* FwActionBar: the widest the floating bar gets, centred at the bottom of the screen. Narrower screens get the screen width minus space-4 on each side. */
+  --action-bar-offset: var(--space-8); /* FwActionBar: the distance from the bottom of the screen to the floating bar (plus the safe area on phones). Lift a toast stack above the bar by the bar's height plus this. */
+  --action-bar-z-index: 1030; /* FwActionBar: the stacking level of the floating bar, Bootstrap's zindex-fixed (1030): above the page and sticky headers, under modals (1055) and toasts (1090). Moves to the layout family's z-index scale when that comes in. */
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */

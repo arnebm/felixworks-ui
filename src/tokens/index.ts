@@ -385,6 +385,10 @@ export const tokens = {
         "space-1-5": "0.375rem",
         "space-2-5": "0.625rem"
     },
+    "action-bar": {
+        "action-bar-max-width": "960px",
+        "action-bar-offset": "2rem"
+    },
     "avatar": {
         "avatar-size-lg": "64px",
         "avatar-size-xl": "96px"
