@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | ds-sync | Fix **FwRating**: Space on the chosen face clears it again in real browsers. Chrome fires no click for Space on a checked radio, so the clear now happens on keydown; a click some browsers still fire after it is ignored. | Felixworks design system `components/FwRating` 1796384003-10a8 | No |
 
 ## 0.10.0 (2026-12-04)
 
