@@ -2,7 +2,7 @@
 
 A smiley rating: two or three faces (sad, neutral, happy) to rate an employee on one point, such as being on time, grooming, skill or attitude. Chosen as a radio group, or shown read-only as the one face that was given.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRating`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRating`, version 1796384003-10a8.
 
 It replaces the hand-built smiley rows in the app: the four ratings per employee in the check-in list (`CheckInList`, `on_time` with two faces, `grooming`, `skill` and `attitude` with three), the same four in `CheckInListNoteModal` (input, and read-only once the list is closed) and the smileys in the statistics tables (`TopAgenciesCard`). The app stores the faces as 1, 2 and 3 (0 or `null` is not rated). The 1–10 score next to them is a number field, not this component.
 
