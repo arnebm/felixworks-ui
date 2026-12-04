@@ -126,6 +126,10 @@
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
+  --modal-width-lg: 800px; /* FwModal lg: wide forms and two columns. The app's modal-wide (800px, 17 modals) and modal-large (660px, 2 modals). */
+  --modal-width-md: 540px; /* FwModal md: forms with several fields. The app's modal-medium (540px, 20 modals). */
+  --modal-width-sm: 400px; /* FwModal sm, the default: confirmations and short forms. The app's default form modal (400px, 36 modals). */
+  --modal-width-xl: 1200px; /* FwModal xl: overviews and tables. The app's modal-extra-wide (1200px, 3 modals). */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {
