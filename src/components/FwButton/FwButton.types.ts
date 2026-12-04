@@ -1,3 +1,4 @@
+import type { FwRouteLocation } from '../../utils/router'
 import type { PhosphorIconName } from '../FwIcon/phosphor-icons'
 
 /**
@@ -23,9 +24,6 @@ export type FwButtonVariant =
   | 'success'
   | 'tertiary'
   | 'text'
-
-/** A vue-router route location: a path, or an object such as `{ name, params, query }`. */
-export type FwRouteLocation = string | Record<string, unknown>
 
 /** `sm` = 32px, `md` = 40px. */
 export type FwButtonSize = 'md' | 'sm'

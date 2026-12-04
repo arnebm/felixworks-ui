@@ -1,4 +1,4 @@
-import type { FwRouteLocation } from '../FwButton/FwButton.types'
+import type { FwRouteLocation } from '../../utils/router'
 
 export interface FwBackLinkProps {
     /** A plain link. Without `to` or `href` it is a button that emits `click`. */

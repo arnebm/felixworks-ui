@@ -57,11 +57,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, getCurrentInstance, onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import { isDev } from '../../utils/env'
+import { useRouterLink } from '../../utils/router'
 
-import type { FwButtonProps, FwRouteLocation } from './FwButton.types'
+import type { FwButtonProps } from './FwButton.types'
 
 const props = withDefaults(defineProps<FwButtonProps>(), {
     ariaLabel: undefined,
@@ -96,21 +97,9 @@ const slots = defineSlots<{
     'icon-right'?(): unknown
 }>()
 
-/** The parts of vue-router's router that `to` needs. Found at runtime, so the library does not depend on vue-router. */
-interface RouterLike {
-    push(to: FwRouteLocation): Promise<unknown>
-    resolve(to: FwRouteLocation): { href: string }
-}
+const { hasRouter, hrefFor, navigate } = useRouterLink()
 
-const router = getCurrentInstance()?.appContext.config.globalProperties.$router as RouterLike | undefined
-
-const linkHref = computed(() => {
-    if (props.to !== undefined) {
-        if (router) return router.resolve(props.to).href
-        if (typeof props.to === 'string') return props.to
-    }
-    return props.href
-})
+const linkHref = computed(() => hrefFor(props.to) ?? props.href)
 const isLink = computed(() => Boolean(linkHref.value))
 const hasLabel = computed(() => Boolean(props.label) || Boolean(slots.default))
 const inert = computed(() => props.disabled || props.loading)
@@ -130,22 +119,14 @@ function onClick(event: MouseEvent) {
     }
     emit('click', event)
     // A plain left click on a `to` link goes through the router; a modified click (new tab) is left to the browser.
-    if (props.to !== undefined && router && !event.defaultPrevented && isPlainClick(event)) {
-        event.preventDefault()
-        void router.push(props.to)
-    }
-}
-
-function isPlainClick(event: MouseEvent): boolean {
-    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-      && props.target !== '_blank'
+    navigate(event, props.to, props.target)
 }
 
 onMounted(() => {
     if (isDev() && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwButton] An icon-only button needs an aria-label.')
     }
-    if (isDev() && props.to !== undefined && !router && typeof props.to !== 'string') {
+    if (isDev() && props.to !== undefined && !hasRouter && typeof props.to !== 'string') {
         console.warn('[FwButton] `to` needs vue-router in the app for a route object; it renders a button now.')
     }
 })
