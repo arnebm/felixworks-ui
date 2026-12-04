@@ -1,4 +1,21 @@
 {
+  "action-bar": {
+    "max-width": {
+      "$description": "FwActionBar: the widest the floating bar gets, centred at the bottom of the screen. Narrower screens get the screen width minus space-4 on each side.",
+      "$type": "dimension",
+      "$value": "960px"
+    },
+    "offset": {
+      "$description": "FwActionBar: the distance from the bottom of the screen to the floating bar (plus the safe area on phones). Lift a toast stack above the bar by the bar's height plus this.",
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "z-index": {
+      "$description": "FwActionBar: the stacking level of the floating bar, Bootstrap's zindex-fixed (1030): above the page and sticky headers, under modals (1055) and toasts (1090). Moves to the layout family's z-index scale when that comes in.",
+      "$type": "number",
+      "$value": 1030
+    }
+  },
   "avatar": {
     "size-lg": {
       "$description": "FwAvatar lg: employee cards. Component token: no control or icon size is 64px.",
