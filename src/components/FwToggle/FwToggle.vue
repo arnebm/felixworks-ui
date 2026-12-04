@@ -155,6 +155,7 @@ onMounted(() => {
 .form-check.form-switch.fw-toggle {
     --fw-toggle-ring: var(--color-border-field-strong);
     --fw-toggle-knob: var(--color-bg-muted-strong);
+    --fw-toggle-fill: var(--color-bg-accent-selected);
     --fw-toggle-nudge: 0px;
 
     display: inline-flex;
@@ -169,6 +170,11 @@ onMounted(() => {
     &.fw-toggle-error:not(.fw-toggle-on) {
         --fw-toggle-ring: var(--color-border-danger-strong);
         --fw-toggle-knob: var(--color-icon-danger);
+    }
+
+    // On and error: the track fills red, the knob stays white.
+    &.fw-toggle-error {
+        --fw-toggle-fill: var(--color-bg-action-danger);
     }
 
     &.fw-toggle-disabled {
@@ -266,10 +272,10 @@ onMounted(() => {
 }
 
 .form-check.form-switch.fw-toggle.fw-toggle-on {
-    --fw-toggle-ring: var(--color-bg-accent-selected);
+    --fw-toggle-ring: var(--fw-toggle-fill);
 
     .fw-toggle-input {
-        background-color: var(--color-bg-accent-selected);
+        background-color: var(--fw-toggle-fill);
     }
 
     .fw-toggle-knob {
@@ -329,7 +335,7 @@ onMounted(() => {
     border-radius: var(--radius-circle);
 
     .fw-toggle-on & {
-        border-color: var(--color-bg-accent-selected);
+        border-color: var(--fw-toggle-fill);
         border-top-color: transparent;
     }
 

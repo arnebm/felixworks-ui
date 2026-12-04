@@ -40,6 +40,7 @@ The whole row is the target.
 | Disabled | `opacity-disabled`, skipped by Tab |
 | Loading | Spinner in the knob, clicks ignored, `aria-busy`, `loading-label` read out |
 | Error | Off and `error`: a `color-border-danger-strong` ring, a `color-icon-danger` knob and `error-text` with a warning icon |
+| Error, on | On and `error`: the track fills `color-bg-action-danger`, the knob stays white |
 
 The white knob on the blue wall's orange track is 2.1:1, a known gap kept to match the app; the filled track and the knob position still show the state.
 
