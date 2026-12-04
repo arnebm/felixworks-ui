@@ -170,4 +170,58 @@ describe('FwButton', () => {
 
         expect(wrapper.classes()).toContain('fw-button-block')
     })
+
+    describe('to', () => {
+        const routerWith = (push = vi.fn(() => Promise.resolve())) => ({
+            push,
+            resolve: (to: unknown) => ({ href: typeof to === 'string' ? to : '/resolved' }),
+        })
+
+        it('is a plain href without the router when it is a string', () => {
+            const wrapper = mount(FwButton, { props: { label: 'Open', to: '/events' } })
+
+            expect(wrapper.element.tagName).toBe('A')
+            expect(wrapper.attributes('href')).toBe('/events')
+        })
+
+        it('resolves the href through the router and navigates on a plain click', async () => {
+            const $router = routerWith()
+            const wrapper = mount(FwButton, {
+                props: { label: 'Open', to: { name: 'events' } },
+                global: { config: { globalProperties: { $router } } },
+            })
+
+            expect(wrapper.attributes('href')).toBe('/resolved')
+
+            await wrapper.trigger('click', { button: 0 })
+
+            expect(wrapper.emitted('click')).toHaveLength(1)
+            expect($router.push).toHaveBeenCalledWith({ name: 'events' })
+        })
+
+        it('leaves a modified click to the browser', async () => {
+            const $router = routerWith()
+            const wrapper = mount(FwButton, {
+                props: { label: 'Open', to: '/events' },
+                global: { config: { globalProperties: { $router } } },
+            })
+
+            await wrapper.trigger('click', { button: 0, metaKey: true })
+
+            expect($router.push).not.toHaveBeenCalled()
+        })
+
+        it('does not navigate while disabled', async () => {
+            const $router = routerWith()
+            const wrapper = mount(FwButton, {
+                props: { label: 'Open', to: '/events', disabled: true },
+                global: { config: { globalProperties: { $router } } },
+            })
+
+            await wrapper.trigger('click', { button: 0 })
+
+            expect($router.push).not.toHaveBeenCalled()
+            expect(wrapper.attributes('href')).toBeUndefined()
+        })
+    })
 })

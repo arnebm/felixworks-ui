@@ -256,7 +256,7 @@
       "$value": "#fef0dc"
     },
     "500": {
-      "$description": "Used by color-bg-accent (beige, blue). Replaces --orange.",
+      "$description": "Used by color-bg-accent (beige, blue), back-link-color (component). Replaces --orange.",
       "$type": "color",
       "$value": "#fe9a28"
     },

@@ -11,6 +11,13 @@
       "$value": "96px"
     }
   },
+  "back-link": {
+    "color": {
+      "$description": "FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too.",
+      "$type": "color",
+      "$value": "{orange.500}"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
