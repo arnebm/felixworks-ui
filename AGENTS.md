@@ -157,6 +157,8 @@ A change reaches Felixworks-Frontend only when it is released: the app installs 
 
 ## Rules that are easy to miss
 
+- **No merge commits.** To bring a branch up to date with `main`, rebase it (`git fetch origin && git rebase origin/main`), never `git merge main` or `git pull` without `--rebase`. Push a rebased branch with `git push --force-with-lease`.
+
 - **Bootstrap is a peer dependency.** The app loads Bootstrap's CSS globally, and Storybook does the same. Build on Bootstrap classes where the spec does (`.btn`, `.form-control`, `.dropdown`) and override them through Bootstrap's CSS variables (`--bs-btn-*`, `--bs-dropdown-*`).
 - **Bootstrap's JavaScript** may be used where Bootstrap already has the behaviour, so components behave like the rest of the app. Import the single plugin (`import { Dropdown } from 'bootstrap'`), create it in `onMounted` with `getOrCreateInstance` and `dispose()` it in `onBeforeUnmount`; keep `v-model` state in step with its events (`shown.bs.dropdown`, `hidden.bs.dropdown`). Bootstrap and `@popperjs/core` are peer dependencies and stay external in the build. Where Bootstrap has no plugin for the behaviour, the component owns it.
 - **Tokens only.** Use the tokens (`var(--color-bg-field)`, `var(--space-3)`, `var(--radius-md)`) for colours, spacing, type, radii and shadows. Token names have no prefix. Reference semantic tokens (`color-{property}-{role}-{emphasis}-{state}-{context}`) and component tokens (`{component}-{part}-{property}-{state}`), never primitives (`blue-900`). A missing token is added in a `*.tokens.json` file in a `ds-sync` PR, not hard-coded. Durations and easings come from the `motion-*` tokens, disabled states from `opacity-disabled`.

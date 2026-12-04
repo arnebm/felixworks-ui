@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | — | Process, nothing in the package changes: `AGENTS.md` says to rebase a branch on `main` instead of merging `main` into it, so the history has no merge commits. | — | No |
 | 2026-12-04 | ds-sync | New component **FwToggle** (Choice controls): Bootstrap `.form-check.form-switch` with a native `role="switch"` checkbox, boolean `v-model`, layouts `inline`, `between` and `stacked`, `description`, `loading`, `error` with `errorText`, `disabled`. New colour token `color-icon-default-on-inverse`. | Felixworks design system `components/FwToggle` 1796374499-6fe0 | No |
 
 ## 0.8.0 (2026-12-04)
