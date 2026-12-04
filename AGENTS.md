@@ -21,7 +21,7 @@ Run `nvm use` first: dependencies need the Node version in `.nvmrc`.
 | Icon names | `yarn icons` (after upgrading `@phosphor-icons/web`) |
 | Release | `yarn release <major\|minor\|patch>` on an up-to-date `main` (see "Releases") |
 | Design system tokens | `yarn ds:tokens <diff\|from-artifact\|to-artifact> <artifact tokens.json> [--base <meta.ref>]` (used by `/ds-sync`) |
-| Design system bundle | `yarn build-only && yarn ds:bundle [--ref <sha>]`: the artifact's `bundle.js` (Vue components plus a React wrapper for Claude designs), `bundle.css` (with Bootstrap) and `index.d.ts` (used by `/ds-sync`) |
+| Design system bundle | `yarn build-only && yarn ds:bundle [--ref <sha>]`: the artifact's `bundle.js` (Vue components plus a React wrapper for Claude designs), `bundle.css` (with Bootstrap and the Phosphor icon font) and `index.d.ts` (used by `/ds-sync`) |
 
 `src/tokens/_css-variables.scss`, `src/tokens/index.ts`, `src/fonts/fonts.css` and `src/components/FwIcon/phosphor-icons.ts` are generated. Don't edit them by hand. CI runs `yarn tokens` and fails when the generated token files differ from what is committed.
 
