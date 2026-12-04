@@ -30,5 +30,17 @@
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
       "$value": "2500ms"
     }
+  },
+  "toast": {
+    "edge-width": {
+      "$description": "FwToast: the status edge on the left and the countdown line at the bottom. Kept from the app's toast (4px); thicker than any border width on purpose, so the status colour reads at a glance.",
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "width": {
+      "$description": "FwToast: every toast is this wide, so a stack lines up; it shrinks to the screen on phones. The app's 500px rounded up to the design's 520px.",
+      "$type": "dimension",
+      "$value": "520px"
+    }
   }
 }

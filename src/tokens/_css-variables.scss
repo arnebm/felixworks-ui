@@ -9,12 +9,12 @@
   --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue). Replaces --medium-blue, --dark-blue (coperama). */
   --blue-800: #18344a; /* Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue). */
   --blue-850: #162a3f; /* Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input. */
-  --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text. */
+  --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text. */
   --blue-950: #121c25; /* No core semantic token uses it yet. Planned: color-bg-inverse-strong (darkest fills: dark button, agency card). */
   --border-width-1: 1px; /* Default line: field underline, card and table borders, dividers. 70 uses in the app. */
   --border-width-2: 2px; /* Emphasis line: focus and selected states, the active tab, a field in error. 37 uses in the app. */
   --cyan-50: #e2f5fa; /* No core semantic token uses it yet. Planned: color-bg-info-subtle. */
-  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue. */
+  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-border-default-focus-on-inverse. Replaces --cyan, --light-blue. */
   --cyan-600: #00abab; /* Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama). */
   --focus-ring-offset: 2px; /* Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0. */
   --focus-ring-width: 2px; /* Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode. */
@@ -117,13 +117,15 @@
   --type-label-sm-size: 0.875rem;
   --type-label-sm-line-height: 1.25rem;
   --type-label-sm-weight: 500;
-  --white: #ffffff; /* Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue). */
+  --white: #ffffff; /* Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue), color-text-default-on-inverse. */
   --yellow-400: #ffc107; /* Used by color-bg-warning. From Figma (Action Yellow); not in the app. */
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
+  --toast-edge-width: 4px; /* FwToast: the status edge on the left and the countdown line at the bottom. Kept from the app's toast (4px); thicker than any border width on purpose, so the status colour reads at a glance. */
+  --toast-width: 520px; /* FwToast: every toast is this wide, so a stack lines up; it shrinks to the screen on phones. The app's 500px rounded up to the design's 520px. */
 }
 :root, [data-theme="beige"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -152,6 +154,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the toast (FwToast), later the navbar, menu and tooltip. Text on it is color-text-default-on-inverse. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -164,6 +167,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -187,6 +191,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the toast's title, message and buttons. 16.1:1. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -219,6 +224,7 @@
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the toast (FwToast), later the navbar, menu and tooltip. Text on it is color-text-default-on-inverse. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
   --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -231,6 +237,7 @@
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline on the dark field. */
@@ -254,6 +261,7 @@
   --color-text-danger: var(--red-500); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the toast's title, message and buttons. 16.1:1. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -286,6 +294,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-inverse: var(--blue-900); /* Fills that stay dark on every wall: the toast (FwToast), later the navbar, menu and tooltip. Text on it is color-text-default-on-inverse. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -298,6 +307,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -321,6 +331,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the toast's title, message and buttons. 16.1:1. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */

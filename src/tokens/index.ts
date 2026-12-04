@@ -74,6 +74,7 @@ export const themes = {
         "color-bg-field-hover": "#eaeaea",
         "color-bg-field-on-card": "#f7f5f1",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#5d7080",
         "color-bg-page": "#f7f5f1",
         "color-bg-skeleton": "#dddddd",
@@ -86,6 +87,7 @@ export const themes = {
         "color-border-danger-strong": "#dc3545",
         "color-border-default": "#dddddd",
         "color-border-default-focus": "#03233a",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
         "color-border-field": "#737373",
@@ -109,6 +111,7 @@ export const themes = {
         "color-text-danger": "#9e2531",
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
@@ -188,6 +191,7 @@ export const themes = {
         "color-bg-field-hover": "#18344a",
         "color-bg-field-on-card": "#03233a",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#a4acb3",
         "color-bg-page": "#03233a",
         "color-bg-skeleton": "#2f4053",
@@ -200,6 +204,7 @@ export const themes = {
         "color-border-danger-strong": "#eb564f",
         "color-border-default": "#18344a",
         "color-border-default-focus": "#4be1e1",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#2f4053",
         "color-border-default-subtle": "#18344a",
         "color-border-field": "#eaeaea",
@@ -223,6 +228,7 @@ export const themes = {
         "color-text-danger": "#eb564f",
         "color-text-default": "#ffffff",
         "color-text-default-disabled": "#5d7080",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#a4acb3",
         "color-text-success": "#86ce8f",
         "shadow-card": "0 16px 16px #0000000d",
@@ -302,6 +308,7 @@ export const themes = {
         "color-bg-field-hover": "#eaeaea",
         "color-bg-field-on-card": "#f7f5f1",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#5d7080",
         "color-bg-page": "#f7f5f1",
         "color-bg-skeleton": "#dddddd",
@@ -314,6 +321,7 @@ export const themes = {
         "color-border-danger-strong": "#dc3545",
         "color-border-default": "#dddddd",
         "color-border-default-focus": "#03233a",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
         "color-border-field": "#737373",
@@ -337,6 +345,7 @@ export const themes = {
         "color-text-danger": "#9e2531",
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
@@ -391,6 +400,10 @@ export const tokens = {
     },
     "dropdown-list": {
         "dropdown-list-max-height": "20rem"
+    },
+    "toast": {
+        "toast-edge-width": "4px",
+        "toast-width": "520px"
     }
 } as const
 
