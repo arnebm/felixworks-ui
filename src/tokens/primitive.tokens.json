@@ -48,7 +48,7 @@
       "$value": "#162a3f"
     },
     "900": {
-      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama). Replaces --dark-blue, --text.",
+      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text.",
       "$type": "color",
       "$value": "#03233a"
     },
@@ -561,7 +561,7 @@
     }
   },
   "white": {
-    "$description": "Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue).",
+    "$description": "Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue), color-text-default-on-inverse.",
     "$type": "color",
     "$value": "#ffffff"
   },
