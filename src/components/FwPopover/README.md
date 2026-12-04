@@ -2,7 +2,7 @@
 
 A card-coloured panel that floats next to the element that opened it: a short menu of actions, a small form (one field and a button), or read-only extra information on hover. It is not a modal: no title, no close button, no backdrop.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version 1796389927-1c91.
 
 It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on hover, 128 with an arrow, 96 with rich `#content`: lists of names, rate breakdowns), the wrapper `Tooltip.vue` where it shows more than a sentence, and the Bootstrap action dropdowns (`dropdown-menu` with `dropdown-item` rows) that hold actions rather than a value to choose. A value to choose is FwSelect; one short sentence on hover is FwTooltip; anything with a title, several fields or a confirm step is FwModal.
 
