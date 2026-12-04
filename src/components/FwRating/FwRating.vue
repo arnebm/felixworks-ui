@@ -99,7 +99,7 @@
             v-else
             class="fw-rating-faces"
             @keydown="onKeydown"
-            @pointerdown="moving = false"
+            @pointerdown="onPointerdown"
         >
             <label
                 v-for="face in faces"
@@ -198,19 +198,29 @@ const inputs = useTemplateRef<HTMLInputElement[]>('inputs')
 
 // The browser fires a click on the radio an arrow key moves to. Such a click only chooses, it never clears.
 const moving = ref(false)
+// Space on the chosen face clears it in keydown. A click some browsers still fire for it is ignored.
+const cleared = ref(false)
 
 function onKeydown(event: KeyboardEvent) {
     moving.value = event.key.startsWith('Arrow')
+    cleared.value = false
+    // Space on a checked radio fires no click in Chrome, so the clear happens here. On an unchecked radio the
+    // browser checks it and fires the click, which chooses it.
+    const target = event.target as HTMLInputElement
+    if (event.key !== ' ' || props.disabled || props.required || target.value !== model.value) return
+    event.preventDefault()
+    cleared.value = true
+    update(null)
 }
 
-// A click, Space or an arrow key on a radio. A click or Space on the chosen face clears it, unless a face is required.
-function choose(face: FwRatingValue) {
-    const byArrow = moving.value
+function onPointerdown() {
     moving.value = false
-    if (props.disabled) return
+    cleared.value = false
+}
+
+function update(next: FwRatingValue | null) {
     // The preview has come true; it shows again when the pointer comes back.
     hovered.value = null
-    const next = model.value === face && !props.required && !byArrow ? null : face
     if (next !== model.value) {
         model.value = next
         emit('change', next)
@@ -221,6 +231,21 @@ function choose(face: FwRatingValue) {
             input.checked = input.value === model.value
         })
     })
+}
+
+// A click on a radio, from the pointer, Space or an arrow key. A pointer click on the chosen face clears it,
+// unless a face is required; Space clears in onKeydown; an arrow key only chooses.
+function choose(face: FwRatingValue) {
+    const byArrow = moving.value
+    const afterClear = cleared.value
+    moving.value = false
+    cleared.value = false
+    if (props.disabled) return
+    if (afterClear) {
+        update(model.value)
+        return
+    }
+    update(model.value === face && !props.required && !byArrow ? null : face)
 }
 
 onMounted(() => {

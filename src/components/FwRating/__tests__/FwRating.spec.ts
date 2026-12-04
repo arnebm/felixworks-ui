@@ -89,15 +89,47 @@ describe('FwRating', () => {
         expect(wrapper.find('.fw-rating-on').classes()).toContain('fw-rating-happy')
     })
 
-    it('clears with Space on the chosen face, also after an arrow key', async () => {
+    it('clears with Space on the chosen face: only a keydown, as in real browsers', async () => {
         const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
 
         await radios(wrapper)[0].trigger('keydown', { key: 'ArrowLeft' })
+        // Chrome fires no click for Space on a checked radio.
         await radios(wrapper)[2].trigger('keydown', { key: ' ' })
-        // Space on a checked radio fires a click on it.
+        await wrapper.setProps({ modelValue: null })
+        await nextTick()
+
+        expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+        expect(wrapper.emitted('change')).toEqual([[null]])
+        expect(checked(wrapper)).toEqual([])
+    })
+
+    it('ignores a click some browsers still fire after Space cleared the face', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
+
+        await radios(wrapper)[2].trigger('keydown', { key: ' ' })
+        await wrapper.setProps({ modelValue: null })
         await radios(wrapper)[2].trigger('click')
 
-        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([null])
+        expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+    })
+
+    it('chooses with Space on an unchecked face through the native click, once', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
+
+        await radios(wrapper)[0].trigger('keydown', { key: ' ' })
+        // The browser checks the radio and fires a click on keyup.
+        await radios(wrapper)[0].trigger('click')
+
+        expect(wrapper.emitted('update:modelValue')).toEqual([['sad']])
+        expect(wrapper.emitted('change')).toEqual([['sad']])
+    })
+
+    it('does not clear with Space when required', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy', required: true } })
+
+        await radios(wrapper)[2].trigger('keydown', { key: ' ' })
+
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     })
 
     it('clears with a pointer click after an arrow key that moved nowhere', async () => {
@@ -110,7 +142,7 @@ describe('FwRating', () => {
         expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([null])
     })
 
-    it('clears the chosen face on a click or Space on it', async () => {
+    it('clears the chosen face on a pointer click on it', async () => {
         const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
 
         await radios(wrapper)[2].trigger('click')
