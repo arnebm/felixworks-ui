@@ -129,11 +129,22 @@ const isObject = (value: unknown): value is JsonObject => typeof value === 'obje
 
 export const pathToName = (path: string[]) => path.join('-')
 
-export function nameToPath(name: string): string[] {
+/**
+ * Reads a flat name back as a token path. A group with a hyphen in its name (`back-link`) is only found when it is
+ * passed in `groups`; without it the first hyphen ends the group.
+ */
+export function nameToPath(name: string, groups: Iterable<string> = []): string[] {
+    const group = [...groups].filter(item => item.includes('-') && name.startsWith(`${item}-`))
+        .sort((a, b) => b.length - a.length)[0]
+    if (group) return [group, name.slice(group.length + 1)]
     const parts = name.split('-')
     if (parts[0] === 'color' && parts.length > 2) return ['color', parts[1], parts.slice(2).join('-')]
     return parts.length > 1 ? [parts[0], parts.slice(1).join('-')] : parts
 }
+
+/** Every top-level group in the token files. */
+const groupsOf = (repo: Repo) => new Set([repo.primitive, repo.component, ...repo.themes.map(theme => theme.data)]
+    .flatMap(data => Object.keys(data).filter(key => !key.startsWith('$'))))
 
 const familyOf = (path: string[]) => (path[0] === 'space' ? 'spacing' : path[0])
 
@@ -287,9 +298,11 @@ export function repoToDs(repo: Repo, warnings: string[] = []): DsTokens {
     const push = (family: string, token: DsToken) => (families[family] ??= []).push(token)
     const usage = (token: RepoToken) => (token.description ? { usage: token.description } : {})
 
+    const groups = groupsOf(repo)
     function checkName(path: string[]) {
-        if (JSON.stringify(nameToPath(pathToName(path))) !== JSON.stringify(path)) {
-            warnings.push(`${path.join('.')}: its name ${pathToName(path)} reads back as ${nameToPath(pathToName(path)).join('.')}. Rename it.`)
+        const readBack = nameToPath(pathToName(path), groups)
+        if (JSON.stringify(readBack) !== JSON.stringify(path)) {
+            warnings.push(`${path.join('.')}: its name ${pathToName(path)} reads back as ${readBack.join('.')}. Rename it.`)
         }
     }
 
@@ -638,6 +651,9 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
     const next = flatten(incoming)
     const incomingThemes = incoming.color?.themes ?? []
     const firstId = incomingThemes[0]?.id
+    // A new component group (`tab-toggle`) is known by its component folder before it is in the token files.
+    const groups = new Set([...groupsOf(repo), ...(options.componentGroups ?? [])])
+    const toPath = (name: string) => nameToPath(name, groups)
 
     // Themes first, so token writes know every theme file.
     if (take('themes')) incomingThemes.forEach(({ id, name }, index) => {
@@ -671,7 +687,7 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
     function dtcg(family: string, value: string, existingType?: string): JsonObject {
         if (family === 'color') {
             const alias = /^\{([^}]+)\}$/.exec(value)
-            return { $type: 'color', $value: alias ? `{${nameToPath(alias[1]).join('.')}}` : value }
+            return { $type: 'color', $value: alias ? `{${toPath(alias[1]).join('.')}}` : value }
         }
         if (family === 'shadow') return { $type: 'shadow', $value: cssToShadow(value) }
         const type = existingType ?? (NUMBER.test(value) ? 'number' : LENGTH.test(value) || value === '0' ? 'dimension' : undefined)
@@ -679,7 +695,7 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
     }
 
     function writeToken(family: string, token: DsToken, valueChanged: boolean) {
-        const path = nameToPath(token.name)
+        const path = toPath(token.name)
         const description = token.usage ? { $description: token.usage } : {}
         const oldToken = (current[family] as DsFamily | undefined)?.tokens.find(item => item.name === token.name)
         const themed = themeHas(path) || (!plainFile(path) && repo.themes.length > 0 && (family === 'shadow' || (family === 'color' && path[0] === 'color') || typeof token.value !== 'string'))
@@ -752,7 +768,7 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
     // Every theme file needs every themed token.
     for (const family of incomingFamilies) {
         for (const token of (incoming[family] as DsFamily).tokens) {
-            const path = nameToPath(token.name)
+            const path = toPath(token.name)
             if (!themeHas(path) || repo.themes.every(theme => nodeAt(theme.data, path))) continue
             for (const theme of repo.themes) {
                 if (!nodeAt(theme.data, path)) setAt(theme.data, path, dtcg(family, pick(token.value, theme.id, firstId ?? theme.id)))
@@ -768,7 +784,7 @@ export function applyArtifact(repo: Repo, incoming: DsTokens, options: ApplyOpti
         }
         result.changes.push(`- ${key}`)
         if (item.kind === 'token') {
-            const path = nameToPath(key.slice(key.indexOf('/') + 1))
+            const path = toPath(key.slice(key.indexOf('/') + 1))
             for (const data of [...plainFiles, ...repo.themes.map(theme => theme.data)]) deleteAt(data, path)
         }
         else if (item.kind === 'family') deleteAt(repo.primitive, ['font', key.slice('font/'.length)])
