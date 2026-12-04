@@ -1,1 +1,14 @@
-{}
+{
+  "avatar": {
+    "size-lg": {
+      "$description": "FwAvatar lg: employee cards. Component token: no control or icon size is 64px.",
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "size-xl": {
+      "$description": "FwAvatar xl: the employee form. Component token: no control or icon size is 96px.",
+      "$type": "dimension",
+      "$value": "96px"
+    }
+  }
+}

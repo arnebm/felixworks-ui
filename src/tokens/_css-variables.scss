@@ -119,6 +119,8 @@
   --type-label-sm-weight: 500;
   --white: #ffffff; /* Used by color-bg-card (beige, coperama), color-bg-field (beige, coperama), color-text-default (blue), color-text-action-primary (beige, coperama), color-text-action-secondary (blue), color-icon-default (blue). */
   --yellow-400: #ffc107; /* Used by color-bg-warning. From Figma (Action Yellow); not in the app. */
+  --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
+  --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
 }
 :root, [data-theme="beige"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
