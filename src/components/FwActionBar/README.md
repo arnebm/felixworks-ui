@@ -2,7 +2,7 @@
 
 The bar that floats up at the bottom of the screen once rows in a list are selected: how many are selected, a button to clear the selection, and the actions for the selection, with at most one primary action (Figma: FW-870 handoff, selection bar).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwActionBar`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwActionBar`, version 1796383882-72a4.
 
 It replaces nothing one to one: today the app has no selection bar. Bulk work goes through a button in the page header that opens a modal (`BatchActionModal` in Facturatie) or one row at a time. The FW-870 handoff boards (in- and out-registration lists 1.3, 1.5, 1.6, 1.8, Te verwerken uren 2.2 and the agency variants) draw a hand-built bar for it; this is that bar. Actions on the whole list (Alles opsturen, Alles goedkeuren) are not selection actions and stay as buttons in the page header.
 
