@@ -52,7 +52,7 @@ Events: `clear` (the clear button), `primary` (the primary action; not while it 
 | Place | Fixed to the bottom centre of the screen, `action-bar-offset` (`space-8`, 32px) up plus the phone's safe area, at most `action-bar-max-width` (960px) wide and `space-4` from each screen edge. Stacks at `action-bar-z-index` (1030, Bootstrap's fixed level): above the page and sticky headers, under modals and toasts. |
 | Selection | The label in `type-label-md`, the description under it in `type-body-sm` and `color-text-muted`; then the clear button, FwButton `text` (underlined), `space-6` away. |
 | Actions | On the right, `space-3` apart: the `actions` slot, then the primary action, FwButton `primary`. |
-| Too narrow | The two groups sit `space-6` apart in one row; when they don't fit, the actions wrap under the selection, `space-4` lower, and stay on the right. No breakpoint: it follows the room it has. |
+| Too narrow | The two groups sit `space-6` apart in one row; when they don't fit, the actions wrap under the selection, `space-4` lower, and stay on the right. Next the clear button wraps under the text, then the action buttons under each other. The text keeps its content width up to the width of the bar, so the label only wraps inside itself when it is wider than the bar, and nothing ever overlaps. No breakpoint: it follows the room it has. |
 | Inline | Static, the full width of its container, no z-index. |
 
 **Motion:** the bar slides up `space-3` and fades in (`motion-duration-md`, `motion-easing-enter`), and leaves the same way, quicker (`motion-duration-fast`, `motion-easing-exit`). With reduced motion it just appears and disappears.

@@ -129,18 +129,22 @@ onMounted(() => {
     }
 }
 
+// Wrapping happens between groups first, then inside a group, and only last inside the label: each group and the
+// text keep their content width (up to the full width of the bar), so a too-narrow row wraps the next part under it.
 .fw-action-bar-selection {
     display: flex;
     flex: 1 1 auto;
-    gap: var(--space-6);
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
     align-items: center;
-    min-width: 0;
+    min-width: min(100%, max-content);
 }
 
 .fw-action-bar-text {
     display: flex;
+    flex: 0 1 auto;
     flex-direction: column;
-    min-width: 0;
+    min-width: min(100%, max-content);
 }
 
 .fw-action-bar-label {
@@ -163,6 +167,7 @@ onMounted(() => {
     gap: var(--space-3);
     align-items: center;
     justify-content: flex-end;
+    min-width: min(100%, max-content);
     margin-inline-start: auto;
 }
 
