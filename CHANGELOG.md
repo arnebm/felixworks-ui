@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-04 | ds-sync | New component **FwModal** (Overlays): a Bootstrap modal (its plugin: backdrop, scroll lock, focus trap) restyled with the tokens, on the wall it is opened from: title in `color-text-accent`, `description`, close button, a body that scrolls between a fixed header and footer, `footer-start` and `footer-end` slots (stacked on a phone), sizes `sm` 400 (default), `md` 540, `lg` 800 and `xl` 1200px, `v-model:open`, `dismissible`, `loading`, `as="form"`, `initialFocus`, focus back to the opener, `inline` for docs and previews, and a `skeleton`. New component tokens `modal-width-sm`, `-md`, `-lg` and `-xl`. | Felixworks design system `components/FwModal` pending | No |
+| 2026-12-04 | ds-sync | New component **FwModal** (Overlays): a Bootstrap modal (its plugin: backdrop, scroll lock, focus trap) restyled with the tokens, on the wall it is opened from: title in `color-text-accent`, `description`, close button, a body that scrolls between a fixed header and footer, `footer-start` and `footer-end` slots (stacked on a phone), sizes `sm` 400 (default), `md` 540, `lg` 800 and `xl` 1200px, `v-model:open`, `dismissible`, `loading`, `as="form"`, `initialFocus`, focus back to the opener, `inline` for docs and previews, and a `skeleton`. New component tokens `modal-width-sm`, `-md`, `-lg` and `-xl`. | Felixworks design system `components/FwModal` version 1796406824-85f3 | No |
 
 ## 0.10.0 (2026-12-04)
 

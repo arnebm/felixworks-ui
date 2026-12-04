@@ -2,7 +2,7 @@
 
 A dialog over the page for a short task that has to be finished or cancelled before you go on: a confirmation, a small form, a choice (Figma: Modal).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwModal`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwModal`, version 1796406824-85f3.
 
 It replaces the app's `BootstrapModal` wrapper and the `.modal-dialog` / `.modal-content` / `.modal-header` / `.modal-body` / `.modal-footer` markup that 87 modals in `components/popup/modals` repeat by hand, the `.form-modal` widths (`modal-medium`, `modal-large`, `modal-wide`, `modal-extra-wide`) and the `blue-wall` content class. It stays a Bootstrap modal: Bootstrap's plugin opens it, draws the backdrop, locks the page scroll and traps focus, as in the app today. Long forms belong on a page, not in a modal.
 
