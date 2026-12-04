@@ -1,0 +1,129 @@
+# FwPopover
+
+A card-coloured panel that floats next to the element that opened it: a short menu of actions, a small form (one field and a button), or read-only extra information on hover. It is not a modal: no title, no close button, no backdrop.
+
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version pending.
+
+It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on hover, 128 with an arrow, 96 with rich `#content`: lists of names, rate breakdowns), the wrapper `Tooltip.vue` where it shows more than a sentence, and the Bootstrap action dropdowns (`dropdown-menu` with `dropdown-item` rows) that hold actions rather than a value to choose. A value to choose is FwSelect; one short sentence on hover is FwTooltip; anything with a title, several fields or a confirm step is FwModal.
+
+## Use
+
+```vue
+<!-- A menu: the Acties button of FwActionBar -->
+<FwPopover v-model:open="open" :aria-label="t('actions.title')" :items="items" placement="top-end" @select="onAction">
+    <template #trigger><FwButton variant="secondary" icon-right="caret-up" :label="t('actions.title')" /></template>
+</FwPopover>
+
+<!-- Free content: a small form; `close` closes the panel and gives the focus back to the trigger -->
+<FwPopover v-model:open="timeOpen" :aria-label="t('actions.setStart')">
+    <template #trigger><FwButton variant="tertiary" :label="t('actions.setStart')" /></template>
+    <template #default="{ close }">
+        <FwInput v-model="start" :label="t('fields.start')" surface="card" />
+        <FwButton :label="t('actions.apply')" @click="apply(); close()" />
+    </template>
+</FwPopover>
+
+<!-- Hover: read-only extra information, with an arrow -->
+<FwPopover trigger="hover" placement="top" arrow>
+    <template #trigger><FwButton variant="text" :label="t('event.placed', placed.length)" /></template>
+    <ul><li v-for="p in placed" :key="p.id">{{ p.name }}</li></ul>
+</FwPopover>
+```
+
+| Prop | | |
+| --- | --- | --- |
+| `v-model:open` | boolean | Open or closed. Bind it to show the panel open in docs and mockups. |
+| `trigger` | `click` (default), `hover` | `click`: the trigger opens and closes it, for menus and small forms. `hover`: pointer hover and keyboard focus show it, for read-only information. |
+| `items` | `{ key, label, icon?, iconWeight?, description?, heading?, separator?, disabled?, danger? }[]` | Menu rows (`click` only). Leave it out and use the default slot for free content. |
+| `placement` | `bottom-start` (default) | `top`, `bottom`, `left` or `right`, with `-start`, `-end` or nothing (centred). Flips to the other side when there is no room and slides along the screen edge. FwActionBar uses `top-end`. |
+| `arrow` | boolean | An arrow on the panel edge, pointing at the middle of the trigger. Off by default: menus and forms sit flush with their button; hover information mostly has one. |
+| `ariaLabel` | string | The panel's name (translated), e.g. "Acties". Required for `click`: the panel has no visible title. Not used for `hover`. |
+| `closeOnSelect` | boolean, default `true` | Close after a menu row was chosen, and give the focus back to the trigger. |
+| `disabled` | boolean | Never opens; an open panel closes. The trigger stays as it is (disable the button itself if it can't be used). |
+
+Menu rows: `key` (emitted with `select`), `label`, `icon` (Phosphor, 24px) with `iconWeight`, `description` (a muted second line), `heading` (a group caption above the row: a heading starts a new group, with a divider above it except at the top), `separator` (a divider above the row without a caption), `disabled` (dimmed, still reachable with the arrow keys, does nothing) and `danger` (a destructive action: label and icon in the danger colour).
+
+Slots: `trigger` (scope `open`), the element that opens the panel, usually an FwButton; it must contain a focusable element. The default slot (scope `close`): free content in place of `items`.
+
+Events: `update:open`, `select` (the chosen row's `key`; never for a disabled row).
+
+## Look
+
+| Part | How |
+| --- | --- |
+| Panel | `color-bg-card` (white on Beige and Coperama, deep blue on Blue), `color-text-default`, `radius-md`, `shadow-card`. No border. On a card it is the card's colour too: the shadow lifts it. |
+| Padding | `space-4` around free content and hover content, `space-2` around menu rows. |
+| Width | Grows with its content up to `popover-max-width` (420px, never wider than the screen minus `space-2` each side). A menu is at least `popover-min-width` (240px). |
+| Height | At most the screen height minus `space-4` each side; the content scrolls inside, the panel and its arrow stay put. |
+| Distance | `space-2` from the trigger; with an arrow, `space-2` plus the arrow. |
+| Arrow | `popover-arrow-width` (16px) by `popover-arrow-height` (8px), in the panel colour, at the middle of the trigger, kept `radius-md` away from the panel's corners. |
+| Text | `type-body-md`. |
+| Menu row | At least `size-control-md` (40px) high, `space-2` `space-3` padding, `space-3` between icon and label, `radius-sm`. Label `type-body-md` in `color-text-default`, icon 24px in `color-icon-default`, description `type-body-sm` in `color-text-muted`. |
+| Row hover | `color-bg-default-hover`. |
+| Row focus | The focus ring inside the row (offset minus its width), so the scrolling content never clips it. |
+| Heading | `type-label-sm` in `color-text-muted`, `space-2` above, `space-1` below, `space-3` inline (lines up with the labels). |
+| Divider | `border-width-1` in `color-border-default`, `space-1` above and below. |
+| Danger row | Label in `color-text-danger`, icon in `color-icon-danger`, at rest and on hover; hover is the same grey fill as other rows. |
+| Disabled row | `opacity-disabled`, cursor `not-allowed`, no hover fill. |
+
+**Fields inside free content** sit on the card colour, so give them `surface="card"` (FwSelect and the fields that follow it).
+
+## Motion
+
+The panel fades in over `motion-duration-fast` with `motion-easing-enter`; it closes at once. A row's hover fill changes in `motion-duration-fast`, `motion-easing-standard`. With reduced motion there is none.
+
+## Forced colours
+
+The shadow and the fills vanish there, so the panel gets a 1px (`border-width-1`) `CanvasText` border and no arrow (a triangle drawn with borders would turn into a box). A hovered row is `Highlight` with `HighlightText`, a disabled row `GrayText`. The focus ring is `Highlight` (the focus-ring mixin).
+
+## Skeleton
+
+None: FwPopover never waits for data. The trigger and the content are the app's own. Content that loads after the panel opens puts its own FwSkeleton shapes in the default slot.
+
+## Behaviour and accessibility
+
+**Click** (menus and forms), the [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) and the non-modal [disclosure dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) patterns:
+
+- The first focusable element in the trigger slot gets `aria-haspopup` (`menu`, or `dialog` for free content), `aria-expanded` and, while open, `aria-controls`.
+- A click on the trigger toggles the panel. A click on a disabled button inside it does nothing.
+- **Opening** moves the focus into the panel: the first enabled row (menu), else the first field or button (or an `autofocus` element), else the panel.
+- **Menu:** `role="menu"` named by `ariaLabel`, rows are `menuitem` buttons outside the Tab order. Up and Down move over the rows (wrapping), Home and End go to the first and the last. Enter and Space choose. A heading's group is `role="group"` named by the heading. Disabled rows have `aria-disabled` and are still reached by the keys, so you can read why they are there.
+- **Free content:** `role="dialog"` named by `ariaLabel`; Tab moves through its fields in the normal order.
+- **Closing:** Esc (the focus goes back to the trigger; Esc stops at the panel, so a modal around it stays open), a click or tap outside, Tab out of the panel, choosing a row (`closeOnSelect`), or `close` from the default slot.
+
+**Hover** (read-only information), the [tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) pattern with richer content:
+
+- The panel is `role="tooltip"` and stays in the DOM while closed; the trigger's focusable element gets `aria-describedby` pointing at it, so screen readers read the content with the trigger.
+- Pointer hover and keyboard focus open it at once; leaving closes it `motion-duration-fast` later, so the pointer can cross onto the panel and stay there (WCAG 1.4.13: hoverable). Esc closes it without moving the focus (dismissible). It stays open while the pointer or the focus is on it (persistent).
+- Touch has no hover: a tap on the trigger toggles it; a tap elsewhere closes it.
+- No links, buttons or fields inside a hover panel: nobody can reach them with the keyboard. Use `click` for anything to act on.
+- The trigger must be focusable. The app's hover text (a count of names, a status) becomes a `text` FwButton; it warns in development otherwise.
+
+**Position.** The panel is `position: fixed` against the trigger's rectangle, so a table, card or scroll container with `overflow: hidden` around the trigger never clips it. It is not moved to `<body>`: it stays inside its wall, so `data-theme` and `surface` still apply. It takes the preferred side, flips to the other side when that side has no room and the other has more, slides along the screen edge (`space-2` from it), and follows the trigger while anything scrolls or resizes. It measures where "fixed" starts first, so a transformed ancestor (FwActionBar centres itself with `translate`) doesn't shift it. The layer is Bootstrap's popover z-index (1070): above a modal (1055) and the dropdowns (1000), under a tooltip (1080), until the layout family brings z-index tokens.
+
+**Bootstrap.** The panel is Bootstrap's `.popover` (its layer and its arrow), restyled through the `--bs-popover-*` variables. Its JavaScript is not used: the Popover plugin builds its panel from a title and content string in its own template, appended to `<body>` outside the Vue app (so slot content, events and the wall's theme are lost), describes its trigger like a tooltip, and has no focus handling or menu keys; the Dropdown plugin wants `data-bs-toggle` on the trigger itself with the menu next to it, which a slot trigger can't promise. FwPopover owns the behaviour and its own positioning, so it needs no Popper at runtime and works in the design system's bundle.
+
+**Contrast:** text 4.5:1 or more on the panel in every theme. `color-text-danger` on the Blue card is 4.2:1, the known gap in its token note; the icon and the word itself carry the meaning too.
+
+## Baseline components
+
+FwIcon (row icons). Triggers are usually FwButton (`secondary` with a caret for menus, `text` for hover information). The rows are not FwButton: they are `menuitem`s with a row's hover, not a button's.
+
+## Tokens
+
+`color-bg-card`, `color-text-default`, `color-text-muted`, `color-text-danger`, `color-icon-default`, `color-icon-danger`, `color-bg-default-hover`, `color-border-default`, `shadow-card`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
+
+New component tokens: `popover-min-width` (240px), `popover-max-width` (420px), `popover-arrow-width` (16px), `popover-arrow-height` (8px).
+
+## Differences from the spec
+
+None from the new spec. From the old design system's FwPopover (the design input):
+
+- **`trigger="hover"` and `arrow`** are new: the app's 186 hover `vue3-popper` uses with rich content need them. Hover panels are `role="tooltip"`, read-only.
+- **Placements:** all twelve (`top`, `bottom`, `left`, `right`, each with `-start`, `-end` or centred) instead of four.
+- **No `width` prop:** a menu is at least `popover-min-width` (240px) and every panel at most `popover-max-width` (420px), as tokens. Free content takes the width of what you put in it.
+- **Row `caption` is `description`,** the name FwDropdownList and FwCheckboxGroup use for the same muted second line.
+- **Danger rows** are in the danger colour at rest, with the grey hover fill of every row, instead of turning red only on hover with a red tint: hover and pressed are never transparent overlays in the new system, and the cue doesn't depend on hovering.
+- **Headings** name a `role="group"` around their rows, so a screen reader hears the group; the old one put a `presentation` caption in the menu.
+- **No `close` event:** `update:open` says it.
+- **Layer:** Bootstrap's popover z-index (1070, above a modal at 1055 and under a tooltip at 1080) instead of a hard-coded 1060.
