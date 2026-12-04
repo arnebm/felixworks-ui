@@ -129,6 +129,23 @@ export const TableRows: Story = {
     }),
 }
 
+// The skeleton next to the real thing: the same height, so nothing jumps when the data arrives.
+export const Skeleton: Story = {
+    render: () => ({
+        components: { FwCheckbox },
+        template: `
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 0 2rem; align-items: start">
+                <FwCheckbox label="Reistijd meetellen" />
+                <FwCheckbox skeleton label="Reistijd meetellen" />
+                <FwCheckbox label="Met uitleg" description="Telt de reistijd mee." />
+                <FwCheckbox skeleton label="Met uitleg" description="Telt de reistijd mee." />
+                <FwCheckbox variant="card" label="Avonddienst" description="18:00 – 02:00" />
+                <FwCheckbox skeleton variant="card" label="Avonddienst" description="18:00 – 02:00" />
+            </div>
+        `,
+    }),
+}
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
@@ -148,6 +165,7 @@ export const Themes: Story = {
                     <FwCheckbox error :model-value="true" label="Fout, aangevinkt" />
                     <FwCheckbox disabled :model-value="true" label="Uitgeschakeld" />
                     <FwCheckbox preview label="Voorbeeld" />
+                    <FwCheckbox skeleton label="Laden" description="Met uitleg" />
                 </div>
                 <div style="width: 100%; max-width: 20rem;">
                     <FwCheckbox v-model="card" variant="card" label="Avonddienst" description="18:00 – 02:00">

@@ -32,6 +32,8 @@ export interface FwCheckboxProps {
     name?: string
     /** Shows, outlined, the state a click would give. Used by the "select all" row of FwCheckboxGroup. */
     preview?: boolean
+    /** Loading: a skeleton box and label line (and description line) in the real sizes. Inside a skeleton FwCheckboxGroup every option is one. */
+    skeleton?: boolean
     /** The value this checkbox adds to an array v-model or to FwCheckboxGroup. Required inside a group. */
     value?: FwCheckboxValue
     /** `card` makes a bordered card the target. FwCheckboxGroup sets it for its options. */

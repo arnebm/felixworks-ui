@@ -1,5 +1,22 @@
 <template>
+    <span
+        v-if="skeleton"
+        class="fw-back-link-skeleton"
+        aria-busy="true"
+    >
+        <FwSkeleton
+            shape="rect"
+            :width="24"
+            :height="24"
+            radius="sm"
+        />
+        <FwSkeleton
+            type="label-md"
+            :width="skeletonWidth(label)"
+        />
+    </span>
     <FwButton
+        v-else
         class="fw-back-link"
         variant="clear"
         :label="label"
@@ -19,11 +36,14 @@
 <script lang="ts" setup>
 import FwButton from '../FwButton/FwButton.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
+import { skeletonWidth } from '../../utils/skeleton'
 
 import type { FwBackLinkProps } from './FwBackLink.types'
 
 withDefaults(defineProps<FwBackLinkProps>(), {
     href: undefined,
+    skeleton: false,
     to: undefined,
 })
 
@@ -54,5 +74,16 @@ const emit = defineEmits<{
     @media (forced-colors: active) {
         color: LinkText;
     }
+}
+
+// Loading (`skeleton`): the arrow and the label as skeletons in the same box as the link: 40px high, the padding and border width of FwButton taken back at the start.
+.fw-back-link-skeleton {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: var(--size-control-md);
+    padding-inline: calc(var(--space-1) + var(--border-width-1));
+    margin-inline-start: calc((var(--space-1) + var(--border-width-1)) * -1);
+    vertical-align: middle;
 }
 </style>

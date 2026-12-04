@@ -41,6 +41,8 @@ export interface FwCheckboxGroupProps {
     required?: boolean
     /** Label of a "select all" row above the options (translated). Shown with two or more options. */
     selectAllLabel?: string
+    /** Loading: the legend as a skeleton line and a skeleton checkbox per option (or 3). Select all, helper and error text are left out. */
+    skeleton?: boolean
     /** `card` makes every option a bordered card. */
     variant?: FwCheckboxVariant
 }

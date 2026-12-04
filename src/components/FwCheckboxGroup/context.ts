@@ -12,6 +12,8 @@ export interface FwCheckboxGroupContext {
     /** While the pointer is on "select all": what a click would do. */
     readonly preview: 'deselect' | 'select' | undefined
     register: (key: symbol, option: () => FwCheckboxGroupOptionState) => void
+    /** Loading: every option shows its skeleton. */
+    readonly skeleton: boolean
     toggle: (value: FwCheckboxValue, checked: boolean) => void
     unregister: (key: symbol) => void
     readonly value: FwCheckboxValue[]

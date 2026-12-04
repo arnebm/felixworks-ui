@@ -61,6 +61,10 @@ Legend, helper and error text use `type-body-sm`.
 - Every option's `aria-describedby` points at the helper and the error text.
 - Each checkbox is its own Tab stop, unlike radios; select all comes first.
 
+## Skeleton
+
+`skeleton`: FwSkeleton shapes in the real sizes while the data loads, `aria-busy` on the root, nothing to click. See the Skeleton story.
+
 ## Differences from the spec
 
 - **Error text** in `color-text-danger` instead of the default text colour, so it reads as an error next to the icon.
