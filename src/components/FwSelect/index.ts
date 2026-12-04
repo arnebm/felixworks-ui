@@ -1,2 +1,2 @@
 export { default as FwSelect } from './FwSelect.vue'
-export type { FwSelectProps } from './FwSelect.types'
+export type { FwSelectOption, FwSelectProps, FwSelectSize, FwSelectSurface, FwSelectValue } from './FwSelect.types'

@@ -1,2 +1,2 @@
 export { default as FwDropdownList } from './FwDropdownList.vue'
-export type { FwDropdownListProps } from './FwDropdownList.types'
+export type { FwDropdownListOption, FwDropdownListPlacement, FwDropdownListProps, FwDropdownListValue } from './FwDropdownList.types'
