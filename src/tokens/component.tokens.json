@@ -42,6 +42,28 @@
       "$value": "20rem"
     }
   },
+  "modal": {
+    "width-lg": {
+      "$description": "FwModal lg: wide forms and two columns. The app's modal-wide (800px, 17 modals) and modal-large (660px, 2 modals).",
+      "$type": "dimension",
+      "$value": "800px"
+    },
+    "width-md": {
+      "$description": "FwModal md: forms with several fields. The app's modal-medium (540px, 20 modals).",
+      "$type": "dimension",
+      "$value": "540px"
+    },
+    "width-sm": {
+      "$description": "FwModal sm, the default: confirmations and short forms. The app's default form modal (400px, 36 modals).",
+      "$type": "dimension",
+      "$value": "400px"
+    },
+    "width-xl": {
+      "$description": "FwModal xl: overviews and tables. The app's modal-extra-wide (1200px, 3 modals).",
+      "$type": "dimension",
+      "$value": "1200px"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",

@@ -395,6 +395,12 @@ export const tokens = {
     },
     "dropdown-list": {
         "dropdown-list-max-height": "20rem"
+    },
+    "modal": {
+        "modal-width-lg": "800px",
+        "modal-width-md": "540px",
+        "modal-width-sm": "400px",
+        "modal-width-xl": "1200px"
     }
 } as const
 
