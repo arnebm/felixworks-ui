@@ -233,6 +233,11 @@
         "$type": "color",
         "$value": "{white}"
       },
+      "default-on-inverse": {
+        "$description": "Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state.",
+        "$type": "color",
+        "$value": "{white}"
+      },
       "default-selected": {
         "$description": "Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more.",
         "$type": "color",

@@ -165,6 +165,7 @@
   --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--blue-900); /* Icons. */
+  --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
@@ -229,6 +230,7 @@
   --color-border-field-strong-hover: var(--white); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--white); /* Icons. */
+  --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--blue-900); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-300); /* Success icons. */
@@ -293,6 +295,7 @@
   --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--blue-900); /* Icons. */
+  --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
