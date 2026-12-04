@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.9.0 (2026-12-04)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-04 | ds-sync | New component **FwAvatar** (Status & data): a square photo with the initials from `name` on the accent fill when there is no photo or it fails to load, sizes `sm` 32, `md` 48, `lg` 64 and `xl` 96px, decorative unless it gets a `label`. New component tokens `avatar-size-lg` and `avatar-size-xl`. | Felixworks design system `components/FwAvatar` 1796376440-339c | No |
 | 2026-12-04 | — | Process, nothing in the package changes: `AGENTS.md` says to rebase a branch on `main` instead of merging `main` into it, so the history has no merge commits. | — | No |
 | 2026-12-04 | ds-sync | New component **FwToggle** (Choice controls): Bootstrap `.form-check.form-switch` with a native `role="switch"` checkbox, boolean `v-model`, layouts `inline`, `between` and `stacked`, `description`, `loading`, `error` with `errorText`, `disabled`. New colour token `color-icon-default-on-inverse`. | Felixworks design system `components/FwToggle` 1796374499-6fe0 | No |
