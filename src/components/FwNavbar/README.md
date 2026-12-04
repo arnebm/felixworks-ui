@@ -2,7 +2,7 @@
 
 The dark bar at the top of every screen: the logo, the menu button or the main links, the page title, the page's actions and the signed-in user (Figma: Page elements > Navbar).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwNavbar`, version pending.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwNavbar`, version 1796389927-1c91.
 
 It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the centred `<h1>` page title and the `#navbar-right-btn` slot that the views teleport their `btn-outline-light` actions into) and the global `.navbar` and `.nav-link` styles in `_navbar.scss`. The main menu itself (`MenuModal`, the old spec's FwMenu) and the "logged in as" bar under it stay out: the menu button opens the app's menu, and the backoffice bar is the app's own.
 
