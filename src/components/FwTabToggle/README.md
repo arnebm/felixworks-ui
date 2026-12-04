@@ -22,6 +22,7 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiD
 - **Tabs** (no `to`): `role="tablist"`, arrow keys, Home and End; pair each tab with a `role="tabpanel"` (`panelId`, and the tab id `{id}-{value}` for `aria-labelledby`).
 - **Route links** (options with `to`): a `<nav>` of links with `aria-current="page"`, navigating through vue-router. Set `v-model` from the route.
 - `layout`: `fill` (equal width, default) or `start` (content width, scrolls sideways when too narrow).
+- `skeleton`: while the tabs load, the track with a bar per tab (per option, or 2), in the real height, with `aria-busy`.
 - The underline is `color-border-accent-selected` (navy on Beige and Coperama, orange on Blue) and slides between tabs, without motion when reduced motion is on.
 
 ## Differences from the spec

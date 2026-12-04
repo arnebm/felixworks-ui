@@ -27,4 +27,6 @@ export interface FwTabToggleProps {
     layout?: FwTabToggleLayout
     /** The tabs, in order. */
     options: FwTabToggleOption[]
+    /** Loading: the track with a skeleton bar per tab (per option, or 2 without options), no tabs to click. */
+    skeleton?: boolean
 }
