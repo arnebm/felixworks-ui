@@ -2,7 +2,7 @@
 
 A field that opens a list of options to choose one (Figma: Dropdown, single choice). Optionally you type in the field to filter the list.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwSelect`, version 1796381086-a802.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwSelect`, version 1796382643-635a.
 
 It replaces the app's single-choice `vue-multiselect` fields (26 of the 30, most of them searchable through its default), `SelectWithSearch` and the 3 native `<select>`s in the invoicing tables. Several choices: FwMultiSelect.
 

@@ -2,7 +2,7 @@
 
 The list of options under a field: one set of rows for every option list in the product (Figma: Dropdown List).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdownList`, version 1796381086-a802.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDropdownList`, version 1796382643-635a.
 
 ## Use
 
