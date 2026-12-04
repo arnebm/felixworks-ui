@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | ds-sync | New component **FwSkeleton** (Status & data): a loading placeholder, `text` sized by a type style with `lines`, `rect` and `circle`, with the shimmer sweep (static with reduced motion). New theme tokens `color-bg-skeleton` and `color-bg-skeleton-shine`, component token `skeleton-shimmer-duration`. **FwAvatar** gets a `skeleton` prop. | Felixworks design system `components/FwSkeleton` 1796378122-9da4 | No |
 
 ## 0.9.0 (2026-12-04)
 

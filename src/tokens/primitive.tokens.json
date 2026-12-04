@@ -28,12 +28,12 @@
       "$value": "#056ab2"
     },
     "600": {
-      "$description": "Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue).",
+      "$description": "Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue), color-bg-skeleton-shine (blue).",
       "$type": "color",
       "$value": "#445d79"
     },
     "700": {
-      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue). Replaces --medium-blue, --dark-blue (coperama).",
+      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue). Replaces --medium-blue, --dark-blue (coperama).",
       "$type": "color",
       "$value": "#2f4053"
     },
@@ -181,12 +181,12 @@
   },
   "grey": {
     "150": {
-      "$description": "Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue). Replaces --grey-1.",
+      "$description": "Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue), color-bg-skeleton-shine (beige, coperama). Replaces --grey-1.",
       "$type": "color",
       "$value": "#eaeaea"
     },
     "200": {
-      "$description": "Used by color-border-default (beige, coperama).",
+      "$description": "Used by color-border-default (beige, coperama), color-bg-skeleton (beige, coperama).",
       "$type": "color",
       "$value": "#dddddd"
     },

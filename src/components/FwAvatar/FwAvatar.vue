@@ -1,17 +1,25 @@
 <template>
     <span
         class="fw-avatar"
-        :class="[`fw-avatar-${size}`, { 'fw-avatar-loaded': showPhoto && loaded }]"
+        :class="[`fw-avatar-${size}`, { 'fw-avatar-loaded': showPhoto && loaded, 'fw-avatar-skeleton': skeleton }]"
         :role="label ? 'img' : undefined"
         :aria-label="label || undefined"
         :aria-hidden="label ? undefined : 'true'"
+        :aria-busy="skeleton ? 'true' : undefined"
     >
+        <FwSkeleton
+            v-if="skeleton"
+            class="fw-avatar-skeleton-shape"
+            shape="rect"
+            height="100%"
+            radius="none"
+        />
         <span
-            v-if="shownInitials"
+            v-else-if="shownInitials"
             class="fw-avatar-initials"
         >{{ shownInitials }}</span>
         <img
-            v-if="showPhoto"
+            v-if="showPhoto && !skeleton"
             class="fw-avatar-img"
             :src="src"
             alt=""
@@ -23,6 +31,7 @@
 
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 
 import type { FwAvatarProps } from './FwAvatar.types'
 
@@ -31,6 +40,7 @@ const props = withDefaults(defineProps<FwAvatarProps>(), {
     label: '',
     name: '',
     size: 'md',
+    skeleton: false,
     src: '',
 })
 
@@ -101,6 +111,16 @@ const shownInitials = computed(() => (props.initials ? props.initials.slice(0, 2
 
     font: var(--type-heading-lg);
     font-weight: var(--font-weight-medium);
+}
+
+// Loading: the skeleton fills the square instead of the accent fill.
+.fw-avatar-skeleton {
+    background: none;
+}
+
+.fw-avatar-skeleton-shape {
+    position: absolute;
+    inset: 0;
 }
 
 .fw-avatar-initials {

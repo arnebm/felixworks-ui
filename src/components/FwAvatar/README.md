@@ -15,6 +15,7 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiD
 - Always pass `name`: it gives the initials when there is no photo.
 - Decorative by default, because the name is almost always printed next to it. Pass `label` only when it stands alone.
 - It is not interactive; in a button or link, that element gets the focus and the name.
+- `skeleton`: while the data loads, a skeleton square in the avatar's size and corners (see FwSkeleton).
 
 ## Sizes
 

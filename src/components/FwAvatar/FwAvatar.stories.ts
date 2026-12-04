@@ -75,6 +75,10 @@ export const WithNameNextToIt: Story = {
     }),
 }
 
+export const Skeleton: Story = {
+    args: { name: 'Jan de Vries', skeleton: true, size: 'lg' },
+}
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
@@ -88,6 +92,7 @@ export const Themes: Story = {
                     <FwAvatar name="Jan de Vries" />
                     <FwAvatar name="Jan de Vries" size="lg" />
                     <FwAvatar name="Jan de Vries" :src="photo" size="lg" />
+                    <FwAvatar skeleton size="lg" />
                 </div>
             </SurfaceGrid>
         `,

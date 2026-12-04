@@ -10,5 +10,11 @@
       "$type": "dimension",
       "$value": "96px"
     }
+  },
+  "skeleton": {
+    "shimmer-duration": {
+      "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
+      "$value": "2500ms"
+    }
   }
 }

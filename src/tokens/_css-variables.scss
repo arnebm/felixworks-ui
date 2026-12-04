@@ -121,6 +121,7 @@
   --yellow-400: #ffc107; /* Used by color-bg-warning. From Figma (Action Yellow); not in the app. */
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
+  --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -151,6 +152,8 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
+  --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
+  --color-bg-skeleton-shine: var(--grey-150); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--green-100); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
@@ -216,6 +219,8 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
+  --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
+  --color-bg-skeleton-shine: var(--blue-600); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--teal-900); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
@@ -281,6 +286,8 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
+  --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
+  --color-bg-skeleton-shine: var(--grey-150); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--green-100); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
