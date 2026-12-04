@@ -25,6 +25,11 @@
         "$type": "color",
         "$value": "{orange.700}"
       },
+      "accent-selected": {
+        "$description": "Checked checkbox and selected radio: the fill. Navy on beige (orange is 1.9:1 there), Felix orange on blue, the same split as color-text-accent. 4.7:1 or more on the wall and on a card.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
       "action-accent": {
         "$description": "Accent button: Cancel in modals. Dark text on it.",
         "$type": "color",
@@ -135,6 +140,11 @@
         "$type": "color",
         "$value": "{cyan.400}"
       },
+      "muted-strong": {
+        "$description": "Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card.",
+        "$type": "color",
+        "$value": "{slate.600}"
+      },
       "page": {
         "$description": "Page background: the wall.",
         "$type": "color",
@@ -162,6 +172,11 @@
       }
     },
     "border": {
+      "accent-selected": {
+        "$description": "Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
       "danger-strong": {
         "$description": "Field error line.",
         "$type": "color",
@@ -196,6 +211,16 @@
         "$description": "Field focus line.",
         "$type": "color",
         "$value": "{blue.900}"
+      },
+      "field-strong": {
+        "$description": "Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card.",
+        "$type": "color",
+        "$value": "{slate.600}"
+      },
+      "field-strong-hover": {
+        "$description": "Ring of an empty checkbox or radio, hover.",
+        "$type": "color",
+        "$value": "{blue.900}"
       }
     },
     "icon": {
@@ -208,6 +233,11 @@
         "$description": "Icons.",
         "$type": "color",
         "$value": "{blue.900}"
+      },
+      "default-selected": {
+        "$description": "Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more.",
+        "$type": "color",
+        "$value": "{white}"
       },
       "muted": {
         "$description": "Decorative and muted icons. 2.3:1 on white: never the only cue.",

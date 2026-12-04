@@ -124,6 +124,7 @@
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--orange-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--orange-700); /* Accent fill, pressed. */
+  --color-bg-accent-selected: var(--blue-900); /* Checked checkbox and selected radio: the fill. Navy on beige (orange is 1.9:1 there), Felix orange on blue, the same split as color-text-accent. 4.7:1 or more on the wall and on a card. */
   --color-bg-action-accent: var(--orange-500); /* Accent button: Cancel in modals. Dark text on it. */
   --color-bg-action-accent-hover: var(--orange-300); /* Accent button, hover: lighter, so the dark text gains contrast. */
   --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
@@ -146,11 +147,13 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--green-100); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
   --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-border-accent-selected: var(--blue-900); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
@@ -158,8 +161,11 @@
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-400); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
   --color-border-field-focus: var(--blue-900); /* Field focus line. */
+  --color-border-field-strong: var(--slate-600); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
+  --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--blue-900); /* Icons. */
+  --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
   --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
@@ -182,6 +188,7 @@
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--orange-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--orange-700); /* Accent fill, pressed. */
+  --color-bg-accent-selected: var(--orange-500); /* Checked checkbox and selected radio: the fill. Navy on beige (orange is 1.9:1 there), Felix orange on blue, the same split as color-text-accent. 4.7:1 or more on the wall and on a card. */
   --color-bg-action-accent: var(--orange-500); /* Accent button: Cancel in modals. Dark text on it. */
   --color-bg-action-accent-hover: var(--orange-300); /* Accent button, hover: lighter, so the dark text gains contrast. */
   --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
@@ -204,11 +211,13 @@
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--teal-900); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
   --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-border-accent-selected: var(--orange-500); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
@@ -216,8 +225,11 @@
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
   --color-border-field-focus: var(--cyan-400); /* Field focus line. */
+  --color-border-field-strong: var(--slate-300); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
+  --color-border-field-strong-hover: var(--white); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--white); /* Icons. */
+  --color-icon-default-selected: var(--blue-900); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-300); /* Success icons. */
   --color-text-accent: var(--orange-500); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
@@ -240,6 +252,7 @@
   --color-bg-accent: var(--teal-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
   --color-bg-accent-hover: var(--teal-600); /* Accent fill, hover. */
   --color-bg-accent-pressed: var(--teal-700); /* Accent fill, pressed. */
+  --color-bg-accent-selected: var(--blue-900); /* Checked checkbox and selected radio: the fill. Navy on beige (orange is 1.9:1 there), Felix orange on blue, the same split as color-text-accent. 4.7:1 or more on the wall and on a card. */
   --color-bg-action-accent: var(--teal-500); /* Accent button: Cancel in modals. Dark text on it. */
   --color-bg-action-accent-hover: var(--teal-400); /* Accent button, hover: lighter, so the dark text gains contrast. */
   --color-bg-action-danger: var(--red-500); /* Danger button. Dark text on it (4.6:1; white is 3.5:1). */
@@ -262,11 +275,13 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
   --color-bg-success-subtle: var(--green-100); /* Success badge background. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
   --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-border-accent-selected: var(--blue-900); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
@@ -274,8 +289,11 @@
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-400); /* Field underline. Known gap, from the app: 2.2:1 on white, under the 3:1 for field boundaries. To decide: grey-600 (4.7:1). */
   --color-border-field-focus: var(--blue-900); /* Field focus line. */
+  --color-border-field-strong: var(--slate-600); /* Ring of an empty checkbox or radio. 4.7:1 or more on the wall and on a card. */
+  --color-border-field-strong-hover: var(--blue-900); /* Ring of an empty checkbox or radio, hover. */
   --color-icon-danger: var(--red-500); /* Error and delete icons. */
   --color-icon-default: var(--blue-900); /* Icons. */
+  --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
   --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
