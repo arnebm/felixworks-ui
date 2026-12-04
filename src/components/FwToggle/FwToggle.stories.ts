@@ -1,3 +1,4 @@
+import { defineComponent, ref } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwToggle from './FwToggle.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
@@ -78,18 +79,27 @@ export const WithoutLabel: Story = {
     args: { label: '', ariaLabel: 'Gefactureerd' },
 }
 
+// One switch with its own state, so every switch in the Themes grid can be clicked on its own.
+const LiveToggle = defineComponent({
+    components: { FwToggle },
+    inheritAttrs: false,
+    props: { initial: { type: Boolean, default: false } },
+    setup: props => ({ on: ref(props.initial) }),
+    template: '<FwToggle v-bind="$attrs" v-model="on" />',
+})
+
 // Every theme in src/tokens side by side, each on the page (wall) and on a card. The slot gets `surface` and `theme`.
 export const Themes: Story = {
     parameters: { surface: false },
     render: () => ({
-        components: { FwToggle, SurfaceGrid },
+        components: { LiveToggle, SurfaceGrid },
         template: `
             <SurfaceGrid>
-                <FwToggle label="Uit" />
-                <FwToggle label="Aan" :model-value="true" />
-                <FwToggle label="Bezig" :model-value="true" loading />
-                <FwToggle label="Ik ga akkoord" error error-text="Je moet akkoord gaan." />
-                <FwToggle label="Uitgeschakeld" :model-value="true" disabled />
+                <LiveToggle label="Reistijd meetellen" />
+                <LiveToggle label="Meldingen" initial />
+                <LiveToggle label="Bezig" initial loading loading-label="Bezig met opslaan" />
+                <LiveToggle label="Ik ga akkoord" error error-text="Je moet akkoord gaan." />
+                <LiveToggle label="Uitgeschakeld" initial disabled />
             </SurfaceGrid>
         `,
     }),
