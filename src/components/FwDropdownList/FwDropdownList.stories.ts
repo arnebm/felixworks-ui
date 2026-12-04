@@ -17,6 +17,7 @@ const meta = {
     tags: ['autodocs'],
     argTypes: {
         placement: { control: 'inline-radio', options: ['below', 'above'] },
+        preview: { control: 'inline-radio', options: [undefined, 'select', 'deselect'] },
     },
     args: {
         activeIndex: 1,
@@ -55,6 +56,25 @@ export const Scrolls: Story = {
         options: ['België', 'Denemarken', 'Duitsland', 'Frankrijk', 'Italië', 'Luxemburg', 'Nederland', 'Oostenrijk', 'Polen', 'Spanje', 'Zweden']
             .map(label => ({ value: label === 'Nederland' ? 'nl' : label, label })),
     },
+}
+
+export const Multiple: Story = {
+    args: {
+        activeIndex: 0,
+        modelValue: [1, 5],
+        options: [
+            { value: 1, label: 'Ahoy', group: 'Rotterdam' },
+            { value: 2, label: 'Feyenoord', group: 'Rotterdam' },
+            { value: 3, label: 'Maassilo', group: 'Rotterdam', disabled: true },
+            { value: 5, label: 'RAI', group: 'Amsterdam' },
+            { value: 6, label: 'Ziggo Dome', group: 'Amsterdam' },
+        ],
+        single: false,
+    },
+}
+
+export const MultiplePreview: Story = {
+    args: { ...Multiple.args, activeIndex: -1, preview: 'select' },
 }
 
 // Every theme in src/tokens side by side, each on the page (wall) and on a card.

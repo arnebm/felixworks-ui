@@ -126,14 +126,15 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import FwDropdownList from '../FwDropdownList/FwDropdownList.vue'
 import FwField from '../FwField/FwField.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { isDev } from '../../utils/env'
+import { enabledFrom as enabledIn, filterBySearch, isTypeaheadKey, useTypeahead } from '../../utils/listbox'
+import { usePopup } from '../../utils/popup'
 
-import type { FwDropdownListPlacement } from '../FwDropdownList/FwDropdownList.types'
 import type { FwSelectOption, FwSelectProps, FwSelectValue } from './FwSelect.types'
 
 const props = withDefaults(defineProps<FwSelectProps>(), {
@@ -183,21 +184,14 @@ const dropdown = useTemplateRef<InstanceType<typeof FwDropdownList>>('dropdown')
 const active = ref(-1)
 const query = ref('')
 const typed = ref(false)
-const placement = ref<FwDropdownListPlacement>('below')
 
 const chosen = computed(() => props.options.find(option => option.value === model.value))
 const showClear = computed(() => props.clearable && model.value !== null && !props.disabled)
 
-// Case and accents don't count: "cafe" finds "Café".
-function normalize(text: string): string {
-    return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase()
-}
-
 /** The options in the list: all of them, or the ones that match what was typed. */
 const visible = computed<FwSelectOption[]>(() => {
-    const words = normalize(query.value.trim())
-    if (!props.searchable || !props.filter || !typed.value || !words) return props.options
-    return props.options.filter(option => normalize(option.label).includes(words))
+    if (!props.searchable || !props.filter || !typed.value) return props.options
+    return filterBySearch(props.options, query.value)
 })
 
 /** Searchable: the input shows what is typed, else the chosen label. */
@@ -215,10 +209,7 @@ const comboboxAttrs = computed(() => ({
 
 // Moving over the rows: the next enabled one in a direction, stopping at the ends.
 function enabledFrom(start: number, step: 1 | -1): number {
-    for (let index = start; index >= 0 && index < visible.value.length; index += step) {
-        if (!visible.value[index].disabled) return index
-    }
-    return -1
+    return enabledIn(visible.value, start, step)
 }
 
 const firstEnabled = () => enabledFrom(0, 1)
@@ -289,20 +280,10 @@ function onInput(event: Event) {
 }
 
 // Typing on the plain field: jump to the first option that starts with the letters typed in quick succession.
-let typeahead = ''
-let typeaheadTimer: ReturnType<typeof setTimeout> | undefined
+const findTypeahead = useTypeahead()
 
 function onTypeahead(key: string) {
-    clearTimeout(typeaheadTimer)
-    typeaheadTimer = setTimeout(() => {
-        typeahead = ''
-    }, 500)
-    const repeated = typeahead.length > 0 && [...typeahead].every(letter => letter === key)
-    typeahead += key
-    const words = normalize(repeated ? key : typeahead)
-    const start = repeated ? active.value + 1 : 0
-    const order = [...visible.value.keys()].map(offset => (start + offset) % visible.value.length)
-    const match = order.find(index => !visible.value[index].disabled && normalize(visible.value[index].label).startsWith(words))
+    const match = findTypeahead(key, visible.value, active.value)
     if (match === undefined) return
     if (!open.value) openList()
     active.value = match
@@ -311,8 +292,7 @@ function onTypeahead(key: string) {
 function onKeydown(event: KeyboardEvent) {
     if (props.disabled) return
     const { key } = event
-    const letter = key.length === 1 && key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey
-    if (!props.searchable && letter) {
+    if (!props.searchable && isTypeaheadKey(event)) {
         onTypeahead(key)
         return
     }
@@ -352,14 +332,11 @@ watch(open, (isOpen) => {
             const current = visible.value.findIndex(option => option.value === model.value)
             active.value = current < 0 ? firstEnabled() : current
         }
-        void nextTick(place)
-        document.addEventListener('pointerdown', onOutside, true)
     }
     else {
         typed.value = false
         query.value = ''
         active.value = -1
-        document.removeEventListener('pointerdown', onOutside, true)
     }
 })
 
@@ -367,25 +344,12 @@ function rootElement(): HTMLElement | undefined {
     return root.value?.$el as HTMLElement | undefined
 }
 
-function onOutside(event: PointerEvent) {
-    if (!rootElement()?.contains(event.target as Node)) close()
-}
-
-function onFocusout(event: FocusEvent) {
-    const next = event.relatedTarget as Node | null
-    if (open.value && !(next && rootElement()?.contains(next))) close()
-}
-
-// Opens upward when there is no room below and more above.
-function place() {
-    const field = rootElement()?.querySelector('.fw-select-field')
-    const list = dropdown.value?.$el as HTMLElement | undefined
-    if (!field || !list) return
-    const rect = field.getBoundingClientRect()
-    const height = Math.min(list.scrollHeight, Number.parseFloat(getComputedStyle(list).maxHeight) || list.scrollHeight)
-    const below = window.innerHeight - rect.bottom
-    placement.value = below < height && rect.top > below ? 'above' : 'below'
-}
+// Opens upward when there is no room below and more above; a press or focus outside closes it.
+const { onFocusout, placement } = usePopup(open, {
+    anchor: () => rootElement()?.querySelector('.fw-select-field'),
+    popup: () => dropdown.value?.$el as HTMLElement | undefined,
+    root: rootElement,
+})
 
 onMounted(() => {
     if (isDev() && !props.label && !props.ariaLabel && !props.skeleton) {
@@ -394,11 +358,6 @@ onMounted(() => {
     if (isDev() && props.clearable && !props.clearLabel) {
         console.warn('[FwSelect] A clearable select needs a clear-label for its clear button.')
     }
-})
-
-onBeforeUnmount(() => {
-    clearTimeout(typeaheadTimer)
-    document.removeEventListener('pointerdown', onOutside, true)
 })
 </script>
 
