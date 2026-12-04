@@ -49,6 +49,12 @@ export const themes = {
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
         "rating-color-neutral": "#fe9a28",
+        "navbar-bg-hover": "#18344a",
+        "navbar-item-color-hover": "#4be1e1",
+        "navbar-skeleton": "#2f4053",
+        "navbar-skeleton-shine": "#445d79",
+        "navbar-text-muted": "#a4acb3",
+        "navbar-title-color": "#4be1e1",
         "color-bg-accent": "#fe9a28",
         "color-bg-accent-hover": "#df7700",
         "color-bg-accent-pressed": "#be6500",
@@ -172,6 +178,12 @@ export const themes = {
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
         "rating-color-neutral": "#fe9a28",
+        "navbar-bg-hover": "#18344a",
+        "navbar-item-color-hover": "#4be1e1",
+        "navbar-skeleton": "#2f4053",
+        "navbar-skeleton-shine": "#445d79",
+        "navbar-text-muted": "#a4acb3",
+        "navbar-title-color": "#4be1e1",
         "color-bg-accent": "#fe9a28",
         "color-bg-accent-hover": "#df7700",
         "color-bg-accent-pressed": "#be6500",
@@ -295,6 +307,12 @@ export const themes = {
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
         "rating-color-neutral": "#fe9a28",
+        "navbar-bg-hover": "#18344a",
+        "navbar-item-color-hover": "#4be1e1",
+        "navbar-skeleton": "#2f4053",
+        "navbar-skeleton-shine": "#445d79",
+        "navbar-text-muted": "#a4acb3",
+        "navbar-title-color": "#4be1e1",
         "color-bg-accent": "#159b8b",
         "color-bg-accent-hover": "#117e72",
         "color-bg-accent-pressed": "#0d6258",
@@ -435,6 +453,9 @@ export const tokens = {
     },
     "tooltip": {
         "tooltip-max-width": "320px"
+    },
+    "navbar": {
+        "navbar-height": "56px"
     }
 } as const
 

@@ -136,6 +136,13 @@
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
   --tooltip-max-width: 320px; /* FwTooltip: the widest the bubble gets before its text wraps. Narrower screens get the screen width minus space-4 on each side. */
   --tooltip-z-index: 1080; /* FwTooltip: the stacking level of the bubble, Bootstrap's zindex-tooltip (1080): above modals (1055) and popovers (1070), under toasts (1090). Moves to the layout family's z-index scale when that comes in. */
+  --navbar-bg-hover: var(--blue-800); /* FwNavbar: the hover fill of the items, the menu and user buttons and the user menu rows on color-bg-inverse, on every wall. White text is 12.9:1 on it. */
+  --navbar-height: 56px; /* FwNavbar: the height of the bar. The app's 54px, on the 4px grid. */
+  --navbar-item-color-hover: var(--cyan-400); /* FwNavbar: the text of an item and of the menu and user buttons on hover, cyan as in the app (10.1:1 on color-bg-inverse). */
+  --navbar-skeleton: var(--blue-700); /* FwNavbar: the skeleton fill on the dark bar, on every wall (the blue wall's color-bg-skeleton). */
+  --navbar-skeleton-shine: var(--blue-600); /* FwNavbar: the shimmer band of the skeleton on the dark bar. */
+  --navbar-text-muted: var(--slate-300); /* FwNavbar: secondary text on the dark bar, such as the company under the user's name (7.0:1 on color-bg-inverse). */
+  --navbar-title-color: var(--cyan-400); /* FwNavbar: the page title, cyan on every wall as in the app (10.1:1 on color-bg-inverse). */
 }
 :root, [data-theme="beige"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
