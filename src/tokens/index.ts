@@ -375,6 +375,10 @@ export const tokens = {
         "space-0-5": "0.125rem",
         "space-1-5": "0.375rem",
         "space-2-5": "0.625rem"
+    },
+    "avatar": {
+        "avatar-size-lg": "64px",
+        "avatar-size-xl": "96px"
     }
 } as const
 
