@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.8.0 (2026-12-04)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-04 | ds-sync | FwCheckbox: the "select all" preview of a box that would be cleared gets a faint wash of the checked colour (navy on beige and Coperama, orange on blue), so it no longer looks already cleared. | Change on top of old design system `FwCheckbox` 1796371826-542a | No |
 | 2026-12-04 | ds-sync | New components **FwCheckbox** and **FwCheckboxGroup** (Choice controls). FwCheckbox: Bootstrap `.form-check`, boolean or array `v-model`, `indeterminate`, `description`, `locked`, `loading`, `error`, `disabled`, a `card` variant with an `aside` slot, and a `preview` state. FwCheckboxGroup: fieldset and legend, `options` or FwCheckbox children, select all with a hover preview, required and optional marks, helper and error text, vertical, horizontal and card layouts, `disabled` and `loading`. New colour tokens: `color-bg-accent-selected`, `color-bg-muted-strong`, `color-border-field-strong` and `-hover`, `color-border-accent-selected`, `color-icon-default-selected`. | Old design system `FwCheckbox`, `FwCheckboxGroup` 1796371826-542a | No |
 | 2026-12-04 | ds-sync | Tooling, nothing in the package changes: `yarn ds:bundle` puts the Phosphor icon font (regular, bold, fill, inlined as woff2) in the design system's `bundle.css`. Designs and previews can't load it from a CDN, so icons in FwIcon and FwButton rendered empty. | — | No |
