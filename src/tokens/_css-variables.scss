@@ -128,6 +128,10 @@
   --rating-color-neutral: var(--orange-500); /* FwRating: the chosen neutral face, orange on every wall, like the app. 1.9:1 on beige and 2.1:1 on white, below the 3:1 for icons; kept on request: the face's shape tells the three faces apart. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
   --filter-dropdown-dot-size: 10px; /* FwFilterDropdown: the dot on the button while a filter is applied. Component token: no icon or control size is 10px. */
+  --modal-width-lg: 800px; /* FwModal lg: wide forms and two columns. The app's modal-wide (800px, 17 modals) and modal-large (660px, 2 modals). */
+  --modal-width-md: 540px; /* FwModal md: forms with several fields. The app's modal-medium (540px, 20 modals). */
+  --modal-width-sm: 400px; /* FwModal sm, the default: confirmations and short forms. The app's default form modal (400px, 36 modals). */
+  --modal-width-xl: 1200px; /* FwModal xl: overviews and tables. The app's modal-extra-wide (1200px, 3 modals). */
   --popover-arrow-height: 8px; /* FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px. */
   --popover-arrow-width: 16px; /* FwPopover: the base of the optional arrow along the panel edge. Bootstrap's popover arrow (1rem), in px. */
   --popover-form-width: 380px; /* FwPopover form layout (`title` set): the panel's width, from the FW-870 Acties forms. Never wider than the screen minus space-2 each side. */
