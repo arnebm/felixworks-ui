@@ -47,5 +47,17 @@
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
       "$value": "2500ms"
     }
+  },
+  "tooltip": {
+    "max-width": {
+      "$description": "FwTooltip: the widest the bubble gets before its text wraps. Narrower screens get the screen width minus space-4 on each side.",
+      "$type": "dimension",
+      "$value": "320px"
+    },
+    "z-index": {
+      "$description": "FwTooltip: the stacking level of the bubble, Bootstrap's zindex-tooltip (1080): above modals (1055) and popovers (1070), under toasts (1090). Moves to the layout family's z-index scale when that comes in.",
+      "$type": "number",
+      "$value": 1080
+    }
   }
 }

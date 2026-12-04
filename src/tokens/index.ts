@@ -74,6 +74,7 @@ export const themes = {
         "color-bg-field-hover": "#eaeaea",
         "color-bg-field-on-card": "#f7f5f1",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#5d7080",
         "color-bg-page": "#f7f5f1",
         "color-bg-skeleton": "#dddddd",
@@ -109,6 +110,7 @@ export const themes = {
         "color-text-danger": "#9e2531",
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
@@ -188,6 +190,7 @@ export const themes = {
         "color-bg-field-hover": "#18344a",
         "color-bg-field-on-card": "#03233a",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#a4acb3",
         "color-bg-page": "#03233a",
         "color-bg-skeleton": "#2f4053",
@@ -223,6 +226,7 @@ export const themes = {
         "color-text-danger": "#eb564f",
         "color-text-default": "#ffffff",
         "color-text-default-disabled": "#5d7080",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#a4acb3",
         "color-text-success": "#86ce8f",
         "shadow-card": "0 16px 16px #0000000d",
@@ -302,6 +306,7 @@ export const themes = {
         "color-bg-field-hover": "#eaeaea",
         "color-bg-field-on-card": "#f7f5f1",
         "color-bg-info": "#4be1e1",
+        "color-bg-inverse": "#03233a",
         "color-bg-muted-strong": "#5d7080",
         "color-bg-page": "#f7f5f1",
         "color-bg-skeleton": "#dddddd",
@@ -337,6 +342,7 @@ export const themes = {
         "color-text-danger": "#9e2531",
         "color-text-default": "#03233a",
         "color-text-default-disabled": "#737373",
+        "color-text-default-on-inverse": "#ffffff",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
@@ -395,6 +401,9 @@ export const tokens = {
     },
     "dropdown-list": {
         "dropdown-list-max-height": "20rem"
+    },
+    "tooltip": {
+        "tooltip-max-width": "320px"
     }
 } as const
 
