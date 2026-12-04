@@ -76,6 +76,40 @@ describe('FwRating', () => {
         expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['neutral'])
     })
 
+    it('never clears with an arrow key that lands on the chosen face', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
+
+        // What the browser does: the keydown on the focused radio, then a click on the radio the arrow moves to.
+        await radios(wrapper)[0].trigger('keydown', { key: 'ArrowRight' })
+        await radios(wrapper)[2].trigger('click')
+        await nextTick()
+
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+        expect(checked(wrapper)).toEqual(['happy'])
+        expect(wrapper.find('.fw-rating-on').classes()).toContain('fw-rating-happy')
+    })
+
+    it('clears with Space on the chosen face, also after an arrow key', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
+
+        await radios(wrapper)[0].trigger('keydown', { key: 'ArrowLeft' })
+        await radios(wrapper)[2].trigger('keydown', { key: ' ' })
+        // Space on a checked radio fires a click on it.
+        await radios(wrapper)[2].trigger('click')
+
+        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([null])
+    })
+
+    it('clears with a pointer click after an arrow key that moved nowhere', async () => {
+        const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
+
+        await radios(wrapper)[2].trigger('keydown', { key: 'ArrowUp' })
+        await radios(wrapper)[2].trigger('pointerdown')
+        await radios(wrapper)[2].trigger('click')
+
+        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([null])
+    })
+
     it('clears the chosen face on a click or Space on it', async () => {
         const wrapper = mount(FwRating, { props: { legend: 'A', labels, modelValue: 'happy' } })
 

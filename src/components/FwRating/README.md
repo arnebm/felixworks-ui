@@ -74,7 +74,7 @@ The [radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) pattern, with
 
 - **Group:** a `<fieldset role="radiogroup">` with the legend (or `aria-label`), `aria-required` with `required`, `disabled` with `disabled`.
 - **Faces:** a native `<input type="radio">` per face, sharing one name, laid over the face as an invisible round target; the label holds the face and its name from `labels`, visually hidden.
-- **Keyboard:** one tab stop. Tab goes to the chosen face, else the first. The arrow keys move and choose (wrapping), as native radios do. Space on the chosen face clears it, like a click, unless `required`.
+- **Keyboard:** one tab stop. Tab goes to the chosen face, else the first. The arrow keys move and choose (wrapping), as native radios do; they never clear, also when they land on the chosen face. Space on the chosen face clears it, like a click, unless `required`.
 - **Pointer:** a click chooses; a click on the chosen face clears it (`null`), unless `required`.
 - **Read-only:** no radios. A `role="img"` named by the legend (or `ariaLabel`) and the face's label: "Verzorging, Voldoende", or the `emptyLabel` without a value.
 - A target is 24px for both sizes (WCAG 2.5.8).
