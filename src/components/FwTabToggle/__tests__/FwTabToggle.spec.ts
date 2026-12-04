@@ -83,4 +83,20 @@ describe('FwTabToggle', () => {
         expect(push).toHaveBeenCalledWith('/docs')
         expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['docs'])
     })
+
+    it('shows a skeleton bar per tab while loading, with nothing to click', () => {
+        const wrapper = tabs({ skeleton: true })
+
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+        expect(wrapper.findAll('.fw-skeleton')).toHaveLength(3)
+        expect(wrapper.find('button').exists()).toBe(false)
+        expect(wrapper.find('[role="tablist"]').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+    })
+
+    it('shows two bars while loading without options', () => {
+        const wrapper = tabs({ skeleton: true, options: [] })
+
+        expect(wrapper.findAll('.fw-skeleton')).toHaveLength(2)
+    })
 })

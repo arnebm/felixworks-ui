@@ -60,6 +60,15 @@ export const WithDisabled: Story = {
     },
 }
 
+// Loading: the track and a bar per tab, in the real height, so nothing jumps when the labels arrive.
+export const Skeleton: Story = {
+    args: { skeleton: true },
+}
+
+export const SkeletonStart: Story = {
+    args: { ...Start.args, skeleton: true },
+}
+
 // Too narrow for its tabs: the start layout scrolls sideways and the selected tab scrolls into view.
 export const Narrow: Story = {
     args: { ...Start.args },
@@ -112,7 +121,7 @@ const LiveTabs = defineComponent({
 export const Themes: Story = {
     parameters: { surface: false },
     render: () => ({
-        components: { LiveTabs, SurfaceGrid },
+        components: { FwTabToggle, LiveTabs, SurfaceGrid },
         setup: () => ({
             fill: [{ value: 'a', label: 'Aangemeld' }, { value: 'b', label: 'Afgemeld' }],
             start: [{ value: 'p', label: 'Profiel' }, { value: 'd', label: 'Documenten' }, { value: 't', label: 'Tarieven' }],
@@ -123,6 +132,7 @@ export const Themes: Story = {
                 <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 18rem">
                     <LiveTabs aria-label="Lijsten" :options="fill" first="a" />
                     <LiveTabs aria-label="Secties" layout="start" :options="start" first="d" />
+                    <FwTabToggle aria-label="Laden" :options="fill" skeleton />
                 </div>
             </SurfaceGrid>
         `,

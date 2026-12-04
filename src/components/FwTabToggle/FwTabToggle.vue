@@ -4,8 +4,26 @@
         class="fw-tab-toggle"
         :class="`fw-tab-toggle-${layout}`"
         :aria-label="isNav ? ariaLabel : undefined"
+        :aria-busy="skeleton ? 'true' : undefined"
     >
+        <!-- Loading: the track with a label bar per tab, in the real height; nothing to click or focus. -->
         <div
+            v-if="skeleton"
+            class="fw-tab-toggle-list"
+        >
+            <span
+                v-for="n in skeletonCount"
+                :key="n"
+                class="fw-tab-toggle-tab fw-tab-toggle-skeleton-tab"
+            >
+                <FwSkeleton
+                    type="label-md"
+                    :width="layout === 'start' ? '5rem' : '50%'"
+                />
+            </span>
+        </div>
+        <div
+            v-else
             ref="list"
             class="fw-tab-toggle-list"
             :role="isNav ? undefined : 'tablist'"
@@ -45,6 +63,7 @@
 
 <script lang="ts" setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, useTemplateRef, watch } from 'vue'
+import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { isDev } from '../../utils/env'
 import { useRouterLink } from '../../utils/router'
 
@@ -53,6 +72,7 @@ import type { FwTabToggleOption, FwTabToggleProps, FwTabToggleValue } from './Fw
 const props = withDefaults(defineProps<FwTabToggleProps>(), {
     id: undefined,
     layout: 'fill',
+    skeleton: false,
 })
 
 /** The selected tab's `value`. With route links, set it from the route. */
@@ -61,6 +81,7 @@ const model = defineModel<FwTabToggleValue>()
 const { hrefFor, navigate } = useRouterLink()
 
 const generatedId = `fw-tab-toggle-${useId()}`
+const skeletonCount = computed(() => props.options.length || 2)
 const isNav = computed(() => props.options.some(option => option.to !== undefined))
 
 function tabId(option: FwTabToggleOption): string {
@@ -200,6 +221,14 @@ watch([model, () => props.options], () => {
     &:hover,
     &.fw-tab-toggle-selected {
         color: var(--color-text-default);
+    }
+
+    &.fw-tab-toggle-skeleton-tab {
+        cursor: default;
+
+        .fw-tab-toggle-start & {
+            padding-inline: 0;
+        }
     }
 
     &.fw-tab-toggle-disabled {
