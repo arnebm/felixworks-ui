@@ -51,7 +51,7 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 | Locked | Always checked, in the quieter `color-bg-muted-strong`. The label stays at full strength. Clicks do nothing; `aria-disabled` is set, and it stays in the tab order so its description can be read |
 | Loading | A spinner replaces the box, clicks are ignored, `aria-busy` is set and `loading-label` is read out. Without motion the spinner stands still |
 | Error | Ring in `color-border-danger-strong`; checked, it fills `color-bg-danger` with a `color-icon-default` check. `aria-invalid` is set. Colour is never the only cue: show an error text (FwCheckboxGroup does) |
-| Preview | An outlined box in the checked colour, with the check when a click would tick it, empty when it would clear it. Only while the pointer is on the "select all" row of FwCheckboxGroup |
+| Preview | An outlined box in the checked colour, with the check when a click would tick it, empty on a faint wash of the checked colour (navy on beige, orange on blue) when it would clear it. Only while the pointer is on the "select all" row of FwCheckboxGroup |
 
 With motion, the fill and the halo fade in `motion-duration-fast` and the mark draws in with `motion-easing-enter`. Without motion the state changes at once.
 

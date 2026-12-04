@@ -40,7 +40,7 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 
 - A click chooses every option the user can change, or clears them when they are all chosen. Disabled options keep their state; locked options stay on.
 - It is mixed while only some are chosen.
-- Hover previews the click: every option a click would change shows its coming state as an outlined box, with the check when it will be ticked and empty when it will be cleared. Leaving, or clicking, ends the preview. It is a pointer hint only: keyboard and screen reader users get the result at once.
+- Hover previews the click: every option a click would change shows its coming state as an outlined box, with the check when it will be ticked, and empty on a faint wash of the checked colour when it will be cleared. Leaving, or clicking, ends the preview. It is a pointer hint only: keyboard and screen reader users get the result at once.
 - It is not part of the value and has no `name`, so it is never submitted.
 
 ## States
