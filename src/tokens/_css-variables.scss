@@ -14,7 +14,7 @@
   --border-width-1: 1px; /* Default line: field underline, card and table borders, dividers. 70 uses in the app. */
   --border-width-2: 2px; /* Emphasis line: focus and selected states, the active tab, a field in error. 37 uses in the app. */
   --cyan-50: #e2f5fa; /* No core semantic token uses it yet. Planned: color-bg-info-subtle. */
-  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan, --light-blue. */
+  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-border-default-focus-on-inverse, color-text-highlight (blue). Replaces --cyan, --light-blue. */
   --cyan-600: #00abab; /* Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama). */
   --focus-ring-offset: 2px; /* Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0. */
   --focus-ring-width: 2px; /* Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode. */
@@ -134,6 +134,8 @@
   --popover-max-width: 420px; /* FwPopover: the widest the panel grows with its content before the text wraps (and never wider than the screen). */
   --popover-min-width: 240px; /* FwPopover: the narrowest a menu panel gets, so short action rows still read as a menu. Free content takes its own width. */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
+  --toast-edge-width: 4px; /* FwToast: the status edge on the left and the countdown line at the bottom. Kept from the app's toast (4px); thicker than any border width on purpose, so the status colour reads at a glance. */
+  --toast-width: 520px; /* FwToast: every toast is this wide, so a stack lines up; it shrinks to the screen on phones. The app's 500px rounded up to the design's 520px. */
   --tooltip-max-width: 320px; /* FwTooltip: the widest the bubble gets before its text wraps. Narrower screens get the screen width minus space-4 on each side. */
   --tooltip-z-index: 1080; /* FwTooltip: the stacking level of the bubble, Bootstrap's zindex-tooltip (1080): above modals (1055) and popovers (1070), under toasts (1090). Moves to the layout family's z-index scale when that comes in. */
 }
@@ -164,7 +166,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
-  --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
+  --color-bg-inverse: var(--blue-900); /* Dark fill that stays dark on every wall, for things that sit on any surface: FwTooltip's bubble and the toast (FwToast). Text on it is color-text-default-on-inverse. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
@@ -178,6 +180,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -201,7 +204,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
-  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text and the toast's title, message and buttons. White on every wall, 16.1:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
@@ -237,7 +240,7 @@
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
-  --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
+  --color-bg-inverse: var(--blue-900); /* Dark fill that stays dark on every wall, for things that sit on any surface: FwTooltip's bubble and the toast (FwToast). Text on it is color-text-default-on-inverse. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--blue-700); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
@@ -251,6 +254,7 @@
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline on the dark field. */
@@ -274,7 +278,7 @@
   --color-text-danger: var(--red-500); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
-  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text and the toast's title, message and buttons. White on every wall, 16.1:1 on blue-900. */
   --color-text-default-selected: var(--blue-900); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--cyan-400); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
@@ -310,7 +314,7 @@
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
-  --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
+  --color-bg-inverse: var(--blue-900); /* Dark fill that stays dark on every wall, for things that sit on any surface: FwTooltip's bubble and the toast (FwToast). Text on it is color-text-default-on-inverse. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
@@ -324,6 +328,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -347,7 +352,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
-  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text and the toast's title, message and buttons. White on every wall, 16.1:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
