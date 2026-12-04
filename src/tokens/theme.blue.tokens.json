@@ -149,6 +149,16 @@
         "$type": "color",
         "$value": "{blue.900}"
       },
+      "skeleton": {
+        "$description": "FwSkeleton: the fill of a loading placeholder. The same on the page and on a card.",
+        "$type": "color",
+        "$value": "{blue.700}"
+      },
+      "skeleton-shine": {
+        "$description": "FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton.",
+        "$type": "color",
+        "$value": "{blue.600}"
+      },
       "success": {
         "$description": "Success toast bar and fills.",
         "$type": "color",

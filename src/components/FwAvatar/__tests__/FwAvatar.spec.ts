@@ -73,4 +73,13 @@ describe('FwAvatar', () => {
 
         expect(wrapper.classes()).toContain('fw-avatar-xl')
     })
+
+    it('shows a skeleton instead of the photo and initials while loading', () => {
+        const wrapper = mount(FwAvatar, { props: { name: 'Jan de Vries', src: 'a.jpg', skeleton: true } })
+
+        expect(wrapper.find('.fw-skeleton').exists()).toBe(true)
+        expect(wrapper.find('img').exists()).toBe(false)
+        expect(wrapper.text()).toBe('')
+        expect(wrapper.attributes('aria-busy')).toBe('true')
+    })
 })
