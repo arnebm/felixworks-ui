@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | ds-sync | New component **FwInput** (Form fields): a text field on FwField with `v-model` (string or number), variants `underline` and `round` (a pill for toolbars and filter rows), sizes `md` and `lg`, `surface="card"`, `iconLeft`/`iconRight`, `prefix`/`suffix`, types `text`, `email`, `tel`, `search` (magnifier and a clear button, `clear`), `password` (show/hide button), `number` (`min`/`max` on change, no arrows) and `decimal` (only digits, one separator and a leading minus), `error`, `confirmed`, `disabled`, `readonly`, `multiline` and a `skeleton`. Attributes go to the input. The field look moves out of **FwSelect** into shared `.fw-field-control*` classes in `FwField/_field-control.scss` for every field; FwSelect uses them, with no visual change. No new tokens. | Old Felixworks design system components/FwInput 1796371826-542a (code → design) | No |
 
 ## 0.10.0 (2026-12-04)
 

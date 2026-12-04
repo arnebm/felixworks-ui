@@ -2,16 +2,13 @@
     <FwField
         ref="root"
         class="fw-select"
-        :class="[
-            `fw-select-${size}`,
-            {
-                'fw-select-card': surface === 'card',
-                'fw-select-open': open,
-                'fw-select-above': open && placement === 'above',
-                'fw-select-error': error,
-                'fw-select-disabled': disabled,
-            },
-        ]"
+        :class="{
+            'fw-field-control-lg': size === 'lg',
+            'fw-field-control-card': surface === 'card',
+            'fw-field-control-invalid': error,
+            'fw-select-open': open,
+            'fw-select-disabled': disabled,
+        }"
         :control-id="controlId"
         :label="label"
         :label-for="searchable"
@@ -26,7 +23,7 @@
     >
         <template #skeleton>
             <FwSkeleton
-                class="fw-select-skeleton"
+                class="fw-select-skeleton fw-field-control-skeleton"
                 shape="rect"
                 :height="size === 'lg' ? 'var(--size-control-lg)' : 'var(--size-control-md)'"
             />
@@ -34,14 +31,19 @@
         <template #default="{ describedBy }">
             <div class="fw-select-control">
                 <div
-                    class="fw-select-field"
+                    class="fw-select-field fw-field-control"
+                    :class="{
+                        'fw-field-control-disabled': disabled,
+                        'fw-field-control-active': open,
+                        'fw-field-control-square': open && placement === 'above',
+                    }"
                     @click="onFieldClick"
                 >
                     <input
                         v-if="searchable"
                         :id="controlId"
                         ref="control"
-                        class="fw-select-input"
+                        class="fw-select-input fw-field-control-input"
                         type="text"
                         role="combobox"
                         autocomplete="off"
@@ -59,7 +61,7 @@
                         v-else
                         :id="controlId"
                         ref="control"
-                        class="fw-select-button"
+                        class="fw-select-button fw-field-control-input"
                         type="button"
                         role="combobox"
                         aria-haspopup="listbox"
@@ -76,7 +78,7 @@
                     </button>
                     <button
                         v-if="showClear"
-                        class="fw-select-clear"
+                        class="fw-select-clear fw-field-control-button"
                         type="button"
                         :aria-label="clearLabel"
                         @click="clear"
@@ -93,7 +95,7 @@
                     ></span>
                     <FwIcon
                         v-else
-                        class="fw-select-caret"
+                        class="fw-select-caret fw-field-control-icon"
                         name="caret-down"
                         weight="fill"
                         size="sm"
@@ -403,112 +405,12 @@ onBeforeUnmount(() => {
 <style lang="scss">
 @use '../../tokens' as *;
 
-.fw-select {
-    --fw-select-fill: var(--color-bg-field);
-    --fw-select-line: var(--color-border-field);
-    --fw-select-line-active: var(--color-border-field-focus);
-    --fw-select-height: var(--size-control-md);
-
-    &.fw-select-lg {
-        --fw-select-height: var(--size-control-lg);
-    }
-
-    &.fw-select-card {
-        --fw-select-fill: var(--color-bg-field-on-card);
-    }
-
-    &.fw-select-error {
-        --fw-select-line: var(--color-border-danger-strong);
-        --fw-select-line-active: var(--color-border-danger-strong);
-    }
-
-}
-
-// Disabled: only the field fades. The label and the helper stay readable, so you can still tell what it is.
-.fw-select-disabled .fw-select-field {
-    opacity: var(--opacity-disabled);
-}
-
 .fw-select-control {
     position: relative;
 }
 
-// The field: a fill, a 1px line and the 2px line that grows in on hover and stays on focus and open.
 .fw-select-field {
-    position: relative;
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    box-sizing: border-box;
-    min-height: var(--fw-select-height);
-    padding-inline-end: var(--space-3);
     cursor: pointer;
-    background: var(--fw-select-fill);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    box-shadow: inset 0 calc(var(--border-width-1) * -1) 0 var(--fw-select-line);
-
-    .fw-select-error & {
-        box-shadow: inset 0 calc(var(--border-width-2) * -1) 0 var(--fw-select-line);
-    }
-
-    // The list sits on top: the field squares off where they meet.
-    .fw-select-above & {
-        border-radius: 0;
-    }
-
-    &::after {
-        position: absolute;
-        inset: auto 0 0;
-        height: var(--border-width-2);
-        pointer-events: none;
-        content: '';
-        background: var(--fw-select-line-active);
-        transform: scaleX(0);
-        transform-origin: left center;
-    }
-
-    .fw-select:not(.fw-select-disabled) &:hover {
-        background: var(--color-bg-field-hover);
-    }
-
-    .fw-select:not(.fw-select-disabled) &:hover::after,
-    &:focus-within::after,
-    .fw-select-open &::after {
-        transform: scaleX(1);
-    }
-
-    .fw-select-disabled & {
-        cursor: not-allowed;
-    }
-}
-
-// The control fills the field; the field draws the look.
-.fw-select-button,
-.fw-select-input {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    align-self: stretch;
-    min-width: 0;
-    margin: 0;
-    padding: 0 0 0 var(--space-3);
-    font: var(--type-body-md);
-    color: var(--color-text-default);
-    text-align: start;
-    cursor: inherit;
-    background: none;
-    border: 0;
-    border-radius: var(--radius-md) 0 0;
-    outline: 0;
-}
-
-.fw-select-input {
-    cursor: text;
-
-    &::placeholder {
-        color: var(--color-text-muted);
-        opacity: 1;
-    }
 
     .fw-select-disabled & {
         cursor: not-allowed;
@@ -526,31 +428,8 @@ onBeforeUnmount(() => {
 }
 
 .fw-select-caret {
-    flex: none;
-    color: var(--color-icon-default);
-
     .fw-select-open & {
         transform: rotate(180deg);
-    }
-}
-
-.fw-select-clear {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--size-icon-md);
-    height: var(--size-icon-md);
-    padding: 0;
-    color: var(--color-icon-muted);
-    cursor: pointer;
-    background: none;
-    border: 0;
-    border-radius: var(--radius-sm);
-
-    @include focus-ring($offset: 0);
-
-    &:hover {
-        color: var(--color-icon-default);
     }
 }
 
@@ -572,7 +451,7 @@ onBeforeUnmount(() => {
 
 // The list hangs under the field (or over it), as wide as the field and in its fill.
 .fw-select-list {
-    --fw-dropdown-list-bg: var(--fw-select-fill);
+    --fw-dropdown-list-bg: var(--fw-field-control-fill, var(--color-bg-field));
 
     position: absolute;
     z-index: 10;
@@ -585,54 +464,9 @@ onBeforeUnmount(() => {
     }
 }
 
-.fw-select-skeleton {
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-}
-
 @include motion {
-    .fw-select-field {
-        transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
-
-        &::after {
-            transition: transform var(--motion-duration-md) var(--motion-easing-exit);
-        }
-
-        .fw-select:not(.fw-select-disabled) &:hover::after,
-        &:focus-within::after,
-        .fw-select-open &::after {
-            transition-timing-function: var(--motion-easing-enter);
-        }
-    }
-
     .fw-select-caret {
         transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
-    }
-}
-
-// High contrast drops the fills and the lines: a real border all round, Highlight on hover, an outline on focus.
-@media (forced-colors: active) {
-    .fw-select-field {
-        border: var(--border-width-1) solid CanvasText;
-        border-radius: var(--radius-md);
-
-        &::after {
-            display: none;
-        }
-
-        .fw-select:not(.fw-select-disabled) &:hover {
-            border-color: Highlight;
-        }
-
-        &:focus-within,
-        .fw-select-open & {
-            outline: var(--border-width-2) solid Highlight;
-            outline-offset: var(--border-width-1);
-        }
-
-        .fw-select-disabled & {
-            border-color: GrayText;
-        }
     }
 }
 

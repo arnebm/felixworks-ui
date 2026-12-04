@@ -1,0 +1,214 @@
+@use '../../tokens' as *;
+
+// The field look every form field shares: a fill, a 1px line and the 2px line that grows in on hover and stays on
+// focus. FwField.vue emits these classes once; fields put them on their own markup and don't @use this file.
+
+// .fw-field-control             the box around the native control, icons and buttons
+// .fw-field-control-input       the native <input>, <textarea> or <button> that fills the box
+// .fw-field-control-lead        an icon or a prefix before the input (it takes the start padding)
+// .fw-field-control-icon        a decorative icon in the box
+// .fw-field-control-button      a small icon button in the box (clear, show password)
+// .fw-field-control-skeleton    the FwSkeleton rect that stands in for the box
+
+// Modifiers that only set variables go on the box or any ancestor, so a sibling such as a dropdown list can read
+// --fw-field-control-fill: -lg (48px), -card (card fill), -invalid (danger line).
+// State modifiers go on the box: -disabled, -active (the 2px line stays, e.g. while a list is open),
+// -square (no top radius, e.g. a list opened above), -round (the pill for toolbars and filter rows).
+
+.fw-field-control-lg {
+    --fw-field-control-height: var(--size-control-lg);
+}
+
+.fw-field-control-card {
+    --fw-field-control-fill: var(--color-bg-field-on-card);
+}
+
+.fw-field-control-invalid {
+    --fw-field-control-line: var(--color-border-danger-strong);
+    --fw-field-control-line-active: var(--color-border-danger-strong);
+    --fw-field-control-line-width: var(--border-width-2);
+}
+
+.fw-field-control {
+    position: relative;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--fw-field-control-height, var(--size-control-md));
+    padding-inline-end: var(--space-3);
+    background: var(--fw-field-control-fill, var(--color-bg-field));
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: inset 0 calc(var(--fw-field-control-line-width, var(--border-width-1)) * -1) 0 var(--fw-field-control-line, var(--color-border-field));
+
+    &::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--border-width-2);
+        pointer-events: none;
+        content: '';
+        background: var(--fw-field-control-line-active, var(--color-border-field-focus));
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    &:not(.fw-field-control-disabled):hover {
+        background: var(--color-bg-field-hover);
+    }
+
+    &:not(.fw-field-control-disabled):hover::after,
+    &:focus-within::after,
+    &.fw-field-control-active::after {
+        transform: scaleX(1);
+    }
+}
+
+// Disabled: only the box fades. The label and the helper stay readable, so you can still tell what it is.
+.fw-field-control-disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+}
+
+.fw-field-control-square {
+    border-radius: 0;
+}
+
+// The pill: no line, a focus ring on keyboard focus of the input, a 2px danger ring when invalid.
+.fw-field-control-round {
+    border-radius: var(--radius-pill);
+    box-shadow: none;
+
+    &::after {
+        display: none;
+    }
+
+    &:has(.fw-field-control-input:focus-visible) {
+        outline: var(--focus-ring-width) solid var(--color-border-default-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+
+    .fw-field-control-invalid &,
+    &.fw-field-control-invalid {
+        box-shadow: inset 0 0 0 var(--border-width-2) var(--color-border-danger-strong);
+    }
+}
+
+// The control fills the box; the box draws the look.
+.fw-field-control-input {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0 var(--space-3);
+    font: var(--type-body-md);
+    color: var(--color-text-default);
+    text-align: start;
+    cursor: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-md) 0 0;
+    outline: 0;
+
+    &::placeholder {
+        color: var(--color-text-muted);
+        opacity: 1;
+    }
+
+    .fw-field-control-lead ~ & {
+        padding-inline-start: 0;
+    }
+}
+
+input.fw-field-control-input,
+textarea.fw-field-control-input {
+    cursor: text;
+}
+
+.fw-field-control-disabled .fw-field-control-input {
+    cursor: not-allowed;
+}
+
+.fw-field-control-lead {
+    flex: none;
+
+    &:first-child {
+        margin-inline-start: var(--space-3);
+    }
+}
+
+.fw-field-control-icon {
+    flex: none;
+    color: var(--color-icon-default);
+}
+
+.fw-field-control-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+    padding: 0;
+    color: var(--color-icon-muted);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+
+    @include focus-ring($offset: 0);
+
+    &:hover {
+        color: var(--color-icon-default);
+    }
+}
+
+.fw-field-control-skeleton {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+@include motion {
+    .fw-field-control {
+        transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+        &::after {
+            transition: transform var(--motion-duration-md) var(--motion-easing-exit);
+        }
+
+        &:not(.fw-field-control-disabled):hover::after,
+        &:focus-within::after,
+        &.fw-field-control-active::after {
+            transition-timing-function: var(--motion-easing-enter);
+        }
+    }
+}
+
+// High contrast drops the fills and the lines: a real border all round, Highlight on hover, an outline on focus.
+@media (forced-colors: active) {
+    .fw-field-control {
+        border: var(--border-width-1) solid CanvasText;
+
+        &:not(.fw-field-control-round, .fw-field-control-square) {
+            border-radius: var(--radius-md);
+        }
+
+        &::after {
+            display: none;
+        }
+
+        &:not(.fw-field-control-disabled):hover {
+            border-color: Highlight;
+        }
+
+        &:focus-within,
+        &.fw-field-control-active {
+            outline: var(--border-width-2) solid Highlight;
+            outline-offset: var(--border-width-1);
+        }
+    }
+
+    .fw-field-control-disabled {
+        border-color: GrayText;
+    }
+}
