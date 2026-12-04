@@ -25,6 +25,28 @@
       "$value": "20rem"
     }
   },
+  "popover": {
+    "arrow-height": {
+      "$description": "FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px.",
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "arrow-width": {
+      "$description": "FwPopover: the base of the optional arrow along the panel edge. Bootstrap's popover arrow (1rem), in px.",
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "max-width": {
+      "$description": "FwPopover: the widest the panel grows with its content before the text wraps (and never wider than the screen).",
+      "$type": "dimension",
+      "$value": "420px"
+    },
+    "min-width": {
+      "$description": "FwPopover: the narrowest a menu panel gets, so short action rows still read as a menu. Free content takes its own width.",
+      "$type": "dimension",
+      "$value": "240px"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",

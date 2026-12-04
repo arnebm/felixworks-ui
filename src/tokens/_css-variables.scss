@@ -123,6 +123,10 @@
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
+  --popover-arrow-height: 8px; /* FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px. */
+  --popover-arrow-width: 16px; /* FwPopover: the base of the optional arrow along the panel edge. Bootstrap's popover arrow (1rem), in px. */
+  --popover-max-width: 420px; /* FwPopover: the widest the panel grows with its content before the text wraps (and never wider than the screen). */
+  --popover-min-width: 240px; /* FwPopover: the narrowest a menu panel gets, so short action rows still read as a menu. Free content takes its own width. */
   --skeleton-shimmer-duration: 2500ms; /* FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose. */
 }
 :root, [data-theme="beige"] {
