@@ -154,6 +154,7 @@ onMounted(() => {
 // properties, so this has to win whatever the CSS order.
 .form-check.form-switch.fw-toggle {
     --fw-toggle-ring: var(--color-border-field-strong);
+    --fw-toggle-knob: var(--color-bg-muted-strong);
     --fw-toggle-nudge: 0px;
 
     display: inline-flex;
@@ -167,6 +168,7 @@ onMounted(() => {
 
     &.fw-toggle-error:not(.fw-toggle-on) {
         --fw-toggle-ring: var(--color-border-danger-strong);
+        --fw-toggle-knob: var(--color-icon-danger);
     }
 
     &.fw-toggle-disabled {
@@ -257,7 +259,7 @@ onMounted(() => {
     place-items: center;
     width: var(--size-icon-sm);
     height: var(--size-icon-sm);
-    background: var(--color-bg-muted-strong);
+    background: var(--fw-toggle-knob);
     border-radius: var(--radius-circle);
     pointer-events: none;
     transform: translateX(var(--fw-toggle-nudge));
