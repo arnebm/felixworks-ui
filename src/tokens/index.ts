@@ -408,6 +408,12 @@ export const tokens = {
     "dropdown-list": {
         "dropdown-list-max-height": "20rem"
     },
+    "popover": {
+        "popover-arrow-height": "8px",
+        "popover-arrow-width": "16px",
+        "popover-max-width": "420px",
+        "popover-min-width": "240px"
+    },
     "tooltip": {
         "tooltip-max-width": "320px"
     }
