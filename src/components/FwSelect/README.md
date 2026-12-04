@@ -75,6 +75,19 @@ FwSelect is the first form field, so the parts every field shares are one intern
 | Description | the control's `aria-describedby` points at the helper and the error text. |
 | Skeleton | below. |
 
+The field's look (fill, lines, sizes, card surface, hover, focus, error, disabled, icons and buttons in the field, the pill for FwInput's `round`) is shared too: the `.fw-field-control*` classes in `FwField/_field-control.scss`, emitted once by FwField. FwSelect, FwInput and the fields after them put these classes on their own markup:
+
+| Class | On | |
+| --- | --- | --- |
+| `fw-field-control` | the box | Fill, 1px line, the 2px line on hover and focus, `space-3` padding at the end, `space-2` gap. |
+| `fw-field-control-input` | the native `<input>`, `<textarea>` or `<button>` | Fills the box: `type-body-md`, `space-3` padding at the start, muted placeholder. |
+| `fw-field-control-lead` | an icon or unit before the input | Takes the start padding from the input. |
+| `fw-field-control-icon` | a decorative FwIcon | `color-icon-default`. |
+| `fw-field-control-button` | a small icon button (clear, show password) | 24px, `color-icon-muted`, focus ring at offset 0. |
+| `fw-field-control-skeleton` | the FwSkeleton rect for the box | Square bottom corners. |
+| `fw-field-control-lg`, `-card`, `-invalid` | the box or any ancestor | 48px, the card fill, the danger line. They only set `--fw-field-control-*` variables, so a list next to the box can use `var(--fw-field-control-fill)`. |
+| `fw-field-control-disabled`, `-active`, `-square`, `-round` | the box | Faded and no hover; the 2px line stays (an open list); no top radius (a list above); the pill. |
+
 ## Skeleton
 
 `skeleton`: a `body-sm` line for the label (as wide as the label, else 8rem), a skeleton rect for the field in its height (40 or 48px) with `radius-md` on the top corners, and a `body-sm` line at 60% when there is helper text. Same height as the field, `aria-busy` on the root, nothing to click or focus. Use it while the value or the options load the first time; `loading` is for options that load while the field is in use.
