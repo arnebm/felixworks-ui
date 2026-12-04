@@ -353,6 +353,11 @@ onBeforeUnmount(() => injected?.unregister(key))
     color: var(--fw-checkbox-fill);
 }
 
+// A box that would be cleared keeps a faint wash of the checked colour, so it doesn't read as already empty.
+.form-check.fw-checkbox.fw-checkbox-preview:not(.fw-checkbox-checked) .fw-checkbox-input {
+    background-color: color-mix(in srgb, var(--fw-checkbox-fill) 20%, transparent);
+}
+
 // Hover: the halo, and an empty box darkens its ring. Pressed keeps the hover look, as buttons do.
 .fw-checkbox:not(.fw-checkbox-disabled, .fw-checkbox-locked, .fw-checkbox-loading):hover {
     .fw-checkbox-control::before {
@@ -477,6 +482,10 @@ onBeforeUnmount(() => injected?.unregister(key))
 
     .fw-checkbox-preview .fw-checkbox-mark {
         color: CanvasText;
+    }
+
+    .form-check.fw-checkbox.fw-checkbox-preview:not(.fw-checkbox-checked) .fw-checkbox-input {
+        background-color: transparent;
     }
 
     .form-check.fw-checkbox.fw-checkbox-card:has(.fw-checkbox-input:focus-visible) {
