@@ -9,7 +9,13 @@
  * - text children as the default slot (other React children can't cross into Vue and are ignored);
  * - `slots: { 'icon-left': 'text' }` for named slots, text only.
  *
- * React and Vue are read from window when a component renders, so the order of the scripts doesn't matter.
+ * Other exports of the library (tokens) stay on `<namespace>` as they are.
+ *
+ * Load order: window.Vue must be loaded BEFORE bundle.js, because the library build above uses it as soon as it
+ * runs. React is read from window only when a component renders, so it may come before or after.
+ *
+ * Limits: every instance is its own Vue app, so compound components can't share provide/inject, and only text crosses
+ * into slots. React's unitless style numbers (`width: 100`) get no `px` in Vue: pass strings.
  */
 /* global __NAMESPACE__ */
 (function (namespace) {
@@ -62,12 +68,16 @@
     }
 
     const vue = {}
-    const react = {}
+    const exported = {}
     for (const [name, value] of Object.entries(library)) {
-        if (!isComponent(value)) continue
-        vue[name] = value
-        react[name] = bridge(value, name)
+        if (isComponent(value)) {
+            vue[name] = value
+            exported[name] = bridge(value, name)
+        }
+        else {
+            exported[name] = value
+        }
     }
 
-    window[namespace] = Object.assign(react, { vue })
+    window[namespace] = Object.assign(exported, { vue })
 })(__NAMESPACE__)
