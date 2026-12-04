@@ -10,9 +10,8 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 <!-- on its own -->
 <FwCheckbox v-model="terms" :label="t('signup.terms')" :error="submitted && !terms" />
 
-<!-- several boxes sharing one array -->
-<FwCheckbox v-model="days" value="sat" :label="t('day.sat')" />
-<FwCheckbox v-model="days" value="sun" :label="t('day.sun')" />
+<!-- table rows sharing one array; the header checkbox selects them all -->
+<FwCheckbox v-model="selectedIds" :value="row.id" :aria-label="t('table.selectRow', { name: row.name })" />
 
 <!-- helper text, a card, a locked option -->
 <FwCheckbox v-model="travel" :label="t('hours.travel')" :description="t('hours.travelHelp')" />
@@ -28,7 +27,8 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 
 - Use it for independent on/off choices and multi-select lists, where nothing happens until the user saves. One of many: a radio. A setting that applies at once: FwToggle.
 - Label it as a statement that is true when checked ("Reistijd meetellen"), not as a question or an action.
-- Two or more checkboxes that belong together go in FwCheckboxGroup, so screen readers read the question with each option.
+- Two or more checkboxes that belong together go in FwCheckboxGroup, so screen readers read the question with each option. Outside a group, checkboxes sit side by side on one line.
+- Array `v-model` is for checkboxes that share one list but can't sit in a group, such as the rows of a table, each with its own checkbox and the header as "select all". For a list of options, use FwCheckboxGroup.
 - `locked` is for options that must stay on (a required function); `disabled` is for options that can't change now. Never use `disabled` for "always on": it is faded and skipped by Tab.
 
 ## Variants
