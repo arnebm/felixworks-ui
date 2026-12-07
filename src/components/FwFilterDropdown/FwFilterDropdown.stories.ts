@@ -148,10 +148,13 @@ export const Themes: Story = {
         template: `
             <SurfaceGrid>
                 <template #default="{ surface }">
-                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start" :style="{ height: surface === 'page' ? '15rem' : 'auto' }">
-                        <DurationFilter :surface="surface" :start-value="['upTo4']" :start-open="surface === 'page'" />
-                        <DurationFilter :surface="surface" variant="tertiary" :start-value="['upTo4']" />
-                        <DurationFilter :surface="surface" />
+                    <div v-if="surface === 'page'" style="display: flex; gap: 1rem; align-items: flex-start; height: 15rem">
+                        <DurationFilter :start-value="['upTo4']" start-open />
+                        <DurationFilter variant="tertiary" :start-value="['upTo4']" />
+                    </div>
+                    <div v-else style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start">
+                        <DurationFilter surface="card" :start-value="['upTo4']" />
+                        <DurationFilter surface="card" />
                         <FwFilterDropdown skeleton />
                     </div>
                 </template>
