@@ -14,7 +14,7 @@ It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the ce
     :menu-label="t('general.buttons.menu')" :title="pageTitle">
     <template #logo><FelixLogo /></template>
     <template #actions>
-        <FwButton variant="outline" icon-left="download" :label="t('client.checkInList.export')" @click="exportList" />
+        <FwButton icon-left="plus" :label="t('events.new')" @click="createEvent" />
     </template>
 </FwNavbar>
 
@@ -46,7 +46,7 @@ It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the ce
 
 Events: `update:modelValue` (an item was chosen), `update:menuOpen`.
 
-Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app picks it), `title`, `actions` (the page's buttons: FwButton `outline` like the app's `btn-outline-light`, or `text`), `user-menu` (the rows of the user menu, `<li>` with a `.dropdown-item`; it makes the user a button that opens Bootstrap's dropdown).
+Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app picks it), `title`, `actions` (the page's buttons: any FwButton gets the bar's look, white text that turns cyan with a 1px cyan outline on hover, as the app's page action; a dropdown such as Exporteren shows a filled `caret-down` in the `icon-right` slot), `user-menu` (the rows of the user menu, `<li>` with a `.dropdown-item`; it makes the user a button that opens Bootstrap's dropdown).
 
 ## Look
 
@@ -54,7 +54,7 @@ Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app 
 | --- | --- |
 | Bar | `navbar-height` (56px) high, fill `color-bg-inverse` (navy on every wall), `shadow-tooltip` under it, `space-10` padding inline (`space-4` on a narrow bar), `space-6` between the groups. |
 | Inside the bar | the bar switches `color-text-default`, `color-text-muted`, `color-icon-default`, `color-border-default-focus`, `color-bg-default-hover` and the skeleton fills to their values on the dark fill, so FwButton `outline` and `text`, FwAvatar and FwSkeleton in it just work. The accent stays the theme's own. |
-| Item, menu button | `type-label-md` in `color-text-default-on-inverse` (white, 16.1:1), at least `size-control-md` (40px) high, `space-3` padding, `radius-md`, a `size-icon-md` icon `space-2` before the label. Hover: `navbar-item-color-hover` (cyan, 10.1:1), as in the app. |
+| Item, menu button | `type-label-md` in `color-text-default-on-inverse` (white, 16.1:1), at least `size-control-md` (40px) high, `space-3` padding, `radius-md`, a `size-icon-md` icon `space-2` before the label. Without `items` the menu button ends in a filled `caret-down` (`caret-up` while the menu is open), as in the app. Hover: `navbar-item-color-hover` (cyan, 10.1:1), as in the app. |
 | Current item | a 2px (`border-width-2`) line in `color-bg-accent` under the label: orange on Beige and Blue (7.6:1 on the bar), teal on Coperama (4.7:1). |
 | Title | `type-heading-sm` at `font-weight-medium` in `navbar-title-color` (cyan, 10.1:1), centred in the space between the groups, one line with an ellipsis. |
 | Actions | `space-2` apart, before the user. |
@@ -103,6 +103,6 @@ FwAvatar (`sm`, and its skeleton), FwIcon, FwSkeleton. Bootstrap's Dropdown for 
 The spec is new with this component. Against the old design system's FwNavbar (menu toggle, centred title, one page action):
 
 - The single page action (`actionLabel`, `actionIcon`, `action` event) is gone: the `actions` slot takes the page's FwButtons, as the app's views teleport theirs today.
-- The menu toggle has no caret and emits no `menu-toggle`: it is `v-model:menuOpen` with `aria-expanded` and `aria-controls` (`menuControls`), and Escape closes.
+- The menu toggle emits no `menu-toggle`: it is `v-model:menuOpen` with `aria-expanded` and `aria-controls` (`menuControls`), and Escape closes.
 - New: `items` with the current page, the narrow panel, the `logo` slot, the user with a menu, and the skeleton.
-- 56px high instead of 54px; the hover is cyan text without the 1px outline on the action (the action is an FwButton `outline` now, with its own hover fill).
+- 56px high instead of 54px; the hover is cyan text, and on a page action also a 1px cyan outline, as in the app.
