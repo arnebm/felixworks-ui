@@ -195,6 +195,7 @@
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -265,6 +266,7 @@
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-selected: var(--blue-900); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -335,6 +337,7 @@
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
+  --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
