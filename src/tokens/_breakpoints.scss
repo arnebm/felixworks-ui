@@ -1,0 +1,32 @@
+@use 'sass:map';
+
+// Bootstrap 5.3's breakpoints, for media queries in components and apps:
+//   .fw-stats-bar { @include media-down(md) { flex-wrap: wrap; } }
+// media-down(md) is up to and including 768px, media-up(md) from 769px, so the two never overlap.
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px,
+);
+
+@function breakpoint($name) {
+    @if not map.has-key($breakpoints, $name) {
+        @error 'Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.';
+    }
+
+    @return map.get($breakpoints, $name);
+}
+
+@mixin media-down($name) {
+    @media (max-width: breakpoint($name)) {
+        @content;
+    }
+}
+
+@mixin media-up($name) {
+    @media (min-width: breakpoint($name) + 1px) {
+        @content;
+    }
+}

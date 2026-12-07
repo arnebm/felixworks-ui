@@ -74,10 +74,11 @@ Naming (the full word lists are in the artifact's README, "Token tiers and namin
 
 Units: spacing, font sizes and line heights in rem (they follow the browser's text size); radius, borders, shadows and sizes in px; durations in ms.
 
-Two Sass mixins from `src/tokens` (`@use '../../tokens' as *;`) keep focus and motion the same everywhere:
+Sass mixins from `src/tokens` (`@use '../../tokens' as *;`) keep focus, motion and breakpoints the same everywhere:
 
 - `@include focus-ring;` draws the focus ring on `:focus-visible`: a `focus-ring-width` outline in `color-border-default-focus`, `focus-ring-offset` away, `Highlight` in forced-colors mode. Pass `$offset: 0` for small controls inside a field, or `$color` for a dark surface (`color-border-default-focus-on-inverse`, once promoted). Underlined fields draw a 2px bottom line instead.
 - `@include motion { … }` wraps transitions and animations in `@media (prefers-reduced-motion: no-preference)`.
+- `@include media-down(md) { … }` (up to and including 768px) and `@include media-up(md) { … }` (from 769px) use Bootstrap's breakpoints `sm`, `md`, `lg`, `xl` and `xxl`, in `$breakpoints`. An unknown name fails the build.
 
 A type style is a `font` shorthand, so `font: var(--type-body-md)` sets size, line height, weight and family at once. The build also writes its parts, `--type-body-md-size`, `-line-height` and `-weight`, for Bootstrap's own variables:
 
