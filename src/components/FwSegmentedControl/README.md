@@ -2,7 +2,7 @@
 
 A pill-shaped switch for one choice out of 2 to 4 short options, such as Alle / Open / Gevuld or Dag / Week / Maand: the chosen segment is the thumb, and a pick changes the page at once.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwSegmentedControl`, version SPEC_VERSION (the old design system's FwSegmentedControl, brought to this system's tokens and to the look of FwPeriodNavigator's Dag / Week / Maand switch). It replaces the app's `.btn-group` of `btn-check` radios and the Dag / Week / Maand router links on Planning.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwSegmentedControl`, version 1796650538-f8c6 (the old design system's FwSegmentedControl, brought to this system's tokens and to the look of FwPeriodNavigator's Dag / Week / Maand switch). It replaces the app's `.btn-group` of `btn-check` radios and the Dag / Week / Maand router links on Planning.
 
 More than 4 options or long labels: FwSelect. Panels or pages with an underline: FwTabToggle. A choice in a form that is saved later: FwRadio.
 
