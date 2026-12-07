@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.11.1 (2026-12-07)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-07 | ds-sync | Sass breakpoints in `felixworks-ui/tokens`: `$breakpoints` (Bootstrap's `sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px, `xxl` 1400px), `media-down($name)` (`max-width`, the breakpoint included), `media-up($name)` (`min-width`, from 1px above) and `breakpoint($name)`. An unknown name fails the build. `src/tokens/_breakpoints.scss` was empty until now. No CSS output, no new design tokens. | — (code → design) | No |
 
 ## 0.11.0 (2026-12-07)
