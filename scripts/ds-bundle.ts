@@ -13,6 +13,7 @@
  * - index.d.ts: the props of every component, from dist/.
  *
  * Components are listed by Storybook group, then by name: the design system's Components view follows that order.
+ * It stops when a component's preview card (<folder>/components/<Name>/preview.html) names another group than its story.
  *
  * The namespace comes from <folder>/design-system.json. Runs with plain Node (native TypeScript type stripping).
  */
@@ -51,13 +52,23 @@ function groupOf(name: string) {
 }
 
 // The design system lists the components in this order, so it is Storybook's: by group, then by name.
-const components = readFileSync(join(root, 'src/index.ts'), 'utf8')
+const listed = readFileSync(join(root, 'src/index.ts'), 'utf8')
     .split('\n')
     .map(line => /^export \* from '\.\/components\/(\w+)'$/.exec(line)?.[1])
     .filter((name): name is string => Boolean(name))
     .map(name => ({ group: groupOf(name), name }))
     .sort((a, b) => (!a.group !== !b.group ? (a.group ? -1 : 1) : a.group.localeCompare(b.group) || a.name.localeCompare(b.name)))
-    .map(({ name }) => name)
+const components = listed.map(({ name }) => name)
+
+// The design system sections its Components view by the group on each preview card's first line
+// (<!-- @dsCard group="…" -->). It must be the Storybook group, or the two list the component in different places.
+const mismatches = listed.flatMap(({ group, name }) => {
+    const preview = join(folder, 'components', name, 'preview.html')
+    if (!group || !existsSync(preview)) return []
+    const card = /^<!--\s*@dsCard\b[^>]*\bgroup="([^"]*)"/.exec(readFileSync(preview, 'utf8'))?.[1]
+    return card === group ? [] : [`${name}: preview card group "${card ?? '(none)'}", Storybook group "${group}"`]
+})
+if (mismatches.length) fail(`Preview card groups differ from Storybook. Set group="…" on line 1 of each preview.html to the Storybook group:\n  ${mismatches.join('\n  ')}`)
 
 const source = `arnebm/felixworks-ui@${ref}`
 const unsafe = (file: string, text: string, pattern: RegExp) => {

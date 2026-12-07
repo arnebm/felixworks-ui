@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-07 | ds-sync | `yarn ds:bundle` lists the components in the bundle header by Storybook group (from each story title), then by name, so the design system's Components view shows them in Storybook's order. Tooling only. | — (code → design) | No |
+| 2026-12-07 | ds-sync | `yarn ds:bundle` lists the components in the bundle header by Storybook group (from each story title), then by name, so the design system's Components view shows them in Storybook's order. It stops with a list when a preview card's `@dsCard group` differs from the component's Storybook group. Tooling only. | — (code → design) | No |
 
 ## 0.11.1 (2026-12-07)
 
