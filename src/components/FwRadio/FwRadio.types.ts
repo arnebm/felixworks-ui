@@ -20,12 +20,12 @@ export interface FwRadioProps {
     id?: string
     /** Visible label (translated). The default slot replaces it. */
     label?: string
-    /** Form field name, the same for every radio of one choice: it ties them together for the arrow keys. */
+    /** Form field name, the same for every radio of one choice: it ties them together for the arrow keys. A FwRadioGroup sets it. */
     name?: string
     /** Loading: a skeleton ring and label line (and description line) in the real sizes. */
     skeleton?: boolean
     /** The value this radio stands for: the v-model gets it when the radio is chosen. */
     value: FwRadioValue
-    /** `card` makes a bordered card the target. */
+    /** `card` makes a bordered card the target. Default `default`, or the FwRadioGroup's variant. */
     variant?: FwRadioVariant
 }

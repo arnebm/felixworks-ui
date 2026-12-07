@@ -22,7 +22,7 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 
 - Use it when exactly one of a few options applies, and all of them fit on screen. Several may apply: FwCheckbox. Many options: FwSelect. A setting that applies at once: FwToggle.
 - Give every radio of one choice the same `name`: that is what lets the arrow keys move between them. It warns in development without one.
-- Put the radios of one choice in an element with `role="radiogroup"` and a name (or a `<fieldset>` with a `<legend>`), so screen readers read the question with each option. FwRadioGroup will do this, with the error and helper text.
+- Put the radios of one choice in a [FwRadioGroup](../FwRadioGroup/README.md): it names the group, shares the `name` and the value, and adds the legend, helper and error text. On their own, wrap them in an element with `role="radiogroup"` and a name.
 - Radios stack by default; short options such as languages can sit side by side.
 
 ## Variants
@@ -65,4 +65,3 @@ With motion the dot grows in over `motion-duration-md` with `motion-easing-enter
 - **Tokens:** `radio-mark` and `text-muted` became the semantic tokens FwCheckbox uses (`color-bg-accent-selected`, `color-border-field-strong` with `-hover`, `color-border-accent-selected`, `color-bg-danger`, `color-border-danger-strong`). No new tokens.
 - **Hover:** the halo is `color-bg-default-hover` instead of the text colour at 8% (16% pressed); pressed keeps the hover look.
 - **Motion:** the dot's 200ms and 120ms are `motion-duration-md` and `motion-duration-fast`.
-- **No FwRadioGroup yet:** the group (legend, helper and error text, shared name and `v-model`) is its own component, next.
