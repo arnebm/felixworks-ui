@@ -61,7 +61,7 @@ Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app 
 | User | FwAvatar `sm`, `space-3` to the name (`type-label-md`, white) and `userDetail` (`type-caption` in `navbar-text-muted`, 7.0:1). With a user menu a filled `caret-down` follows; it turns while the menu is open, and the user gets the cyan hover. |
 | User menu | Bootstrap's `.dropdown-menu`, aligned to the end: `color-bg-inverse`, `radius-md`, `shadow-card`, rows in `type-body-md`, white, hover `navbar-bg-hover`. |
 | Focus | the focus ring in `color-border-default-focus-on-inverse` (cyan) on the dark fill; the user menu rows have it inside. |
-| Narrow bar (under 62rem of its own width) | the items move into a panel under the bar (full width, `color-bg-inverse`, `shadow-tooltip`, rows `size-control-lg` high, the current one with the accent line at the start), opened by the menu button (`list`, `x` while open). The labels of the menu button and the user go to screen readers only; the avatar stays. |
+| Narrow bar (under 62rem of its own width) | the items move into a panel under the bar (full width, `color-bg-inverse`, `shadow-tooltip`, rows `size-control-lg` high, the current one with the accent line at the start), opened by the menu button (`list`, `x` while open). The hamburger's label (with `items`) and the user's name go to screen readers only; the avatar stays. Without `items` the menu button keeps "Menu" and its caret, as in the app. |
 
 The bar is the same navy on every wall, so on the blue wall it stands on the page by its shadow only, as in the app.
 
@@ -77,7 +77,7 @@ The bar is the same navy on every wall, so on the blue wall it stands on the pag
 
 - The root is a `<header>`; the menu button and the items sit in a `<nav>` named by `ariaLabel`; the title is the page's `<h1>`, as in the app.
 - **Items:** links (`to` through vue-router like FwButton `to`: a plain left click navigates, a modified click or `target` is left to the browser; `href` as is) or buttons. The current one has `aria-current="page"` (`"true"` on a button). Choosing one sets `v-model` and closes the panel.
-- **Menu button:** a `<button>` with `aria-expanded` and `aria-controls` (the item list, or `menuControls`), named by its label, which stays for screen readers on a narrow bar.
+- **Menu button:** a `<button>` with `aria-expanded` and `aria-controls` (the item list, or `menuControls`), named by its label, which stays visible without `items` and only for screen readers on a narrow bar with `items`.
 - **Escape** closes the panel (or the app's menu) and puts focus back on the menu button. A click outside the bar closes the panel.
 - **User menu:** Bootstrap's Dropdown plugin (keyboard, Escape, a click outside, `aria-expanded`), created on mount and disposed on unmount. Without the slot the user is plain text, not a button.
 - Contrast on `color-bg-inverse`: white 16.1:1, cyan 10.1:1, `navbar-text-muted` 7.0:1, the accent line 7.6:1 (teal 4.7:1), the focus ring 10.1:1; on the hover fill white is 12.9:1.

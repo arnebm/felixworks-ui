@@ -546,7 +546,7 @@ onBeforeUnmount(() => {
 }
 
 // Narrow bar (under 62rem of its own width, where the app's navbar-expand-lg collapses): less padding, the labels
-// of the menu and user buttons only for screen readers, and the items in a panel under the bar.
+// of the hamburger (with items) and the user button only for screen readers, and the items in a panel under the bar.
 @container fw-navbar (width < 62rem) {
     .fw-navbar-bar {
         gap: var(--space-3);
@@ -557,11 +557,12 @@ onBeforeUnmount(() => {
         display: inline-flex;
     }
 
-    .fw-navbar-toggle {
+    .fw-navbar-has-items .fw-navbar-toggle {
         padding-inline: var(--space-2);
     }
 
-    .fw-navbar-toggle-label,
+    // Only the hamburger of a bar with items drops its label; the app's menu button keeps "Menu" at every width.
+    .fw-navbar-has-items .fw-navbar-toggle-label,
     .fw-navbar-user-text {
         position: absolute;
         width: 1px;
