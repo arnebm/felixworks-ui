@@ -2,7 +2,7 @@
 
 A filter button that opens a panel with the filter's own content: a range, a few fields, a checkbox list with Wissen and Klaar. A filled caret on the button, and a dot on its corner while a filter is applied.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwFilterDropdown`, version SPEC_VERSION, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwFilterDropdown.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwFilterDropdown`, version 1796658660-b066, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwFilterDropdown.
 
 ## Use
 
