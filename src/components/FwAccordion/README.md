@@ -2,7 +2,7 @@
 
 A section with a heading that shows or hides its content: one day in Urenlijsten or Planning ("Dinsdag 10 september"), or a block such as Briefing and Dresscode in a modal. Each FwAccordion opens and closes on its own; stack them for a list of days.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwAccordion`, version SPEC_VERSION (the old design system's FwExpandToggle with its panel, brought to this system's tokens). It replaces the app's Bootstrap accordion markup and `utility/CollapseWrap.vue`.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwAccordion`, version 1796639260-194e (the old design system's FwExpandToggle with its panel, brought to this system's tokens). It replaces the app's Bootstrap accordion markup and `utility/CollapseWrap.vue`.
 
 ## Use
 
