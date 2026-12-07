@@ -2,7 +2,7 @@
 
 One option of a choice where exactly one applies: a 20px ring with a dot that grows in when chosen, a label, optional helper text and an `aside` slot. Renders a native `<input type="radio">` with Bootstrap's `.form-check` classes. The radios of one choice share a `name` and a `v-model`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwRadio`, version 1796371826-542a, brought to the rules of the [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRadio`, version of 2026-12-07.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwRadio`, version 1796371826-542a, brought to the rules of the [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRadio`, version 1796634058-fefd.
 
 ## Use
 
