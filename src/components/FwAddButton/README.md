@@ -2,7 +2,7 @@
 
 The full-width row at the end of a list that adds an item to it: "Nieuwe locatie", "Werkadres manager toevoegen", "Tarief toevoegen". A bold plus and the label at the start, in an outlined row 48px high.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwAddButton`, version SPEC_VERSION, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwAddButton.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwAddButton`, version 1796657104-3f2a, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwAddButton.
 
 ## Use
 
