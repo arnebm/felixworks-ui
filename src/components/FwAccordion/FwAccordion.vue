@@ -168,8 +168,9 @@ onBeforeUnmount(() => {
     color: var(--color-icon-default);
 }
 
+// Turns counter-clockwise when it opens (down, right, up) and back when it closes, as the app's accordion.
 .fw-accordion-expanded .fw-accordion-caret {
-    transform: rotate(180deg);
+    transform: rotate(-180deg);
 }
 
 .fw-accordion-skeleton {
@@ -184,25 +185,19 @@ onBeforeUnmount(() => {
     padding-block-start: var(--space-3);
 }
 
+// The speed of the app's accordion: the caret turns quickly, the content follows with the same curve both ways.
 @include motion {
     .fw-accordion-button {
         transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
     }
 
     .fw-accordion-caret {
-        transition: transform var(--motion-duration-slow) var(--motion-easing-enter);
+        transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
     }
 
     .fw-accordion-panel.collapsing {
-        transition-timing-function: var(--motion-easing-enter);
-        transition-duration: var(--motion-duration-slow);
-    }
-
-    .fw-accordion:not(.fw-accordion-expanded) {
-        .fw-accordion-caret,
-        .fw-accordion-panel.collapsing {
-            transition-timing-function: var(--motion-easing-exit);
-        }
+        transition-timing-function: var(--motion-easing-standard);
+        transition-duration: var(--motion-duration-md);
     }
 }
 </style>
