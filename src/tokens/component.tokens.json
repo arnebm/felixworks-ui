@@ -42,6 +42,13 @@
       "$value": "20rem"
     }
   },
+  "filter-dropdown": {
+    "dot-size": {
+      "$description": "FwFilterDropdown: the dot on the button while a filter is applied. Component token: no icon or control size is 10px.",
+      "$type": "dimension",
+      "$value": "10px"
+    }
+  },
   "popover": {
     "arrow-height": {
       "$description": "FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px.",
