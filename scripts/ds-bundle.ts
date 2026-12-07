@@ -12,6 +12,8 @@
  *   the tokens, then the library's CSS.
  * - index.d.ts: the props of every component, from dist/.
  *
+ * Components are listed by Storybook group, then by name: the design system's Components view follows that order.
+ *
  * The namespace comes from <folder>/design-system.json. Runs with plain Node (native TypeScript type stripping).
  */
 import { execSync } from 'node:child_process'
@@ -41,10 +43,21 @@ if (!existsSync(indexFile)) fail(`No design-system.json in ${folder}. Read the d
 const { namespace } = JSON.parse(readFileSync(indexFile, 'utf8')) as { namespace: string }
 if (!/^[A-Za-z_$][\w$]*$/.test(namespace)) fail(`Invalid namespace "${namespace}" in design-system.json.`)
 
+// The Storybook group of a component, from its story title ('Form fields/FwSelect'); '' without one.
+function groupOf(name: string) {
+    const stories = join(root, 'src/components', name, `${name}.stories.ts`)
+    if (!existsSync(stories)) return ''
+    return /title:\s*'([^'/]+)\//.exec(readFileSync(stories, 'utf8'))?.[1] ?? ''
+}
+
+// The design system lists the components in this order, so it is Storybook's: by group, then by name.
 const components = readFileSync(join(root, 'src/index.ts'), 'utf8')
     .split('\n')
     .map(line => /^export \* from '\.\/components\/(\w+)'$/.exec(line)?.[1])
     .filter((name): name is string => Boolean(name))
+    .map(name => ({ group: groupOf(name), name }))
+    .sort((a, b) => (!a.group !== !b.group ? (a.group ? -1 : 1) : a.group.localeCompare(b.group) || a.name.localeCompare(b.name)))
+    .map(({ name }) => name)
 
 const source = `arnebm/felixworks-ui@${ref}`
 const unsafe = (file: string, text: string, pattern: RegExp) => {
