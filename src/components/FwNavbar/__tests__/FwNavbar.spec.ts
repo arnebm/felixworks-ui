@@ -130,9 +130,16 @@ describe('FwNavbar', () => {
         expect(wrapper.find('ul.fw-navbar-items').exists()).toBe(false)
         expect(toggle.attributes('aria-controls')).toBe('main-menu')
 
+        expect(toggle.find('.ph-fill.ph-caret-down').exists()).toBe(true)
         await toggle.trigger('click')
         expect(wrapper.emitted('update:menuOpen')?.[0]).toEqual([true])
         expect(toggle.find('.ph-list').exists()).toBe(true)
+        await wrapper.setProps({ menuOpen: true })
+        expect(toggle.find('.ph-fill.ph-caret-up').exists()).toBe(true)
+    })
+
+    it('has no caret on the menu button when it opens the item panel', () => {
+        expect(navbar().find('.fw-navbar-toggle .fw-navbar-toggle-caret').exists()).toBe(false)
     })
 
     it('shows the title in an h1, or the title slot', () => {
