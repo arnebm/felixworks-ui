@@ -1,6 +1,7 @@
 import { defineComponent, ref } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwButton from '../FwButton/FwButton.vue'
+import FwIcon from '../FwIcon/FwIcon.vue'
 import FwNavbar from './FwNavbar.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 import { themes } from '../../tokens'
@@ -22,7 +23,8 @@ function template(width = '') {
             <FwNavbar v-bind="args" @update:model-value="setValue" @update:menu-open="setOpen">
                 <template #logo>${logo}</template>
                 <template v-if="actions" #actions>
-                    <FwButton variant="outline" icon-left="download" label="Exporteren" />
+                    <FwButton variant="text" label="Exporteren"><template #icon-right><FwIcon name="caret-down" weight="fill" size="sm" /></template></FwButton>
+                    <FwButton variant="outline" icon-left="plus" label="Nieuw evenement" />
                 </template>
                 <template v-if="userMenu" #user-menu>
                     <li><a class="dropdown-item" href="#profiel">Mijn profiel</a></li>
@@ -39,7 +41,7 @@ function render(width = '', { actions = true, userMenu = false } = {}) {
     return (args: object) => {
         const [, updateArgs] = useArgs()
         return {
-            components: { FwButton, FwNavbar },
+            components: { FwButton, FwIcon, FwNavbar },
             setup: () => ({
                 args,
                 actions,
