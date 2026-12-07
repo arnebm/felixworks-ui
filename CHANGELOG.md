@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | ds-sync | New component **FwRadio** (Choice controls): one option of a single choice, a native `<input type="radio">` on Bootstrap's `.form-check`. A 20px ring whose 10px dot grows in when chosen, `v-model` shared by the radios of one `name` (string or number), `label` and `description` (or slots), an `aside` slot, variants `default` and `card`, `error`, `disabled` and a `skeleton`. Its colours are `--fw-radio-*` variables, so a dark parent such as FwMenu can set them. Warns in development without a label or a name. No new tokens. | Old Felixworks design system components/FwRadio 1796371826-542a; Felixworks design system components/FwRadio 2026-12-07 | No |
 
 ## 0.11.1 (2026-12-07)
 
