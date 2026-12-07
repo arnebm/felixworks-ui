@@ -534,12 +534,13 @@ onBeforeUnmount(() => {
         background: var(--color-bg-default-hover);
     }
 
-    // A destructive row: label and icon in one red (5.96:1 on the tint on Beige and Coperama), a red tint on hover.
+    // A destructive row: label and icon in the lighter red (red-500, as the icon), a red tint on hover.
+    // Under AA for text (3.51:1 on white, 2.76:1 on the tint): a design choice, see the README.
     &.fw-popover-item-danger {
-        color: var(--color-text-danger);
+        color: var(--color-icon-danger);
 
         .fw-popover-icon {
-            color: var(--color-text-danger);
+            color: var(--color-icon-danger);
         }
 
         &:hover {

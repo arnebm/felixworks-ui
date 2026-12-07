@@ -63,7 +63,7 @@ Events: `update:open`, `select` (the chosen row's `key`; never for a disabled ro
 | Row focus | The focus ring inside the row (offset minus its width), so the scrolling content never clips it. |
 | Heading | `type-label-sm` in `color-text-muted`, `space-2` above, `space-1` below, `space-3` inline (lines up with the labels). |
 | Divider | `border-width-1` in `color-border-default`, `space-1` above and below. |
-| Danger row | Label and icon both in `color-text-danger`, at rest and on hover. Hover fill `color-bg-danger-subtle` (red-100 on Beige and Coperama, red-900 on Blue) instead of the grey. |
+| Danger row | Label and icon both in `color-icon-danger` (red-500, the lighter red), at rest and on hover. Hover fill `color-bg-danger-subtle` (red-100 on Beige and Coperama, red-900 on Blue) instead of the grey. |
 | Disabled row | `opacity-disabled`, cursor `not-allowed`, no hover fill. |
 
 **Fields inside free content** sit on the card colour, so give them `surface="card"` (FwSelect and the fields that follow it).
@@ -103,7 +103,7 @@ None: FwPopover never waits for data. The trigger and the content are the app's 
 
 **Bootstrap.** The panel is Bootstrap's `.popover` (its layer and its arrow), restyled through the `--bs-popover-*` variables. Its JavaScript is not used: the Popover plugin builds its panel from a title and content string in its own template, appended to `<body>` outside the Vue app (so slot content, events and the wall's theme are lost), describes its trigger like a tooltip, and has no focus handling or menu keys; the Dropdown plugin wants `data-bs-toggle` on the trigger itself with the menu next to it, which a slot trigger can't promise. FwPopover owns the behaviour and its own positioning, so it needs no Popper at runtime and works in the design system's bundle.
 
-**Contrast:** text 4.5:1 or more on the panel in every theme. `color-text-danger` on the Blue card is 4.2:1, the known gap in its token note; the icon and the word itself carry the meaning too. On the danger hover tint: 5.96:1 on Beige and Coperama, 3.75:1 on Blue (a lighter Blue danger text is an open token question).
+**Contrast:** text 4.5:1 or more on the panel in every theme. The danger label uses `color-icon-danger` (red-500) by design choice: 3.51:1 on the white card and 2.76:1 on the hover tint, under AA for text; the icon and the word itself carry the meaning too.
 
 ## Baseline components
 
@@ -111,7 +111,7 @@ FwIcon (row icons). Triggers are usually FwButton (`secondary` with a caret for 
 
 ## Tokens
 
-`color-bg-card`, `color-text-default`, `color-text-muted`, `color-text-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-card`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
+`color-bg-card`, `color-text-default`, `color-text-muted`, `color-icon-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-card`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
 
 New component tokens: `popover-min-width` (240px), `popover-max-width` (420px), `popover-arrow-width` (16px), `popover-arrow-height` (8px).
 
@@ -123,7 +123,7 @@ None from the new spec. From the old design system's FwPopover (the design input
 - **Placements:** all twelve (`top`, `bottom`, `left`, `right`, each with `-start`, `-end` or centred) instead of four.
 - **No `width` prop:** a menu is at least `popover-min-width` (240px) and every panel at most `popover-max-width` (420px), as tokens. Free content takes the width of what you put in it.
 - **Row `caption` is `description`,** the name FwDropdownList and FwCheckboxGroup use for the same muted second line.
-- **Danger rows** are in the danger colour at rest (label and icon in the same red), and hover with a solid red tint (`color-bg-danger-subtle`), not a transparent overlay: the cue doesn't depend on hovering.
+- **Danger rows** are in the danger colour at rest (label and icon in the same lighter red, red-500), and hover with a solid red tint (`color-bg-danger-subtle`), not a transparent overlay: the cue doesn't depend on hovering.
 - **Headings** name a `role="group"` around their rows, so a screen reader hears the group; the old one put a `presentation` caption in the menu.
 - **No `close` event:** `update:open` says it.
 - **Layer:** Bootstrap's popover z-index (1070, above a modal at 1055 and under a tooltip at 1080) instead of a hard-coded 1060.
