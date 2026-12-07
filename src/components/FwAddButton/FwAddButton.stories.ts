@@ -77,7 +77,7 @@ export const Themes: Story = {
         components: { FwAddButton, SurfaceGrid },
         template: `
             <SurfaceGrid>
-                <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <div style="display: flex; flex-direction: column; gap: var(--space-3); width: 20rem;">
                     <FwAddButton label="Nieuwe locatie" />
                     <FwAddButton label="Nieuwe locatie" disabled />
                     <FwAddButton label="Nieuwe locatie" loading loading-label="Bezig met toevoegen" />
