@@ -410,6 +410,7 @@ onBeforeUnmount(() => {
     --bs-btn-color: var(--color-text-default-on-inverse);
     --bs-btn-hover-color: var(--menu-item-color-hover);
     --bs-btn-active-color: var(--menu-item-color-hover);
+    --bs-btn-bg: transparent;
     --bs-btn-hover-bg: transparent;
     --bs-btn-active-bg: transparent;
     --bs-btn-border-color: transparent;
