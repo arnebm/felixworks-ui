@@ -42,6 +42,63 @@
       "$value": "20rem"
     }
   },
+  "menu": {
+    "cap-size": {
+      "$description": "FwMenu: the diameter of the accent circle on the top edge, of which space-8 (32px) shows: an arc about 232px wide, as the app draws it.",
+      "$type": "dimension",
+      "$value": "452px"
+    },
+    "item-color-hover": {
+      "$description": "FwMenu: the icon and label of a link (and a language) on hover, cyan as in the app (10.1:1 on color-bg-inverse). Kept apart from the navbar's hover on purpose.",
+      "$type": "color",
+      "$value": "{cyan.400}"
+    },
+    "line": {
+      "$description": "FwMenu: the tile border and the rule under a group title on the dark panel, the app's #18344A.",
+      "$type": "color",
+      "$value": "{blue.800}"
+    },
+    "link-icon-size": {
+      "$description": "FwMenu: the icon of a link, the app's 1.25rem.",
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "skeleton": {
+      "$description": "FwMenu: the fill of a loading count dot on the dark panel (the blue wall's color-bg-skeleton).",
+      "$type": "color",
+      "$value": "{blue.700}"
+    },
+    "skeleton-shine": {
+      "$description": "FwMenu: the shimmer band of a loading count dot on the dark panel.",
+      "$type": "color",
+      "$value": "{blue.600}"
+    },
+    "tile-bg-hover": {
+      "$description": "FwMenu: the fill of a tile on hover, a solid navy step up from the panel (the app's #263f52).",
+      "$type": "color",
+      "$value": "{blue.800}"
+    },
+    "tile-bg-pressed": {
+      "$description": "FwMenu: the fill of a tile while pressed.",
+      "$type": "color",
+      "$value": "{blue.700}"
+    },
+    "tile-border-hover": {
+      "$description": "FwMenu: the border of a tile on hover, for the app's #c4cacf (4.6:1 on the pressed fill, 7.0:1 on the panel).",
+      "$type": "color",
+      "$value": "{slate.300}"
+    },
+    "tile-height": {
+      "$description": "FwMenu: the smallest a shortcut tile gets.",
+      "$type": "dimension",
+      "$value": "88px"
+    },
+    "width": {
+      "$description": "FwMenu: the widest the panel gets, the app's max-width. It shrinks to the screen.",
+      "$type": "dimension",
+      "$value": "600px"
+    }
+  },
   "skeleton": {
     "shimmer-duration": {
       "$description": "FwSkeleton: one sweep of the shimmer, linear and endless. Kept from the app's .skeleton (2.5s); slower than any motion token on purpose.",
