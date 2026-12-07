@@ -72,7 +72,7 @@ export const Optional: Story = {
 }
 
 export const Cards: Story = {
-    args: { legend: 'Dienst', variant: 'card', orientation: 'horizontal', helperText: '' },
+    args: { legend: 'Dienst', variant: 'card', orientation: 'horizontal', helperText: '', required: false },
     render: args => ({
         components: { FwRadio, FwRadioGroup },
         setup: () => ({ args, shift: ref('evening') }),
