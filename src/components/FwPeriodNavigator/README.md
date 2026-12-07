@@ -2,7 +2,7 @@
 
 Steps through days, weeks or months on a page such as Urenlijsten or Felix planning: previous and next arrows around the period, the period opens FwCalendar to jump, an optional Dag / Week / Maand switch and an optional "this period" button (Vandaag, Deze week, Deze maand).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPeriodNavigator`, version SPEC_VERSION (the old design system's FwPeriodNavigator brought to this system's tokens). It replaces the app's `PeriodSelector.vue`.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPeriodNavigator`, version 1796638095-914d (the old design system's FwPeriodNavigator brought to this system's tokens). It replaces the app's `PeriodSelector.vue`.
 
 ## Use
 
