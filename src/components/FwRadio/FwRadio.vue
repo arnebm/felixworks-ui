@@ -2,18 +2,18 @@
     <div
         class="form-check fw-radio"
         :class="[
-            `fw-radio-${variant}`,
+            `fw-radio-${kind}`,
             {
                 'fw-radio-checked': checked,
-                'fw-radio-disabled': disabled,
-                'fw-radio-error': error,
-                'fw-radio-skeleton': skeleton,
+                'fw-radio-disabled': isDisabled,
+                'fw-radio-error': isInvalid,
+                'fw-radio-skeleton': isSkeleton,
             },
         ]"
-        :aria-busy="skeleton ? 'true' : undefined"
+        :aria-busy="isSkeleton ? 'true' : undefined"
     >
         <!-- Loading: a ring and the text lines in their real sizes; nothing to click or focus. -->
-        <template v-if="skeleton">
+        <template v-if="isSkeleton">
             <span class="fw-radio-control">
                 <FwSkeleton
                     shape="circle"
@@ -22,7 +22,7 @@
             </span>
             <span class="fw-radio-text">
                 <FwSkeleton
-                    :type="variant === 'card' ? 'label-md' : 'body-md'"
+                    :type="kind === 'card' ? 'label-md' : 'body-md'"
                     :width="skeletonWidth(label)"
                 />
                 <FwSkeleton
@@ -36,15 +36,17 @@
             <span class="fw-radio-control">
                 <input
                     :id="inputId"
+                    ref="input"
                     class="form-check-input fw-radio-input"
                     type="radio"
-                    :name="name"
+                    :name="radioName"
                     :value="value"
                     :checked="checked"
-                    :disabled="disabled"
+                    :disabled="isDisabled"
+                    :required="group?.required || undefined"
                     :aria-label="ariaLabel"
-                    :aria-describedby="hasDescription ? descriptionId : undefined"
-                    :aria-invalid="error ? 'true' : undefined"
+                    :aria-describedby="describedBy"
+                    :aria-invalid="isInvalid ? 'true' : undefined"
                     @change="onChange"
                 >
                 <span
@@ -76,8 +78,9 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, useId } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, useId, useTemplateRef } from 'vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
+import { fwRadioGroupKey } from '../FwRadioGroup/context'
 import { isDev } from '../../utils/env'
 import { skeletonWidth } from '../../utils/skeleton'
 
@@ -92,7 +95,7 @@ const props = withDefaults(defineProps<FwRadioProps>(), {
     label: '',
     name: undefined,
     skeleton: false,
-    variant: 'default',
+    variant: undefined,
 })
 
 const emit = defineEmits<{
@@ -100,7 +103,7 @@ const emit = defineEmits<{
     change: [value: FwRadioValue]
 }>()
 
-/** The chosen value, shared by every radio of one choice. This radio is chosen when it equals `value`. */
+/** The chosen value, shared by every radio of one choice. This radio is chosen when it equals `value`. In a FwRadioGroup the group holds it. */
 const model = defineModel<FwRadioValue | null>({ default: null })
 
 const slots = defineSlots<{
@@ -112,24 +115,50 @@ const slots = defineSlots<{
     'aside'?(): unknown
 }>()
 
+// In a FwRadioGroup the group holds the value, the name and the shared states.
+const group = inject(fwRadioGroupKey, null)
+
 const generatedId = `fw-radio-${useId()}`
 const inputId = computed(() => props.id ?? generatedId)
 const descriptionId = computed(() => `${inputId.value}-description`)
 const hasLabel = computed(() => Boolean(props.label) || Boolean(slots.default))
 const hasDescription = computed(() => Boolean(props.description) || Boolean(slots.description))
-const checked = computed(() => model.value === props.value)
+const checked = computed(() => (group ? group.value : model.value) === props.value)
+const radioName = computed(() => props.name ?? group?.name)
+const isDisabled = computed(() => props.disabled || Boolean(group?.disabled))
+const isInvalid = computed(() => props.error || Boolean(group?.invalid))
+const isSkeleton = computed(() => props.skeleton || Boolean(group?.skeleton))
+const kind = computed(() => props.variant ?? group?.variant ?? 'default')
+const describedBy = computed(() => [hasDescription.value && descriptionId.value, group?.describedBy]
+    .filter(Boolean)
+    .join(' ') || undefined)
+
+const input = useTemplateRef<HTMLInputElement>('input')
 
 function onChange() {
+    if (group) {
+        const ignored = group.loading
+        group.choose(props.value)
+        if (!ignored) emit('change', props.value)
+        return
+    }
     model.value = props.value
     emit('change', props.value)
 }
 
+// While the group loads, a pick is ignored: the group asks every radio to show the value again.
+const key = Symbol('FwRadio')
+group?.register(key, () => {
+    if (input.value) input.value.checked = checked.value
+})
+onBeforeUnmount(() => group?.unregister(key))
+
 onMounted(() => {
-    if (!isDev() || props.skeleton) return
+    if (!isDev() || isSkeleton.value) return
     if (!hasLabel.value && !props.ariaLabel) {
         console.warn('[FwRadio] A radio without a label needs an aria-label.')
     }
-    if (!props.name) {
+    if (!radioName.value) {
         console.warn('[FwRadio] Give the radios of one choice the same name, so the arrow keys move between them.')
     }
 })
