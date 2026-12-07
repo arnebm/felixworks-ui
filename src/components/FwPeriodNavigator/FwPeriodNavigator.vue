@@ -71,119 +71,121 @@
             </label>
         </div>
 
-        <div
-            class="fw-period-navigator-track"
-            :class="{ 'fw-period-navigator-card': surface === 'card' }"
-            role="group"
-            :aria-label="text"
-            :aria-busy="loading || undefined"
-        >
-            <button
-                type="button"
-                class="fw-period-navigator-part fw-period-navigator-step"
-                :aria-label="prevLabel"
-                :disabled="disabled || atStart"
-                @click="go(-1)"
+        <div class="fw-period-navigator-anchor">
+            <div
+                class="fw-period-navigator-track"
+                :class="{ 'fw-period-navigator-card': surface === 'card' }"
+                role="group"
+                :aria-label="text"
+                :aria-busy="loading || undefined"
             >
-                <FwIcon
-                    name="caret-left"
-                    size="sm"
-                    weight="bold"
-                />
-            </button>
-            <button
-                v-if="canOpen"
-                ref="periodButton"
-                type="button"
-                class="fw-period-navigator-part fw-period-navigator-period"
-                :class="{ 'fw-period-navigator-selected': open }"
-                aria-haspopup="dialog"
-                :aria-expanded="open"
-                :aria-controls="panelId"
-                :aria-label="`${text}, ${openLabel}`"
-                @click="toggle"
-            >
-                <span aria-live="polite">{{ text }}</span>
-                <span
-                    v-if="loading"
-                    class="fw-period-navigator-spinner"
-                    aria-hidden="true"
-                ></span>
-                <FwIcon
-                    v-else
-                    :name="open ? 'caret-up' : 'caret-down'"
-                    size="sm"
-                    weight="fill"
-                />
-            </button>
-            <span
-                v-else
-                class="fw-period-navigator-period"
-            >
-                <span aria-live="polite">{{ text }}</span>
-                <span
-                    v-if="loading"
-                    class="fw-period-navigator-spinner"
-                    aria-hidden="true"
-                ></span>
-            </span>
-            <button
-                type="button"
-                class="fw-period-navigator-part fw-period-navigator-step"
-                :aria-label="nextLabel"
-                :disabled="disabled || atEnd"
-                @click="go(1)"
-            >
-                <FwIcon
-                    name="caret-right"
-                    size="sm"
-                    weight="bold"
-                />
-            </button>
-            <template v-if="todayText && current">
-                <span
-                    class="fw-period-navigator-divider"
-                    aria-hidden="true"
-                ></span>
                 <button
                     type="button"
-                    class="fw-period-navigator-part fw-period-navigator-today"
-                    :disabled="disabled || onToday"
-                    @click="goToday"
+                    class="fw-period-navigator-part fw-period-navigator-step"
+                    :aria-label="prevLabel"
+                    :disabled="disabled || atStart"
+                    @click="go(-1)"
                 >
-                    {{ todayText }}
+                    <FwIcon
+                        name="caret-left"
+                        size="sm"
+                        weight="bold"
+                    />
                 </button>
-            </template>
-        </div>
-        <span
-            v-if="loading && loadingLabel"
-            class="visually-hidden"
-            role="status"
-        >{{ loadingLabel }}</span>
+                <button
+                    v-if="canOpen"
+                    ref="periodButton"
+                    type="button"
+                    class="fw-period-navigator-part fw-period-navigator-period"
+                    :class="{ 'fw-period-navigator-selected': open }"
+                    aria-haspopup="dialog"
+                    :aria-expanded="open"
+                    :aria-controls="panelId"
+                    :aria-label="`${text}, ${openLabel}`"
+                    @click="toggle"
+                >
+                    <span aria-live="polite">{{ text }}</span>
+                    <span
+                        v-if="loading"
+                        class="fw-period-navigator-spinner"
+                        aria-hidden="true"
+                    ></span>
+                    <FwIcon
+                        v-else
+                        :name="open ? 'caret-up' : 'caret-down'"
+                        size="sm"
+                        weight="fill"
+                    />
+                </button>
+                <span
+                    v-else
+                    class="fw-period-navigator-period"
+                >
+                    <span aria-live="polite">{{ text }}</span>
+                    <span
+                        v-if="loading"
+                        class="fw-period-navigator-spinner"
+                        aria-hidden="true"
+                    ></span>
+                </span>
+                <button
+                    type="button"
+                    class="fw-period-navigator-part fw-period-navigator-step"
+                    :aria-label="nextLabel"
+                    :disabled="disabled || atEnd"
+                    @click="go(1)"
+                >
+                    <FwIcon
+                        name="caret-right"
+                        size="sm"
+                        weight="bold"
+                    />
+                </button>
+                <template v-if="todayText && current">
+                    <span
+                        class="fw-period-navigator-divider"
+                        aria-hidden="true"
+                    ></span>
+                    <button
+                        type="button"
+                        class="fw-period-navigator-part fw-period-navigator-today"
+                        :disabled="disabled || onToday"
+                        @click="goToday"
+                    >
+                        {{ todayText }}
+                    </button>
+                </template>
+            </div>
+            <span
+                v-if="loading && loadingLabel"
+                class="visually-hidden"
+                role="status"
+            >{{ loadingLabel }}</span>
 
-        <div
-            v-if="open"
-            :id="panelId"
-            class="fw-period-navigator-panel"
-            role="dialog"
-            :aria-label="openLabel"
-        >
-            <FwCalendar
-                :model-value="current"
-                :mode="unit"
-                :locale="locale"
-                :min="min"
-                :max="max"
-                :today="today"
-                :prev-label="calendarPrevLabel ?? prevLabel"
-                :next-label="calendarNextLabel ?? nextLabel"
-                :months-label="monthsLabel"
-                :week-label="weekLabel"
-                :week-column-label="weekColumnLabel"
-                autofocus
-                @commit="onPick"
-                @cancel="close()"
-            />
+            <div
+                v-if="open"
+                :id="panelId"
+                class="fw-period-navigator-panel"
+                role="dialog"
+                :aria-label="openLabel"
+            >
+                <FwCalendar
+                    :model-value="current"
+                    :mode="unit"
+                    :locale="locale"
+                    :min="min"
+                    :max="max"
+                    :today="today"
+                    :prev-label="calendarPrevLabel ?? prevLabel"
+                    :next-label="calendarNextLabel ?? nextLabel"
+                    :months-label="monthsLabel"
+                    :week-label="weekLabel"
+                    :week-column-label="weekColumnLabel"
+                    autofocus
+                    @commit="onPick"
+                    @cancel="close()"
+                />
+            </div>
         </div>
     </div>
 </template>
@@ -357,7 +359,6 @@ onBeforeUnmount(() => {
 @use '../../tokens' as *;
 
 .fw-period-navigator {
-    position: relative;
     display: inline-flex;
     flex-wrap: wrap;
     gap: var(--space-3);
@@ -465,11 +466,17 @@ onBeforeUnmount(() => {
     border-radius: var(--radius-circle);
 }
 
+// The calendar hangs under the navigator, from its start, whatever the layout around the component.
+.fw-period-navigator-anchor {
+    position: relative;
+    display: inline-flex;
+}
+
 .fw-period-navigator-panel {
     position: absolute;
     z-index: 20;
     top: calc(100% + var(--space-1));
-    inset-inline-end: 0;
+    inset-inline-start: 0;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
 }
