@@ -2,7 +2,7 @@
 
 The group around [FwRadio](../FwRadio/README.md) options for one choice: a `<fieldset role="radiogroup">` with a legend, the required and optional marks, helper text, an error text, a layout (vertical, horizontal, cards), a loading state and a skeleton. It holds the value and the shared `name`, so the options only need a `value` and a label.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRadioGroup`, version SPEC_VERSION, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwRadioGroup.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRadioGroup`, version 1796655584-58b2, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwRadioGroup.
 
 ## Use
 
