@@ -211,6 +211,11 @@
         "$type": "color",
         "$value": "{blue.900}"
       },
+      "default-focus-on-inverse": {
+        "$description": "Focus ring on color-bg-inverse: the main menu's tiles, links and close button (FwMenu). Cyan on every wall, 10.1:1 on blue-900.",
+        "$type": "color",
+        "$value": "{cyan.400}"
+      },
       "default-strong": {
         "$description": "Stronger dividers and selected tab lines.",
         "$type": "color",
