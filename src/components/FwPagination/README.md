@@ -2,7 +2,7 @@
 
 Page numbers with previous and next arrows and a results text ("Resultaten: 26-50 van 90") under a long list or table. The current page is filled; the other numbers fold into an ellipsis, with the same number of cells on every page, so the row keeps its width while you page.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPagination`, version SPEC_VERSION, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwPagination.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPagination`, version 1796656205-1db1, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwPagination.
 
 ## Use
 
