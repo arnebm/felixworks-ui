@@ -1,6 +1,7 @@
 import './styles/index.scss'
 
 export * from './tokens'
+export * from './components/FwAccordion'
 export * from './components/FwActionBar'
 export * from './components/FwAvatar'
 export * from './components/FwBackLink'
