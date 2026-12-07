@@ -9,12 +9,12 @@
   --blue-700: #2f4053; /* Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue), color-bg-muted (blue). Replaces --medium-blue, --dark-blue (coperama). */
   --blue-800: #18344a; /* Used by color-bg-field-hover (blue), color-border-default (blue), color-border-default-subtle (blue). */
   --blue-850: #162a3f; /* Used by color-bg-card (blue), color-bg-field (blue). Replaces --dark-blue-input. */
-  --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text. */
+  --blue-900: #03233a; /* Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-highlight (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text. */
   --blue-950: #121c25; /* No core semantic token uses it yet. Planned: color-bg-inverse-strong (darkest fills: dark button, agency card). */
   --border-width-1: 1px; /* Default line: field underline, card and table borders, dividers. 70 uses in the app. */
   --border-width-2: 2px; /* Emphasis line: focus and selected states, the active tab, a field in error. 37 uses in the app. */
   --cyan-50: #e2f5fa; /* No core semantic token uses it yet. Planned: color-bg-info-subtle. */
-  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue. */
+  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan, --light-blue. */
   --cyan-600: #00abab; /* Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama). */
   --focus-ring-offset: 2px; /* Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0. */
   --focus-ring-width: 2px; /* Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode. */
@@ -126,6 +126,7 @@
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
+  --filter-dropdown-dot-size: 10px; /* FwFilterDropdown: the dot on the button while a filter is applied. Component token: no icon or control size is 10px. */
   --popover-arrow-height: 8px; /* FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px. */
   --popover-arrow-width: 16px; /* FwPopover: the base of the optional arrow along the panel edge. Bootstrap's popover arrow (1rem), in px. */
   --popover-max-width: 420px; /* FwPopover: the widest the panel grows with its content before the text wraps (and never wider than the screen). */
@@ -200,6 +201,7 @@
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
+  --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -271,6 +273,7 @@
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--blue-900); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
+  --color-text-highlight: var(--cyan-400); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
@@ -342,6 +345,7 @@
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
+  --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
   --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */

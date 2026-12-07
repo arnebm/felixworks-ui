@@ -340,6 +340,11 @@
         "$type": "color",
         "$value": "{blue.900}"
       },
+      "highlight": {
+        "$description": "Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there.",
+        "$type": "color",
+        "$value": "{cyan.400}"
+      },
       "muted": {
         "$description": "Secondary and muted text: column heads, descriptions, times.",
         "$type": "color",

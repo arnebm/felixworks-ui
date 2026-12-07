@@ -48,7 +48,7 @@
       "$value": "#162a3f"
     },
     "900": {
-      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text.",
+      "$description": "Used by color-bg-page (blue), color-bg-field-on-card (blue), color-bg-action-primary (beige, coperama), color-text-default (beige, coperama), color-text-highlight (beige, coperama), color-text-action-primary (blue), color-text-action-secondary (beige, coperama), color-border-default-focus (beige, coperama), color-border-field-focus (beige, coperama), color-icon-default (beige, coperama), color-bg-inverse. Replaces --dark-blue, --text.",
       "$type": "color",
       "$value": "#03233a"
     },
@@ -72,7 +72,7 @@
   },
   "cyan": {
     "400": {
-      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue). Replaces --cyan, --light-blue.",
+      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan, --light-blue.",
       "$type": "color",
       "$value": "#4be1e1"
     },
