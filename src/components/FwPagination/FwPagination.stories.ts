@@ -71,9 +71,9 @@ export const MoreSiblings: Story = {
     args: { siblings: 2 },
 }
 
-// The page in the URL: the numbers are links. In the app `pageTo` returns a route and a click goes through the router.
+// The page in the URL: the numbers are links. In the app `pageTo` returns a route and a click goes through the router; here a hash.
 export const Links: Story = {
-    args: { pageTo: (page: number) => `?page=${page}` },
+    args: { pageTo: (page: number) => `#page-${page}` },
 }
 
 export const Loading: Story = {
