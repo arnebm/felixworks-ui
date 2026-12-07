@@ -2,7 +2,7 @@
 
 A date field in the FwInput / FwSelect family: the field shows the chosen date, a click opens FwCalendar under it. One day, a week, a month, or several days.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDatePicker`, version SPEC_VERSION (the old design system's FwDatePicker, brought to this system's tokens, the field of FwSelect and FwTimePicker and the calendar panel of FwPeriodNavigator). It replaces the app's `forms/DateInput.vue` and `MultiDatePicker.vue`.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwDatePicker`, version 1796647577-7c25 (the old design system's FwDatePicker, brought to this system's tokens, the field of FwSelect and FwTimePicker and the calendar panel of FwPeriodNavigator). It replaces the app's `forms/DateInput.vue` and `MultiDatePicker.vue`.
 
 For a start and an end use FwPeriodSelector; to step through days, weeks or months on a page FwPeriodNavigator; for a time of day FwTimePicker.
 
