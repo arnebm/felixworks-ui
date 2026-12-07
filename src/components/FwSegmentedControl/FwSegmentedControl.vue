@@ -34,7 +34,7 @@
                 :id="groupId"
                 ref="track"
                 class="fw-segmented-control-track"
-                :class="trackClasses"
+                :class="[trackClasses, { 'fw-segmented-control-sliding': !!thumb, 'fw-segmented-control-animate': animate }]"
                 role="radiogroup"
                 :aria-labelledby="label ? `${groupId}-label` : undefined"
                 :aria-label="label ? undefined : ariaLabel"
@@ -43,6 +43,13 @@
                 :aria-required="required || undefined"
                 :aria-busy="loading || undefined"
             >
+                <!-- The thumb slides under the chosen segment; until it is measured the segment has its own fill. -->
+                <span
+                    v-if="thumb"
+                    class="fw-segmented-control-thumb"
+                    :style="{ width: `${thumb.width}px`, transform: `translateX(${thumb.x}px)` }"
+                    aria-hidden="true"
+                ></span>
                 <label
                     v-for="(option, index) in options"
                     :key="option.value"
@@ -91,7 +98,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import FwField from '../FwField/FwField.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
@@ -152,6 +159,51 @@ function choose(option: FwSegmentedControlOption) {
     emit('change', option.value)
 }
 
+// The thumb: the chosen segment's place and width, measured; `animate` only after the first measure, so it doesn't slide in.
+const thumb = ref<{ width: number, x: number } | null>(null)
+const animate = ref(false)
+let observer: ResizeObserver | undefined
+
+// Subpixel: from the boxes on screen, divided by the scale of any transformed parent (a zoomed preview).
+function measure() {
+    const element = track.value
+    const chosen = element?.querySelector<HTMLElement>('.fw-segmented-control-chosen')
+    if (!element || !chosen) {
+        thumb.value = null
+        return
+    }
+    const box = element.getBoundingClientRect()
+    const segment = chosen.getBoundingClientRect()
+    const scale = element.offsetWidth && box.width ? box.width / element.offsetWidth : 1
+    thumb.value = box.width
+        ? { width: segment.width / scale, x: (segment.left - box.left) / scale - element.clientLeft }
+        : { width: chosen.offsetWidth, x: chosen.offsetLeft }
+}
+
+watch([model, () => props.options, () => props.size, () => props.fullWidth], () => void nextTick(measure), { deep: true })
+
+// The track appears after the skeleton: measure it then, and watch its size (fonts, a container that resizes).
+watch(track, (element, previous) => {
+    if (previous) observer?.unobserve(previous)
+    if (!element) {
+        thumb.value = null
+        animate.value = false
+        return
+    }
+    measure()
+    observer?.observe(element)
+    requestAnimationFrame(() => { animate.value = true })
+})
+
+onMounted(() => {
+    if (typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(() => measure())
+        if (track.value) observer.observe(track.value)
+    }
+})
+
+onBeforeUnmount(() => observer?.disconnect())
+
 // A click on the label focuses the chosen radio, or the first enabled one.
 function focusChosen() {
     const radios = [...(track.value?.querySelectorAll<HTMLInputElement>('input') ?? [])]
@@ -175,6 +227,7 @@ onMounted(() => {
     --fw-segmented-control-height: var(--size-control-md);
     --fw-segmented-control-part: calc(var(--fw-segmented-control-height) - 2 * var(--space-1));
 
+    position: relative;
     display: inline-flex;
     align-self: flex-start;
     box-sizing: border-box;
@@ -209,6 +262,7 @@ onMounted(() => {
 
 // Every segment is a pill; the radio inside is hidden and the segment shows its focus.
 .fw-segmented-control-segment {
+    position: relative;
     display: inline-flex;
     flex: none;
     gap: var(--space-2);
@@ -258,6 +312,20 @@ onMounted(() => {
     background: var(--color-bg-accent-selected);
 }
 
+// Once measured, the thumb is its own element that slides; the chosen segment's text sits on it.
+.fw-segmented-control-thumb {
+    position: absolute;
+    top: var(--space-1);
+    left: 0;
+    height: var(--fw-segmented-control-part);
+    background: var(--color-bg-accent-selected);
+    border-radius: var(--radius-pill);
+}
+
+.fw-segmented-control-sliding .fw-segmented-control-chosen {
+    background: transparent;
+}
+
 // The whole control dims once; its segments don't dim again.
 .fw-segmented-control-disabled {
     opacity: var(--opacity-disabled);
@@ -286,6 +354,12 @@ onMounted(() => {
 }
 
 @include motion {
+    .fw-segmented-control-animate .fw-segmented-control-thumb {
+        transition:
+            transform var(--motion-duration-md) var(--motion-easing-enter),
+            width var(--motion-duration-md) var(--motion-easing-enter);
+    }
+
     .fw-segmented-control-segment {
         transition:
             background-color var(--motion-duration-fast) var(--motion-easing-standard),
@@ -310,6 +384,11 @@ onMounted(() => {
 
     .fw-segmented-control-chosen {
         color: HighlightText;
+        background: Highlight;
+        forced-color-adjust: none;
+    }
+
+    .fw-segmented-control-thumb {
         background: Highlight;
         forced-color-adjust: none;
     }

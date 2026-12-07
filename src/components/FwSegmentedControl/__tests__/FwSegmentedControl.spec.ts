@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import FwSegmentedControl from '../FwSegmentedControl.vue'
 
 import type { FwSegmentedControlOption, FwSegmentedControlProps, FwSegmentedControlValue } from '../FwSegmentedControl.types'
@@ -65,10 +65,28 @@ describe('FwSegmentedControl', () => {
         expect(radios(wrapper)[1].element.checked).toBe(true)
     })
 
-    it('has no checked radio while the value is null', () => {
+    it('has no checked radio and no thumb while the value is null', () => {
         const wrapper = control({ modelValue: null })
 
         expect(radios(wrapper).some(r => r.element.checked)).toBe(false)
+        expect(wrapper.find('.fw-segmented-control-thumb').exists()).toBe(false)
+    })
+
+    it('slides a thumb to the chosen segment', async () => {
+        const wrapper = control()
+        const at = (left: number, width: number) => (element: Element) => {
+            Object.defineProperty(element, 'offsetLeft', { configurable: true, value: left })
+            Object.defineProperty(element, 'offsetWidth', { configurable: true, value: width })
+        }
+        segments(wrapper).forEach((segment, index) => at(4 + index * 60, 56 + index)(segment.element))
+
+        await radios(wrapper)[2].setValue(true)
+        await flushPromises()
+        const thumb = wrapper.find<HTMLElement>('.fw-segmented-control-thumb')
+        expect(thumb.attributes('aria-hidden')).toBe('true')
+        expect(thumb.element.style.transform).toBe('translateX(124px)')
+        expect(thumb.element.style.width).toBe('58px')
+        expect(group(wrapper).classes()).toContain('fw-segmented-control-sliding')
     })
 
     it('is named by the label in a form, with helper, error and required', () => {
