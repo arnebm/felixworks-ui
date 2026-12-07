@@ -21,7 +21,7 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiD
 
 ## Look
 
-A heading-sized text button (`type-heading-sm`, `color-text-default`) with a caret after it that turns over when open. Hover: `color-bg-default-hover`; a negative start margin keeps the text on the content edge. The content slides open with Bootstrap's Collapse over `motion-duration-slow`, only with motion allowed.
+A heading-sized text button (`type-heading-sm`, `color-text-default`) with a caret after it that turns over when open. Hover: `color-bg-default-hover`; a negative start margin keeps the text on the content edge. As in the app's accordion, the caret turns counter-clockwise over `motion-duration-fast` and the content slides open with Bootstrap's Collapse over `motion-duration-md`, only with motion allowed.
 
 ## Accessibility
 
