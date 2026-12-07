@@ -336,6 +336,11 @@
         "$type": "color",
         "$value": "{white}"
       },
+      "default-selected": {
+        "$description": "Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more.",
+        "$type": "color",
+        "$value": "{white}"
+      },
       "muted": {
         "$description": "Secondary and muted text: column heads, descriptions, times.",
         "$type": "color",

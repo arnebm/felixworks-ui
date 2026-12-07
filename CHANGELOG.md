@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | ds-sync | New component **FwCalendar** (Forms): the calendar panel. `mode` `day` (with `selection` `single`, `multiple` or `range`), `week` (a whole row, the Monday) or `month` (the 12 months, the 1st); `v-model` and a `commit` event when a choice is complete, `cancel` on Escape. The title opens the 12 months (`monthsLabel`), ISO week numbers (`showWeekNumbers`), `min`, `max` and `isDateDisabled`, names from `Intl.DateTimeFormat(locale)`, the WAI-ARIA date picker keyboard, a `footer` slot and a `skeleton`. New token: `color-text-default-selected` (text on `color-bg-accent-selected`). | Felixworks design system components/FwCalendar 1796637208-220d | No |
 | 2026-12-07 | ds-sync | `yarn ds:bundle` lists the components in the bundle header by Storybook group (from each story title), then by name, so the design system's Components view shows them in Storybook's order. It stops with a list when a preview card's `@dsCard group` differs from the component's Storybook group. Tooling only. | — (code → design) | No |
 
 ## 0.11.1 (2026-12-07)
