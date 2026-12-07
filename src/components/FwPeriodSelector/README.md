@@ -2,7 +2,7 @@
 
 A field for a period with a start and an end, such as a statistics filter or an export: quick choices (Deze week, Vorige maand …) next to FwCalendar's range. A choice applies at once; there is no apply button.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPeriodSelector`, version SPEC_VERSION (the old design system's FwPeriodSelector, brought to this system's tokens, the field and panel of FwDatePicker and the rows of FwDropdownList). It replaces the app's `forms/DateInput.vue` with `range` and `DateRangePicker.vue`.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPeriodSelector`, version 1796649904-f595 (the old design system's FwPeriodSelector, brought to this system's tokens, the field and panel of FwDatePicker and the rows of FwDropdownList). It replaces the app's `forms/DateInput.vue` with `range` and `DateRangePicker.vue`.
 
 For one day, a week or a month use FwDatePicker; to step through periods on a page FwPeriodNavigator.
 
