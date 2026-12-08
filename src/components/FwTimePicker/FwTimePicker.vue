@@ -227,11 +227,18 @@ function toggle() {
     else openPanel(true)
 }
 
-// Without the button a click in the field opens the panel, and focus stays in the field.
+/** The clock button is left out (`hideButton`) or hidden by the app, e.g. in a narrow table cell. */
+function buttonHidden() {
+    const button = rootElement()?.querySelector<HTMLElement>('.fw-time-picker-button')
+    if (!button) return true
+    return button.checkVisibility ? !button.checkVisibility() : getComputedStyle(button).display === 'none'
+}
+
+// Without a visible button a click in the field opens the panel, and focus stays in the field.
 function onFieldClick(event: MouseEvent) {
     if (props.disabled || (event.target as Element).closest('.fw-time-picker-button')) return
     if (!(event.target as Element).closest('.fw-time-picker-input')) focusControl()
-    if (props.hideButton && !open.value) openPanel(false)
+    if (buttonHidden() && !open.value) openPanel(false)
 }
 
 function onKeydown(event: KeyboardEvent) {

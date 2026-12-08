@@ -32,7 +32,7 @@ Use it for a time of day without a date: shift start and end, breaks, arrival. F
 | `step` | 1, 5 (default), 10, 15, 20, 30 | The minutes listed in the panel. Another number falls back to 5. Typing is never limited by it: 12:34 stays 12:34, and that minute is added to the list so it shows as chosen. |
 | `size` | `md` (default), `lg` | 40px or 48px high. |
 | `surface` | `page` (default), `card` | `card`: on a card, a panel or a table row; the panel follows the field's fill. |
-| `hideButton` | boolean | No clock button, for narrow table cells. A click in the field opens the panel and focus stays in the field; Down and Up still open it. |
+| `hideButton` | boolean | No clock button, for narrow table cells. A click in the field opens the panel and focus stays in the field; Down and Up still open it. The same goes when the app hides the button with CSS, e.g. a container query that drops it in narrow cells only. |
 | `error`, `errorText` | boolean, string | Invalid: the danger line and the message under the field. Always give a text. |
 | `disabled` | boolean | Can't be typed in or opened. |
 | `skeleton` | boolean | See Skeleton. |

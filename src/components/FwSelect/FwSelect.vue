@@ -8,6 +8,7 @@
             'fw-field-control-invalid': error,
             'fw-select-open': open,
             'fw-select-disabled': disabled,
+            'fw-select-fit': fitOptions && !searchable,
         }"
         :control-id="controlId"
         :label="label"
@@ -75,6 +76,17 @@
                             class="fw-select-value"
                             :class="{ 'fw-select-placeholder': !chosen }"
                         >{{ chosen ? chosen.label : placeholder }}</span>
+                        <span
+                            v-if="fitOptions"
+                            class="fw-select-sizer"
+                            aria-hidden="true"
+                        >
+                            <span
+                                v-for="option in options"
+                                :key="option.value"
+                            >{{ option.label }}</span>
+                            <span v-if="placeholder">{{ placeholder }}</span>
+                        </span>
                     </button>
                     <button
                         v-if="showClear"
@@ -145,6 +157,7 @@ const props = withDefaults(defineProps<FwSelectProps>(), {
     error: false,
     errorText: '',
     filter: true,
+    fitOptions: false,
     helperText: '',
     id: undefined,
     label: '',
@@ -382,6 +395,29 @@ onMounted(() => {
     white-space: nowrap;
 }
 
+// fitOptions: every option sits invisibly in the same grid cell as the value, so the field is as wide as the longest one.
+.fw-select-fit .fw-select-button {
+    display: grid;
+    min-width: max-content;
+
+    > .fw-select-value,
+    > .fw-select-sizer {
+        grid-area: 1 / 1;
+    }
+}
+
+.fw-select-sizer {
+    display: grid;
+    height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    visibility: hidden;
+
+    > * {
+        grid-area: 1 / 1;
+    }
+}
+
 .fw-select-placeholder {
     color: var(--color-text-muted);
 }
@@ -408,15 +444,24 @@ onMounted(() => {
     }
 }
 
-// The list hangs under the field (or over it), as wide as the field and in its fill.
+// The list hangs under the field (or over it), in its fill. It is at least as wide as the field and grows to its
+// widest option, so options never scroll sideways; past the screen width they wrap.
 .fw-select-list {
     --fw-dropdown-list-bg: var(--fw-field-control-fill, var(--color-bg-field));
 
     position: absolute;
     z-index: 10;
-    inset-inline: 0;
+    inset-inline-start: 0;
     top: 100%;
-    width: var(--fw-popup-anchor-width, auto);
+    width: max-content;
+
+    // Once placed, the list is `position: fixed`, so 100% would be the screen: usePopup sets the field's width.
+    min-width: var(--fw-popup-anchor-width, 100%);
+    max-width: calc(100vw - 2 * var(--space-4));
+
+    .fw-dropdown-list-body {
+        overflow-x: hidden;
+    }
 
     &.fw-dropdown-list-above {
         top: auto;

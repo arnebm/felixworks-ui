@@ -25,6 +25,11 @@ export interface FwSelectProps {
     errorText?: string
     /** Searchable: filter the options while typing (default). Off when the options come from the server (`search`). */
     filter?: boolean
+    /**
+     * The field is as wide as its longest option (or the placeholder), so it keeps its width when the choice changes,
+     * e.g. in a table row. Not with `searchable`.
+     */
+    fitOptions?: boolean
     /** Text under the field (translated). */
     helperText?: string
     /** The field's id; the label points at it. Generated when left out. */

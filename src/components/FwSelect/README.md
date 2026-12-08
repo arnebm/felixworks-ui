@@ -28,6 +28,7 @@ It replaces the app's single-choice `vue-multiselect` fields (26 of the 30, most
 | `required` | boolean | An asterisk after the label and `aria-required`. |
 | `optionalLabel` | string | "(optioneel)" after the label. |
 | `size` | `md` (default), `lg` | 40px or 48px high. |
+| `fitOptions` | boolean | The field is as wide as its longest option (or the placeholder), whichever is chosen, so a table row doesn't change width when the choice changes. Each label is laid out invisibly (`aria-hidden`) in the field to measure it. Not with `searchable`. |
 | `surface` | `page` (default), `card` | `card`: the field sits on a card, a panel or a table row, so it takes the card field fill. The open list follows the field. |
 | `searchable` | boolean | The field is a text input that filters the options while you type. |
 | `noResultsLabel` | string | The row shown when the filter finds nothing ("Geen resultaten"). |
@@ -57,7 +58,7 @@ Events: `update:modelValue`, `change` (the user chose, not when the owner sets t
 | Clear button | an `x` icon button (`size-icon-sm`, `color-icon-muted`) before the caret, 24px hit area, focus ring at offset 0. |
 | Loading | a 16px spinner in place of the caret. |
 
-**The list** is [FwDropdownList](../FwDropdownList/README.md) in `single` mode, attached under the field: the same width, the field's fill, `radius-md` on the bottom corners and `shadow-card`. It opens upward when there is no room below and more above; the field then squares off where they meet. The list is `position: fixed` against the field (Floating UI, `src/utils/popup.ts`), so a table or card with `overflow: hidden` around the field never clips it; it follows the field while anything scrolls or resizes.
+**The list** is [FwDropdownList](../FwDropdownList/README.md) in `single` mode, attached under the field: at least as wide as the field and as wide as its widest option (so options never scroll sideways; past the screen width they wrap), the field's fill, `radius-md` on the bottom corners and `shadow-card`. It opens upward when there is no room below and more above; the field then squares off where they meet. The list is `position: fixed` against the field (Floating UI, `src/utils/popup.ts`), so a table or card with `overflow: hidden` around the field never clips it; it follows the field while anything scrolls or resizes.
 
 **Motion:** the line grows from the left and shrinks back to it (`motion-duration-md`, `motion-easing-enter` in, `motion-easing-exit` out), the fill changes in `motion-duration-fast`, the caret turns in `motion-duration-fast`. With reduced motion all of it is instant.
 
