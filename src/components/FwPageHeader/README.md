@@ -2,7 +2,7 @@
 
 The top of a page: the page title as a heading, an intro text that says what the page is for, and a row of details with icons (location, date, how many are present). Every page with a title can use it; it comes from the FW-870 In-/uitschrijflijst boards.
 
-Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPageHeader`, version 1796739974-222b.
+Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwPageHeader`, version 1796739974-222b.
 
 ## Use
 
