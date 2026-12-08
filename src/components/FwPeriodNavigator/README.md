@@ -28,7 +28,7 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiD
 
 ## Behaviour
 
-- The calendar opens under the period in the same unit. A pick closes it and returns focus to the period; Escape and a click outside close it too.
+- The calendar opens under the period in the same unit, `space-1` below it, from its start: above it when there is no room below, slid along the screen edge, and `position: fixed` against the navigator (Floating UI, `src/utils/popup.ts`) so no `overflow: hidden` around it clips the calendar. A pick closes it and returns focus to the period; Escape and a click outside close it too.
 - Switching unit keeps today in view when today is in the period you came from; otherwise it keeps the start of the period.
 - The today button is disabled while today is in view.
 

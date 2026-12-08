@@ -71,7 +71,10 @@
             </label>
         </div>
 
-        <div class="fw-period-navigator-anchor">
+        <div
+            ref="anchor"
+            class="fw-period-navigator-anchor"
+        >
             <div
                 class="fw-period-navigator-track"
                 :class="{ 'fw-period-navigator-card': surface === 'card' }"
@@ -165,6 +168,7 @@
             <div
                 v-if="open"
                 :id="panelId"
+                ref="panel"
                 class="fw-period-navigator-panel"
                 role="dialog"
                 :aria-label="openLabel"
@@ -191,11 +195,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, onMounted, ref, useId, useTemplateRef } from 'vue'
 import FwCalendar from '../FwCalendar/FwCalendar.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import { isDev } from '../../utils/env'
+import { usePopup } from '../../utils/popup'
 
 import type { FwCalendarValue } from '../FwCalendar/FwCalendar.types'
 import type { FwPeriodNavigatorProps, FwPeriodUnit } from './FwPeriodNavigator.types'
@@ -323,6 +328,16 @@ function onUnit(next: FwPeriodUnit) {
 const open = ref(false)
 const root = useTemplateRef<HTMLElement>('root')
 const periodButton = useTemplateRef<HTMLButtonElement>('periodButton')
+const anchor = useTemplateRef<HTMLElement>('anchor')
+const panel = useTemplateRef<HTMLElement>('panel')
+
+// Fixed under the navigator, from its start (above when there is no room below), slid along the screen edge; a press outside closes it.
+usePopup(open, {
+    anchor: () => anchor.value,
+    gap: '--space-1',
+    popup: () => panel.value,
+    root: () => root.value,
+})
 const canOpen = computed(() => !!props.openLabel && !!current.value && !props.disabled)
 
 function toggle() {
@@ -339,19 +354,10 @@ function onPick(value: FwCalendarValue) {
     close()
 }
 
-function onPointerDown(event: PointerEvent) {
-    if (open.value && root.value && !root.value.contains(event.target as Node)) close(false)
-}
-
 onMounted(() => {
-    document.addEventListener('pointerdown', onPointerDown)
     if (isDev() && props.units?.length && !props.unitsLabel) {
         console.warn('[FwPeriodNavigator] Give the unit switch a name with `unitsLabel`.')
     }
-})
-
-onBeforeUnmount(() => {
-    document.removeEventListener('pointerdown', onPointerDown)
 })
 </script>
 
