@@ -99,15 +99,15 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import FwField from '../FwField/FwField.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
 import FwTimePickerPanel from './FwTimePickerPanel.vue'
 import { formatTime, parseTime } from './parseTime'
 import { isDev } from '../../utils/env'
+import { usePopup } from '../../utils/popup'
 
-import type { FwDropdownListPlacement } from '../FwDropdownList/FwDropdownList.types'
 import type { FwTimePickerProps } from './FwTimePicker.types'
 
 const props = withDefaults(defineProps<FwTimePickerProps>(), {
@@ -149,7 +149,6 @@ const minuteStep = computed(() => (steps.includes(props.step) ? props.step : 5))
 const root = useTemplateRef<InstanceType<typeof FwField>>('root')
 const control = useTemplateRef<HTMLInputElement>('control')
 const panel = useTemplateRef<InstanceType<typeof FwTimePickerPanel>>('panel')
-const placement = ref<FwDropdownListPlacement>('below')
 
 const time = computed(() => (model.value ? parseTime(model.value) : null))
 const formatted = computed(() => (time.value ? formatTime(time.value) : ''))
@@ -253,14 +252,6 @@ function onKeydown(event: KeyboardEvent) {
     }
 }
 
-watch(open, (isOpen) => {
-    if (isOpen) {
-        void nextTick(place)
-        document.addEventListener('pointerdown', onOutside, true)
-    }
-    else document.removeEventListener('pointerdown', onOutside, true)
-}, { immediate: true })
-
 watch(() => props.disabled, (disabled) => {
     if (disabled) close()
 })
@@ -269,24 +260,12 @@ function rootElement(): HTMLElement | undefined {
     return root.value?.$el as HTMLElement | undefined
 }
 
-function onOutside(event: PointerEvent) {
-    if (!rootElement()?.contains(event.target as Node)) close()
-}
-
-function onFocusout(event: FocusEvent) {
-    const next = event.relatedTarget as Node | null
-    if (open.value && !(next && rootElement()?.contains(next))) close()
-}
-
-// Opens upward when there is no room below and more above.
-function place() {
-    const field = rootElement()?.querySelector('.fw-time-picker-field')
-    const element = rootElement()?.querySelector('.fw-time-picker-panel')
-    if (!field || !element) return
-    const rect = field.getBoundingClientRect()
-    const below = window.innerHeight - rect.bottom
-    placement.value = below < element.scrollHeight && rect.top > below ? 'above' : 'below'
-}
+// Fixed under the field (above when there is no room below and more above); a press or focus outside closes it.
+const { onFocusout, placement } = usePopup(open, {
+    anchor: () => rootElement()?.querySelector('.fw-time-picker-field'),
+    popup: () => panel.value?.$el as HTMLElement | undefined,
+    root: rootElement,
+})
 
 onMounted(() => {
     if (props.skeleton) return
@@ -296,10 +275,6 @@ onMounted(() => {
     if (isDev() && !steps.includes(props.step)) {
         console.warn(`[FwTimePicker] step ${props.step} is not 1, 5, 10, 15, 20 or 30; the panel lists every 5 minutes.`)
     }
-})
-
-onBeforeUnmount(() => {
-    document.removeEventListener('pointerdown', onOutside, true)
 })
 
 defineExpose({ focus: focusControl })

@@ -224,7 +224,7 @@ defineExpose({ focusHours: () => focusList('hours') })
     gap: var(--space-1);
     justify-content: center;
     box-sizing: border-box;
-    min-width: 100%;
+    min-width: var(--fw-popup-anchor-width, 100%);
     padding: var(--space-2) var(--space-2) var(--space-3);
     color: var(--color-text-default);
     background: var(--fw-field-control-fill, var(--color-bg-field));
