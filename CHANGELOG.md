@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-08 | | Add FwEmptyState (Feedback): what a list or table shows when it is empty: a title, a description, an optional icon and actions, `surface` `card` or `none`. No skeleton. | Felixworks Sync PoC `components/FwEmptyState`, version 1796739974-222b | No |
+| 2026-12-08 | #62 | Add FwEmptyState (Feedback): what a list or table shows when it is empty: a title, a description, an optional icon and actions, `surface` `card` or `none`. No skeleton. | Felixworks Sync PoC `components/FwEmptyState`, version 1796739974-222b | No |
 
 ## 0.13.0 (2026-12-08)
 
