@@ -149,11 +149,6 @@
         "$type": "color",
         "$value": "{grey.250}"
       },
-      "muted-hover": {
-        "$description": "Hover and pressed fill of parts on color-bg-muted: FwChip. Text in color-text-default on it: 10.5:1 on beige and coperama, 6.8:1 on blue.",
-        "$type": "color",
-        "$value": "{grey.300}"
-      },
       "muted-strong": {
         "$description": "Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card.",
         "$type": "color",

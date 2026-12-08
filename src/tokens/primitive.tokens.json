@@ -195,11 +195,6 @@
       "$type": "color",
       "$value": "#dde2e6"
     },
-    "300": {
-      "$description": "Used by color-bg-muted-hover (beige, coperama). grey-250 mixed 8% towards blue-900, the old design system hover tint. New with FwChip.",
-      "$type": "color",
-      "$value": "#ccd3d8"
-    },
     "400": {
       "$description": "Used by color-border-default-strong (beige, coperama). Replaces --grey-2.",
       "$type": "color",

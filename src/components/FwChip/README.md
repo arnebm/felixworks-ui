@@ -1,6 +1,6 @@
 # FwChip
 
-A small grey button with an icon and a short label that opens something related to a card, such as the "Inschrijflijst" chip at the top right of an event card on the Planbord (FW-870, board 0.1). On the day it needs doing it gets an accent dot, a filled icon and a counter: "Inschrijflijst 5 / 8". Rebuilt from the old design system's FwRegistrationButton, made generic.
+A small beige button with an icon and a short label that opens something related to a card, such as the "Inschrijflijst" chip at the top right of an event card on the Planbord (FW-870, board 0.1). On the day it needs doing it gets an accent dot, a filled icon and a counter: "Inschrijflijst 5 / 8". Rebuilt from the old design system's FwRegistrationButton, made generic.
 
 Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwChip`, version 1796746206-1dda.
 
@@ -39,19 +39,22 @@ Emits the native `click`. Other attributes go to the root. No slots and no toolt
 
 ## Look
 
-32px high (`size-control-sm`), padding 0 `space-3`, `space-2` between the parts, `radius-md`, fill `color-bg-muted` with `type-label-sm` text in `color-text-default`, icon in `color-icon-default`. Hover and pressed: `color-bg-muted-hover` (new token), and 1px down when pressed. The dot has a 2px ring in the chip's fill. Light grey with navy text on Beige and Coperama, `blue-700` with white text on Blue.
+32px high (`size-control-sm`), padding 0 `space-3`, `space-2` between the parts, `radius-md`. At rest the fill is `color-bg-field-on-card` (beige on a white card) with `type-label-sm` text in `color-text-default` and the icon in `color-icon-default`. Hover and pressed take the primary button colours: `color-bg-action-primary` with `color-text-action-primary` for text and icon (navy with white on Beige and Coperama, cyan with navy on Blue), and 1px down when pressed. The dot has a 2px ring in the chip's current fill.
+
+Made for cards: on the wall itself the beige fill doesn't show.
 
 ## Accessibility
 
 - A native `<button type="button">` or `<a href>`. Its name is the label plus the counter, or the label plus `countLabel`.
-- The icon and dot are decorative (`aria-hidden`). `attention` is never shown by colour alone: the icon fills too. The dot is 1.6:1 on the grey fill on Beige, so it is an extra cue only.
-- Text on the fill is 12.3:1 (Beige, Coperama) and 10.6:1 (Blue); on the hover fill 10.5:1 and 6.8:1.
-- Forced colours: a 1px `ButtonText` border, the dot in `Highlight`. Reduced motion: no fill transition and no 1px move.
+- The icon and dot are decorative (`aria-hidden`). `attention` is never shown by colour alone: the icon fills too. The orange dot is 2.0:1 on the beige fill, so it is an extra cue only.
+- Text: 14.8:1 at rest on Beige and Coperama, 16.1:1 at rest on Blue; on hover 16.1:1 (white on navy) and 10.1:1 (navy on cyan).
+- The beige fill is 1.1:1 against the white card: the label and icon say it is a control and the hover fill confirms it, as on the board.
+- Forced colours: a 1px `ButtonText` border, the dot in `Highlight`. Reduced motion: no colour transition and no 1px move.
 
 ## Tokens
 
-New: `color-bg-muted-hover` (beige and coperama `grey-300`, blue `blue-600`) and the primitive `grey-300` (`#ccd3d8`).
+`color-bg-field-on-card`, `color-bg-action-primary`, `color-text-action-primary`, `color-text-default`, `color-icon-default`, `color-bg-accent`, `size-control-sm`, `space-2`, `space-3`, `radius-md`, `type-label-sm`, `motion-duration-fast`, `motion-easing-standard`. No new tokens.
 
 ## Differences from the board
 
-- The board colours the icon orange on the event day. Orange on the grey fill is 1.6:1, under the 3:1 icons need, so the icon stays navy (filled) and the orange is in the dot only. The design system spec says the same.
+- The board colours the icon orange on the event day. Orange on the beige fill is 2.0:1, under the 3:1 icons need, so the icon stays in the text colour (filled) and the orange is in the dot only. The design system spec says the same.

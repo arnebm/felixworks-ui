@@ -77,7 +77,9 @@ watchEffect(() => {
 @use '../../tokens' as *;
 
 .fw-chip {
-    --fw-chip-bg: var(--color-bg-muted);
+    --fw-chip-bg: var(--color-bg-field-on-card);
+    --fw-chip-fg: var(--color-text-default);
+    --fw-chip-icon: var(--color-icon-default);
 
     display: inline-flex;
     gap: var(--space-2);
@@ -87,7 +89,7 @@ watchEffect(() => {
     padding: 0 var(--space-3);
     margin: 0;
     font: var(--type-label-sm);
-    color: var(--color-text-default);
+    color: var(--fw-chip-fg);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -98,14 +100,19 @@ watchEffect(() => {
     @include focus-ring;
 
     @include motion {
-        transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+        transition:
+            background-color var(--motion-duration-fast) var(--motion-easing-standard),
+            color var(--motion-duration-fast) var(--motion-easing-standard);
     }
 
+    // Hover and pressed: the primary button fill, navy with white text on beige (cyan with navy text on blue).
     &:hover,
     &:active {
-        --fw-chip-bg: var(--color-bg-muted-hover);
+        --fw-chip-bg: var(--color-bg-action-primary);
+        --fw-chip-fg: var(--color-text-action-primary);
+        --fw-chip-icon: var(--color-text-action-primary);
 
-        color: var(--color-text-default);
+        color: var(--fw-chip-fg);
     }
 
     @include motion {
@@ -122,7 +129,7 @@ watchEffect(() => {
 .fw-chip-icon {
     position: relative;
     display: inline-flex;
-    color: var(--color-icon-default);
+    color: var(--fw-chip-icon);
 }
 
 // The accent dot at the icon's top right, with a ring in the chip's fill so it stands off the icon.
@@ -148,7 +155,9 @@ watchEffect(() => {
 
     &:hover,
     &:active {
-        --fw-chip-bg: var(--color-bg-muted);
+        --fw-chip-bg: var(--color-bg-field-on-card);
+        --fw-chip-fg: var(--color-text-default);
+        --fw-chip-icon: var(--color-icon-default);
 
         transform: none;
     }

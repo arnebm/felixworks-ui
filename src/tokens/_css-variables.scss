@@ -31,7 +31,6 @@
   --grey-150: #eaeaea; /* Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue), color-bg-skeleton-shine (beige, coperama). Replaces --grey-1. */
   --grey-200: #dddddd; /* Used by color-border-default (beige, coperama), color-bg-skeleton (beige, coperama). */
   --grey-250: #dde2e6; /* Used by color-bg-muted (beige, coperama). From Figma (Grey 300); not in the app. */
-  --grey-300: #ccd3d8; /* Used by color-bg-muted-hover (beige, coperama). grey-250 mixed 8% towards blue-900, the old design system hover tint. New with FwChip. */
   --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama). Replaces --grey-2. */
   --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama). */
   --motion-duration-fast: 150ms; /* Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these. */
@@ -166,7 +165,6 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
-  --color-bg-muted-hover: var(--grey-300); /* Hover and pressed fill of parts on color-bg-muted: FwChip. Text in color-text-default on it: 10.5:1 on beige and coperama, 6.8:1 on blue. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -239,7 +237,6 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--blue-700); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
-  --color-bg-muted-hover: var(--blue-600); /* Hover and pressed fill of parts on color-bg-muted: FwChip. Text in color-text-default on it: 10.5:1 on beige and coperama, 6.8:1 on blue. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
   --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
@@ -312,7 +309,6 @@
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
-  --color-bg-muted-hover: var(--grey-300); /* Hover and pressed fill of parts on color-bg-muted: FwChip. Text in color-text-default on it: 10.5:1 on beige and coperama, 6.8:1 on blue. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
