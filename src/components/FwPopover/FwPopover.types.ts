@@ -45,18 +45,28 @@ export interface FwPopoverItem {
 }
 
 export interface FwPopoverProps {
-    /** Accessible name of the panel (translated), e.g. "Acties". Required for `click`: the panel has no visible title. */
+    /** Accessible name of the panel (translated), e.g. "Acties". Required for `click` without a `title`. */
     ariaLabel?: string
     /** Show an arrow on the panel edge, pointing at the middle of the trigger. */
     arrow?: boolean
     /** Close after a menu row was chosen, and give the focus back to the trigger. */
     closeOnSelect?: boolean
+    /**
+     * Form layout: one muted line under the title (translated), e.g. who it applies to ("3 medewerkers geselecteerd")
+     * or what a confirmation changes. Describes the panel.
+     */
+    description?: string
     /** Never opens; an open panel closes. The trigger itself stays as it is. */
     disabled?: boolean
     /** Rows of a menu (`click` only). Leave it out and use the default slot for free content. */
     items?: FwPopoverItem[]
     /** Where the panel opens. It flips to the other side when there is no room and slides along the screen edge. */
     placement?: FwPopoverPlacement
+    /**
+     * Turns on the form layout (`click`, no `items`): the visible title (translated), e.g. "Starttijd instellen", which also
+     * names the panel. The fields go in the default slot, the buttons in `actions`; Enter or the submit button emits `submit`.
+     */
+    title?: string
     /** What opens it: `click` (default) or `hover` (pointer and keyboard focus). */
     trigger?: FwPopoverTrigger
 }

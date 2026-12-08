@@ -1,6 +1,7 @@
-import { defineComponent, ref } from 'vue'
+import { defineComponent, reactive, ref } from 'vue'
 import { useArgs } from 'storybook/preview-api'
 import FwButton from '../FwButton/FwButton.vue'
+import FwTimePicker from '../FwTimePicker/FwTimePicker.vue'
 import FwPopover from './FwPopover.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 
@@ -70,26 +71,69 @@ export const WithArrow: Story = {
     args: { open: true, arrow: true, placement: 'bottom' },
 }
 
-// Free content: a small form. `close` from the slot closes the panel and returns the focus to the trigger.
+// Free content: anything the app puts in, here a note. `close` from the slot closes the panel and returns the focus.
 export const FreeContent: Story = {
-    args: { ariaLabel: 'Starttijd instellen', items: [], open: true },
+    args: { ariaLabel: 'Notitie', items: [], open: true },
     render: (args) => {
         const [, updateArgs] = useArgs()
         return {
             components: { FwButton, FwPopover },
-            setup: () => ({ args, stage, time: ref('09:00'), update: (open: boolean) => updateArgs({ open }) }),
+            setup: () => ({ args, stage, update: (open: boolean) => updateArgs({ open }) }),
             template: `
                 <div :style="stage">
                     <FwPopover v-bind="args" @update:open="update">
-                        <template #trigger><FwButton variant="tertiary" icon-left="clock" label="Starttijd instellen" /></template>
+                        <template #trigger><FwButton variant="tertiary" icon-left="note-pencil" label="Notitie" /></template>
                         <template #default="{ close }">
-                            <form style="display: flex; flex-direction: column; gap: 1rem; width: 15rem" @submit.prevent="close">
-                                <label style="display: flex; flex-direction: column; gap: 0.25rem; font: var(--type-body-sm)">
-                                    Starttijd
-                                    <input v-model="time" type="time" class="form-control">
-                                </label>
-                                <FwButton type="submit" label="Toepassen" />
-                            </form>
+                            <p style="margin: 0 0 var(--space-3); max-width: 14rem">Komt een kwartier later door de trein.</p>
+                            <FwButton size="sm" label="Sluiten" @click="close" />
+                        </template>
+                    </FwPopover>
+                </div>
+            `,
+        }
+    },
+}
+
+// The form layout (FW-870 Acties forms): a title, a description, the fields, then Annuleren and Toepassen.
+// Enter in the field submits. The app closes the panel once the change is saved.
+export const FormLayout: Story = {
+    args: { ariaLabel: undefined, items: [], open: true, placement: 'bottom-start', title: 'Starttijd instellen', description: '3 medewerkers geselecteerd' },
+    render: (args) => {
+        const [, updateArgs] = useArgs()
+        return {
+            components: { FwButton, FwPopover, FwTimePicker },
+            setup: () => ({ args, stage, time: ref('09:00'), update: (open: boolean) => updateArgs({ open }) }),
+            template: `
+                <div :style="stage">
+                    <FwPopover v-bind="args" @update:open="update" @submit="update(false)">
+                        <template #trigger><FwButton variant="tertiary" icon-left="clock" label="Starttijd instellen" /></template>
+                        <FwTimePicker v-model="time" label="Starttijd" surface="card" hours-label="Uren" minutes-label="Minuten" open-label="Kies een tijd" />
+                        <template #actions="{ close }">
+                            <FwButton variant="accent" label="Annuleren" @click="close" />
+                            <FwButton type="submit" label="Toepassen" />
+                        </template>
+                    </FwPopover>
+                </div>
+            `,
+        }
+    },
+}
+
+// The form layout as a confirmation: no fields. Opening focuses Annuleren, the safe choice.
+export const Confirmation: Story = {
+    args: { ariaLabel: undefined, items: [], open: true, title: 'Ziek melden', description: '3 medewerkers krijgen de status Ziek.' },
+    render: (args) => {
+        const [, updateArgs] = useArgs()
+        return {
+            components: { FwButton, FwPopover },
+            setup: () => ({ args, stage, update: (open: boolean) => updateArgs({ open }) }),
+            template: `
+                <div :style="stage">
+                    <FwPopover v-bind="args" @update:open="update" @submit="update(false)">
+                        <template #trigger><FwButton variant="tertiary" icon-left="thermometer" label="Ziek" /></template>
+                        <template #actions="{ close }">
+                            <FwButton variant="accent" label="Annuleren" @click="close" />
+                            <FwButton type="submit" label="Ziek melden" />
                         </template>
                     </FwPopover>
                 </div>
@@ -167,16 +211,26 @@ const LivePopover = defineComponent({
 export const Themes: Story = {
     parameters: { surface: false },
     render: () => ({
-        components: { LivePopover, SurfaceGrid },
-        setup: () => ({ items: items.slice(0, 3).concat(items.slice(-1)) }),
+        components: { FwButton, FwPopover, FwTimePicker, LivePopover, SurfaceGrid },
+        // Menus on the page, the form layout on the card (hover panels: the Hover story). Each form keeps its own state.
+        setup: () => {
+            const forms = reactive<Record<string, { open: boolean, time: string }>>({})
+            const form = (key: string) => (forms[key] ??= { open: true, time: '09:00' })
+            return { items: items.slice(0, 3).concat(items.slice(-1)), form }
+        },
         template: `
             <SurfaceGrid>
-                <template #default="{ surface }">
-                    <div style="display: flex; gap: 1rem; height: 18rem; align-items: flex-start">
+                <template #default="{ surface, theme }">
+                    <div style="display: flex; gap: 1rem; height: 19rem; align-items: flex-start">
                         <LivePopover v-if="surface === 'page'" aria-label="Acties" :items="items" start-open />
-                        <LivePopover v-else label="Info" trigger="hover" arrow placement="bottom-start" start-open>
-                            Jan de Vries, Sanne Bakker
-                        </LivePopover>
+                        <FwPopover v-else v-model:open="form(theme).open" title="Starttijd instellen" description="3 medewerkers geselecteerd" @submit="form(theme).open = false">
+                            <template #trigger><FwButton variant="tertiary" icon-left="clock" label="Starttijd" /></template>
+                            <FwTimePicker v-model="form(theme).time" label="Starttijd" surface="card" hours-label="Uren" minutes-label="Minuten" open-label="Kies een tijd" />
+                            <template #actions="{ close }">
+                                <FwButton variant="accent" label="Annuleren" @click="close" />
+                                <FwButton type="submit" label="Toepassen" />
+                            </template>
+                        </FwPopover>
                     </div>
                 </template>
             </SurfaceGrid>

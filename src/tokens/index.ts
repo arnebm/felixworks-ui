@@ -417,6 +417,7 @@ export const tokens = {
     "popover": {
         "popover-arrow-height": "8px",
         "popover-arrow-width": "16px",
+        "popover-form-width": "380px",
         "popover-max-width": "420px",
         "popover-min-width": "240px"
     },
