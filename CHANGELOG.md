@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-08 | | FwPopover form layout: `title`, `description`, an `actions` slot and a `submit` event (Enter or the submit button) for the FW-870 Acties forms and confirmations; new component token `popover-form-width` (380px). `ariaLabel` is no longer needed with a `title`. | Felixworks Sync PoC `components/FwPopover`, version 1796739021-8603 | No |
+| 2026-12-08 | #60 | FwPopover form layout: `title`, `description`, an `actions` slot and a `submit` event (Enter or the submit button) for the FW-870 Acties forms and confirmations; new component token `popover-form-width` (380px). `ariaLabel` is no longer needed with a `title`. | Felixworks Sync PoC `components/FwPopover`, version 1796739021-8603 | No |
 
 ## 0.13.0 (2026-12-08)
 
