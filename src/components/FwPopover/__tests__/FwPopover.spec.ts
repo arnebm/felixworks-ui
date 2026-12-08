@@ -264,18 +264,83 @@ describe('FwPopover', () => {
         expect(panel()?.classList).toContain('bs-popover-bottom')
     })
 
-    it('flips to the other side when there is no room', async () => {
-        vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200)
-        const wrapper = popover({ placement: 'bottom-start' })
-        vi.spyOn(wrapper.find('.fw-popover-trigger').element, 'getBoundingClientRect')
-            .mockReturnValue(new DOMRect(10, window.innerHeight - 40, 80, 32))
+    describe('position (Floating UI)', () => {
+        const VIEW = { width: 1000, height: 800 }
 
-        await wrapper.setProps({ open: true })
-        await flushPromises()
+        /** jsdom has no layout: give the viewport, the trigger and the panel a size. */
+        function layout(wrapper: ReturnType<typeof popover>, trigger: DOMRect, size = { width: 240, height: 200 }) {
+            vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(VIEW.width)
+            vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(VIEW.height)
+            // The arrow is 16 by 8 (popover-arrow-width by -height); everything else has the panel's size.
+            vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+                return this.classList.contains('fw-popover-arrow') ? 16 : size.width
+            })
+            vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+                return this.classList.contains('fw-popover-arrow') ? 8 : size.height
+            })
+            vi.spyOn(wrapper.find('.fw-popover-trigger').element, 'getBoundingClientRect').mockReturnValue(trigger)
+            document.documentElement.style.setProperty('--space-2', '8px')
+            document.documentElement.style.setProperty('--popover-arrow-height', '8px')
+            document.documentElement.style.setProperty('--radius-md', '8px')
+        }
 
-        expect(panel()?.classList).toContain('fw-popover-top')
-        expect(panel()?.classList).toContain('bs-popover-top')
-        vi.restoreAllMocks()
+        afterEach(() => {
+            vi.restoreAllMocks()
+            document.documentElement.removeAttribute('style')
+        })
+
+        it('sits fixed under the trigger, space-2 away, at its start', async () => {
+            const wrapper = popover({ placement: 'bottom-start' })
+            layout(wrapper, new DOMRect(100, 100, 80, 32))
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+
+            expect(panel()?.style.left).toBe('100px')
+            expect(panel()?.style.top).toBe(`${100 + 32 + 8}px`)
+            expect(panel()?.classList).toContain('bs-popover-bottom')
+        })
+
+        it('flips to the other side when there is no room', async () => {
+            const wrapper = popover({ placement: 'bottom-start' })
+            layout(wrapper, new DOMRect(10, VIEW.height - 40, 80, 32))
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+
+            expect(panel()?.classList).toContain('fw-popover-top')
+            expect(panel()?.classList).toContain('bs-popover-top')
+            expect(panel()?.style.top).toBe(`${VIEW.height - 40 - 8 - 200}px`)
+        })
+
+        it('slides along the screen edge, space-2 from it', async () => {
+            const wrapper = popover({ placement: 'bottom-start' })
+            layout(wrapper, new DOMRect(VIEW.width - 60, 100, 50, 32))
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+
+            expect(panel()?.style.left).toBe(`${VIEW.width - 240 - 8}px`)
+        })
+
+        it('points the arrow at the middle of the trigger, the arrow height further away', async () => {
+            const wrapper = popover({ placement: 'bottom', arrow: true })
+            layout(wrapper, new DOMRect(400, 100, 80, 32), { width: 240, height: 200 })
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+
+            // Centred on the trigger's middle (440): the panel from 440 - 120 = 320, the 16px arrow at 440 - 320 - 8.
+            expect(panel()?.style.left).toBe('320px')
+            expect(panel()?.style.top).toBe(`${100 + 32 + 8 + 8}px`)
+            expect(panel()?.querySelector<HTMLElement>('.fw-popover-arrow')?.style.left).toBe('112px')
+        })
+
+        it('keeps the arrow radius-md from the corner when the panel slides', async () => {
+            const wrapper = popover({ placement: 'bottom', arrow: true })
+            layout(wrapper, new DOMRect(0, 100, 20, 32))
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+
+            expect(panel()?.style.left).toBe('8px')
+            expect(panel()?.querySelector<HTMLElement>('.fw-popover-arrow')?.style.left).toBe('8px')
+        })
     })
 
     it('forwards attributes to the root', () => {

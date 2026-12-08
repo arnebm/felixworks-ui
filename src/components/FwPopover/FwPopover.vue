@@ -39,6 +39,7 @@
         >
             <span
                 v-if="arrow"
+                ref="arrowEl"
                 class="fw-popover-arrow popover-arrow"
                 :style="arrowStyle"
                 aria-hidden="true"
@@ -104,6 +105,7 @@
 </template>
 
 <script lang="ts" setup>
+import { arrow as arrowMiddleware, autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, useId, useTemplateRef, watch } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import { isDev } from '../../utils/env'
@@ -111,7 +113,6 @@ import { isDev } from '../../utils/env'
 import type { FwPopoverItem, FwPopoverProps } from './FwPopover.types'
 
 type Side = 'bottom' | 'left' | 'right' | 'top'
-type Align = 'center' | 'end' | 'start'
 
 const props = withDefaults(defineProps<FwPopoverProps>(), {
     arrow: false,
@@ -269,14 +270,15 @@ function focusInside() {
 
 // --- Position -----------------------------------------------------------------------------------
 
+const arrowEl = useTemplateRef<HTMLElement>('arrowEl')
 const side = ref<Side>('bottom')
 const position = ref({ x: 0, y: 0 })
-const arrowOffset = ref(0)
+const arrowPosition = ref<{ x?: number, y?: number }>({})
 
 const panelStyle = computed(() => ({ left: `${position.value.x}px`, top: `${position.value.y}px` }))
 const arrowStyle = computed(() => (side.value === 'top' || side.value === 'bottom'
-    ? { left: `${arrowOffset.value}px` }
-    : { top: `${arrowOffset.value}px` }))
+    ? { left: `${arrowPosition.value.x ?? 0}px` }
+    : { top: `${arrowPosition.value.y ?? 0}px` }))
 
 /** A token in px: `0.5rem` against the root font size, `8px` as it is. 0 when it isn't set (tests). */
 function tokenPx(name: string): number {
@@ -293,78 +295,41 @@ function tokenMs(name: string): number {
     return value.endsWith('ms') ? number : number * 1000
 }
 
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max))
-const opposite: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
-
 /**
- * The panel is `position: fixed` against the trigger's rectangle, so no table, card or scroll container around the
- * trigger clips it. It takes the preferred side, flips when that side has no room and the other has more, and slides
- * along the screen edge. A transformed ancestor moves the origin of "fixed"; the panel measures that origin first.
+ * Floating UI places the panel `position: fixed` against the trigger, so no table, card or scroll container around
+ * the trigger clips it: the preferred side, flipped when that side has no room and the other has more, slid along
+ * the screen edge (`space-2` from it), the arrow at the middle of the trigger and `radius-md` away from the corners.
+ * It accounts for a transformed ancestor, which moves the origin of "fixed".
  */
 async function place() {
     const el = panel.value
     const anchor = triggerEl.value
     if (!el || !anchor || !isOpen.value) return
-
-    position.value = { x: 0, y: 0 }
-    await nextTick()
-    const origin = el.getBoundingClientRect()
-    const t = anchor.getBoundingClientRect()
-    const width = el.offsetWidth
-    const height = el.offsetHeight
-    const viewWidth = document.documentElement.clientWidth || window.innerWidth
-    const viewHeight = window.innerHeight
     const edge = tokenPx('--space-2')
-    const gap = edge + (props.arrow ? tokenPx('--popover-arrow-height') : 0)
-
-    const [preferred, align = 'center'] = props.placement.split('-') as [Side, Align?]
-    const vertical = preferred === 'top' || preferred === 'bottom'
-    const room: Record<Side, number> = { top: t.top, bottom: viewHeight - t.bottom, left: t.left, right: viewWidth - t.right }
-    const needed = (vertical ? height : width) + gap + edge
-    let chosen = preferred
-    if (room[chosen] < needed && room[opposite[chosen]] > room[chosen]) chosen = opposite[chosen]
-    side.value = chosen
-
-    let x: number
-    let y: number
-    if (vertical) {
-        y = chosen === 'bottom' ? t.bottom + gap : t.top - gap - height
-        x = align === 'start' ? t.left : align === 'end' ? t.right - width : t.left + (t.width - width) / 2
-        x = clamp(x, edge, Math.max(edge, viewWidth - edge - width))
-    }
-    else {
-        x = chosen === 'right' ? t.right + gap : t.left - gap - width
-        y = align === 'start' ? t.top : align === 'end' ? t.bottom - height : t.top + (t.height - height) / 2
-        y = clamp(y, edge, Math.max(edge, viewHeight - edge - height))
-    }
-
-    if (props.arrow) {
-        const size = tokenPx('--popover-arrow-width')
-        const inset = tokenPx('--radius-md')
-        arrowOffset.value = vertical
-            ? clamp(t.left + t.width / 2 - x - size / 2, inset, width - inset - size)
-            : clamp(t.top + t.height / 2 - y - size / 2, inset, height - inset - size)
-    }
-    position.value = { x: x - origin.left, y: y - origin.top }
+    const { x, y, placement, middlewareData } = await computePosition(anchor, el, {
+        strategy: 'fixed',
+        placement: props.placement,
+        middleware: [
+            offset(edge + (props.arrow ? tokenPx('--popover-arrow-height') : 0)),
+            flip({ crossAxis: false, padding: edge }),
+            shift({ padding: edge }),
+            ...(props.arrow && arrowEl.value ? [arrowMiddleware({ element: arrowEl.value, padding: tokenPx('--radius-md') })] : []),
+        ],
+    })
+    if (!isOpen.value) return
+    side.value = placement.split('-')[0] as Side
+    position.value = { x, y }
+    arrowPosition.value = middlewareData.arrow ?? {}
 }
 
-function follow() {
-    if (isOpen.value) void place()
-}
+let stopUpdates: (() => void) | undefined
 
-let observer: ResizeObserver | undefined
-
+// While open: the outside press, and a new place() whenever anything scrolls, resizes or moves the trigger.
 function listen(on: boolean) {
-    const method = on ? 'addEventListener' : 'removeEventListener'
-    document[method]('pointerdown', onOutsidePointerDown, true)
-    window[method]('scroll', follow, true)
-    window[method]('resize', follow)
-    observer?.disconnect()
-    observer = undefined
-    if (on && panel.value && typeof ResizeObserver !== 'undefined') {
-        observer = new ResizeObserver(follow)
-        observer.observe(panel.value)
-    }
+    stopUpdates?.()
+    stopUpdates = undefined
+    document[on ? 'addEventListener' : 'removeEventListener']('pointerdown', onOutsidePointerDown, true)
+    if (on && panel.value && triggerEl.value) stopUpdates = autoUpdate(triggerEl.value, panel.value, () => void place())
 }
 
 // --- ARIA on the trigger ------------------------------------------------------------------------
