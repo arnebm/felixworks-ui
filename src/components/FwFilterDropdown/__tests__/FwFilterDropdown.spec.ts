@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import FwFilterDropdown from '../FwFilterDropdown.vue'
 
@@ -38,8 +38,8 @@ describe('FwFilterDropdown', () => {
     it('opens a dialog named by the label on click, with the caret up and the focus inside', async () => {
         const wrapper = make()
         await wrapper.get('button').trigger('click')
-        await nextTick()
-        await nextTick()
+        // FwPopover places the panel (Floating UI, async) before it moves the focus in.
+        await flushPromises()
 
         const dialog = wrapper.get('[role="dialog"]')
         expect(dialog.attributes('aria-label')).toBe('Duur')
