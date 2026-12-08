@@ -29,10 +29,12 @@
             :class="[
                 `fw-popover-${side}`,
                 `bs-popover-${bootstrapSide[side]}`,
-                { 'fw-popover-menu': isMenu, 'fw-popover-with-arrow': arrow },
+                { 'fw-popover-menu': isMenu, 'fw-popover-form-panel': isForm, 'fw-popover-with-arrow': arrow },
             ]"
             :role="role"
-            :aria-label="isHover ? undefined : ariaLabel"
+            :aria-label="isHover || isForm ? undefined : ariaLabel"
+            :aria-labelledby="isForm ? titleId : undefined"
+            :aria-describedby="isForm && description ? descriptionId : undefined"
             :tabindex="isHover ? undefined : -1"
             :style="panelStyle"
             @keydown="onPanelKeydown"
@@ -95,6 +97,43 @@
                         </div>
                     </template>
                 </template>
+                <form
+                    v-else-if="isForm"
+                    class="fw-popover-form"
+                    novalidate
+                    @submit.prevent="emit('submit')"
+                >
+                    <div class="fw-popover-form-header">
+                        <p
+                            :id="titleId"
+                            class="fw-popover-form-title"
+                        >
+                            {{ title }}
+                        </p>
+                        <p
+                            v-if="description"
+                            :id="descriptionId"
+                            class="fw-popover-form-description"
+                        >
+                            {{ description }}
+                        </p>
+                    </div>
+                    <div
+                        v-if="$slots.default"
+                        class="fw-popover-form-fields"
+                    >
+                        <slot :close="closeAndReturn" />
+                    </div>
+                    <div
+                        v-if="$slots.actions"
+                        class="fw-popover-form-actions"
+                    >
+                        <slot
+                            name="actions"
+                            :close="closeAndReturn"
+                        />
+                    </div>
+                </form>
                 <slot
                     v-else
                     :close="closeAndReturn"
@@ -127,13 +166,20 @@ const props = withDefaults(defineProps<FwPopoverProps>(), {
 const emit = defineEmits<{
     /** A menu row was chosen: its `key`. Not emitted for disabled rows. */
     select: [key: string]
+    /** Form layout: the submit button or Enter in a field. The panel stays open: close it with `v-model:open` once saved. */
+    submit: []
 }>()
 
 defineSlots<{
     /** The element that opens the panel, usually an FwButton. It must contain a focusable element. */
     trigger?: (props: { open: boolean }) => unknown
-    /** Free content, used when there are no `items`. `close` closes the panel and gives the focus back to the trigger. */
+    /**
+     * Free content, used when there are no `items`; with `title`, the form's fields. `close` closes the panel and gives
+     * the focus back to the trigger.
+     */
     default?: (props: { close: () => void }) => unknown
+    /** Form layout: the buttons at the bottom, Annuleren first (calls `close`), then the primary action as `type="submit"`. */
+    actions?: (props: { close: () => void }) => unknown
 }>()
 
 /** Open or closed. */
@@ -144,12 +190,15 @@ const triggerEl = useTemplateRef<HTMLElement>('triggerEl')
 const panel = useTemplateRef<HTMLElement>('panel')
 
 const panelId = `fw-popover-${useId()}`
+const titleId = `${panelId}-title`
+const descriptionId = `${panelId}-description`
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const bootstrapSide: Record<Side, string> = { top: 'top', bottom: 'bottom', left: 'start', right: 'end' }
 
 const isHover = computed(() => props.trigger === 'hover')
 const isOpen = computed(() => open.value && !props.disabled)
 const isMenu = computed(() => !isHover.value && props.items.length > 0)
+const isForm = computed(() => !isHover.value && !isMenu.value && !!props.title)
 const role = computed(() => (isHover.value ? 'tooltip' : isMenu.value ? 'menu' : 'dialog'))
 
 // A heading or a separator starts a new group; groups are split by a divider.
@@ -362,6 +411,15 @@ function syncAria() {
     if (isOpen.value) el.setAttribute('aria-controls', panelId)
 }
 
+// The app closes the panel itself (v-model:open after a submit): if the focus was inside, give it back to the trigger
+// instead of losing it to the page. Checked before the panel leaves the DOM.
+watch(isOpen, (value) => {
+    if (value || !panel.value?.contains(document.activeElement)) return
+    void nextTick(() => {
+        if (document.activeElement === document.body || !document.activeElement) triggerTarget()?.focus()
+    })
+}, { flush: 'sync' })
+
 watch(isOpen, async (value) => {
     syncAria()
     if (!value) {
@@ -386,7 +444,8 @@ onMounted(() => {
     }
     if (!isDev()) return
     if (!triggerTarget()) console.warn('[FwPopover] The trigger slot needs a focusable element (a button or a link).')
-    if (!isHover.value && !props.ariaLabel) console.warn('[FwPopover] A click popover needs an aria-label: its panel has no visible title.')
+    if (!isHover.value && !props.ariaLabel && !props.title) console.warn('[FwPopover] A click popover needs an aria-label or a title: its panel has no visible name.')
+    if (props.title && (isHover.value || props.items.length)) console.warn('[FwPopover] title (the form layout) needs trigger="click" and no items.')
     if (isHover.value && props.items.length) console.warn('[FwPopover] Menu items need trigger="click"; a hover panel shows read-only content.')
 })
 
@@ -439,6 +498,13 @@ onBeforeUnmount(() => {
     &.fw-popover-menu {
         min-width: min(var(--popover-min-width), calc(100vw - var(--space-4)));
     }
+
+    // The form layout has one width, so every Acties form lines up.
+    &.fw-popover-form-panel {
+        --bs-popover-max-width: none;
+
+        width: min(var(--popover-form-width), calc(100vw - var(--space-4)));
+    }
 }
 
 .fw-popover-arrow {
@@ -459,6 +525,48 @@ onBeforeUnmount(() => {
     .fw-popover-menu & {
         padding: var(--space-2);
     }
+
+    .fw-popover-form-panel & {
+        padding: var(--space-6);
+    }
+}
+
+.fw-popover-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+}
+
+.fw-popover-form-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.fw-popover-form-title {
+    margin: 0;
+    font: var(--type-label-md);
+    color: var(--color-text-default);
+}
+
+.fw-popover-form-description {
+    margin: 0;
+    font: var(--type-body-sm);
+    color: var(--color-text-muted);
+}
+
+.fw-popover-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.fw-popover-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
 }
 
 .fw-popover-divider {
