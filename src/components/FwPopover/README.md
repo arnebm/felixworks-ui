@@ -1,10 +1,10 @@
 # FwPopover
 
-A card-coloured panel that floats next to the element that opened it: a short menu of actions, a small form (one field and a button), or read-only extra information on hover. It is not a modal: no title, no close button, no backdrop.
+A card-coloured panel that floats next to the element that opened it: a short menu of actions, a small form (a title, a few fields, then Annuleren and Toepassen), or read-only extra information on hover. It is not a modal: no close button, no backdrop, and the page behind it stays usable.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version 1796389927-1c91.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version 1796389927-1c91; the form layout from version 1796739021-8603 (FW-870).
 
-It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on hover, 128 with an arrow, 96 with rich `#content`: lists of names, rate breakdowns), the wrapper `Tooltip.vue` where it shows more than a sentence, and the Bootstrap action dropdowns (`dropdown-menu` with `dropdown-item` rows) that hold actions rather than a value to choose. A value to choose is FwSelect; one short sentence on hover is FwTooltip; anything with a title, several fields or a confirm step is FwModal.
+It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on hover, 128 with an arrow, 96 with rich `#content`: lists of names, rate breakdowns), the wrapper `Tooltip.vue` where it shows more than a sentence, and the Bootstrap action dropdowns (`dropdown-menu` with `dropdown-item` rows) that hold actions rather than a value to choose. A value to choose is FwSelect; one short sentence on hover is FwTooltip. A short form or confirmation that acts on what the trigger belongs to (the selection, a row) is the form layout below; a longer form (more than three fields), an explanation longer than a sentence, or a step that must not be dismissed by a click elsewhere is FwModal.
 
 ## Use
 
@@ -14,12 +14,31 @@ It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on
     <template #trigger><FwButton variant="secondary" icon-right="caret-up" :label="t('actions.title')" /></template>
 </FwPopover>
 
-<!-- Free content: a small form; `close` closes the panel and gives the focus back to the trigger -->
-<FwPopover v-model:open="timeOpen" :aria-label="t('actions.setStart')">
-    <template #trigger><FwButton variant="tertiary" :label="t('actions.setStart')" /></template>
+<!-- Free content: anything else; `close` closes the panel and gives the focus back to the trigger -->
+<FwPopover v-model:open="noteOpen" :aria-label="t('note.title')">
+    <template #trigger><FwButton variant="tertiary" icon-left="note-pencil" :label="t('note.title')" /></template>
     <template #default="{ close }">
-        <FwInput v-model="start" :label="t('fields.start')" surface="card" />
-        <FwButton :label="t('actions.apply')" @click="apply(); close()" />
+        <p>{{ note }}</p>
+        <FwButton size="sm" :label="t('actions.close')" @click="close" />
+    </template>
+</FwPopover>
+
+<!-- Form layout: a title, a description, fields, then Annuleren and Toepassen. Enter in a field submits. -->
+<FwPopover v-model:open="timeOpen" :title="t('actions.setStart')" :description="t('selection.count', selected.length)" placement="top-end" @submit="applyStart">
+    <template #trigger><FwButton variant="tertiary" :label="t('actions.setStart')" /></template>
+    <FwTimePicker v-model="start" :label="t('fields.start')" surface="card" … />
+    <template #actions="{ close }">
+        <FwButton variant="accent" :label="t('actions.cancel')" @click="close" />
+        <FwButton type="submit" :label="t('actions.apply')" />
+    </template>
+</FwPopover>
+
+<!-- Form layout as a confirmation: no fields -->
+<FwPopover v-model:open="illOpen" :title="t('presence.setIll')" :description="t('presence.setIllHelp', selected.length)" @submit="setIll">
+    <template #trigger><FwButton variant="tertiary" :label="t('presence.ill')" /></template>
+    <template #actions="{ close }">
+        <FwButton variant="accent" :label="t('actions.cancel')" @click="close" />
+        <FwButton type="submit" :label="t('presence.setIllConfirm')" />
     </template>
 </FwPopover>
 
@@ -37,15 +56,17 @@ It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on
 | `items` | `{ key, label, icon?, iconWeight?, description?, heading?, separator?, disabled?, danger? }[]` | Menu rows (`click` only). Leave it out and use the default slot for free content. |
 | `placement` | `bottom-start` (default) | `top`, `bottom`, `left` or `right`, with `-start`, `-end` or nothing (centred). Flips to the other side when there is no room and slides along the screen edge. FwActionBar uses `top-end`. |
 | `arrow` | boolean | An arrow on the panel edge, pointing at the middle of the trigger. Off by default: menus and forms sit flush with their button; hover information mostly has one. |
-| `ariaLabel` | string | The panel's name (translated), e.g. "Acties". Required for `click`: the panel has no visible title. Not used for `hover`. |
+| `ariaLabel` | string | The panel's name (translated), e.g. "Acties". Required for `click` without a `title`. Not used for `hover`. |
+| `title` | string | Turns on the form layout (`click` only, not with `items`): the visible title of the panel, which also names it. E.g. "Starttijd instellen". |
+| `description` | string | Form layout: one muted line under the title, e.g. who it applies to ("3 medewerkers geselecteerd") or what a confirmation changes. |
 | `closeOnSelect` | boolean, default `true` | Close after a menu row was chosen, and give the focus back to the trigger. |
 | `disabled` | boolean | Never opens; an open panel closes. The trigger stays as it is (disable the button itself if it can't be used). |
 
 Menu rows: `key` (emitted with `select`), `label`, `icon` (Phosphor, 24px) with `iconWeight`, `description` (a muted second line), `heading` (a group caption above the row: a heading starts a new group, with a divider above it except at the top), `separator` (a divider above the row without a caption), `disabled` (dimmed, still reachable with the arrow keys, does nothing) and `danger` (a destructive action: label and icon in the danger colour, a red tint on hover).
 
-Slots: `trigger` (scope `open`), the element that opens the panel, usually an FwButton; it must contain a focusable element. The default slot (scope `close`): free content in place of `items`.
+Slots: `trigger` (scope `open`), the element that opens the panel, usually an FwButton; it must contain a focusable element. The default slot (scope `close`): free content in place of `items`; with `title`, the form's fields (none for a confirmation). `actions` (scope `close`, form layout): the buttons at the bottom, Annuleren first (`accent`, calls `close`), then the one primary action as `type="submit"`.
 
-Events: `update:open`, `select` (the chosen row's `key`; never for a disabled row).
+Events: `update:open`, `select` (the chosen row's `key`; never for a disabled row), `submit` (form layout: the primary action or Enter in a field; the panel stays open, so the app closes it with `v-model:open` once the change is saved, or keeps it open to show a field error).
 
 ## Look
 
@@ -65,6 +86,9 @@ Events: `update:open`, `select` (the chosen row's `key`; never for a disabled ro
 | Divider | `border-width-1` in `color-border-default`, `space-1` above and below. |
 | Danger row | Label and icon both in `color-icon-danger` (red-500, the lighter red), at rest and on hover. Hover fill `color-bg-danger-subtle` (red-100 on Beige and Coperama, red-900 on Blue) instead of the grey. |
 | Disabled row | `opacity-disabled`, cursor `not-allowed`, no hover fill. |
+| Form layout | `popover-form-width` (380px) wide, never wider than the screen minus `space-2` each side. Padding `space-6`. Three parts, `space-4` apart: the header, the fields (`space-4` between fields), the actions. |
+| Form header | Title `type-label-md` in `color-text-default`; description `type-body-sm` in `color-text-muted`, `space-1` under the title. |
+| Form actions | Right-aligned (they wrap on a narrow screen), `space-2` apart, Annuleren (`accent`) before the primary action. |
 
 **Fields inside free content** sit on the card colour, so give them `surface="card"` (FwSelect and the fields that follow it).
 
@@ -89,7 +113,9 @@ None: FwPopover never waits for data. The trigger and the content are the app's 
 - **Opening** moves the focus into the panel: the first enabled row (menu), else the first field or button (or an `autofocus` element), else the panel.
 - **Menu:** `role="menu"` named by `ariaLabel`, rows are `menuitem` buttons outside the Tab order. Up and Down move over the rows (wrapping), Home and End go to the first and the last. Enter and Space choose. A heading's group is `role="group"` named by the heading. Disabled rows have `aria-disabled` and are still reached by the keys, so you can read why they are there.
 - **Free content:** `role="dialog"` named by `ariaLabel`; Tab moves through its fields in the normal order.
-- **Closing:** Esc (the focus goes back to the trigger; Esc stops at the panel, so a modal around it stays open), a click or tap outside, Tab out of the panel, choosing a row (`closeOnSelect`), or `close` from the default slot.
+- **Form layout:** `role="dialog"` with `aria-labelledby` on the title and `aria-describedby` on the description. The fields and the actions sit in one `<form novalidate>`, so Enter in a field submits it, as the submit button does: FwPopover stops the page reload and emits `submit`. Opening focuses the first field; a confirmation (no fields) focuses its first button, so put Annuleren first: the safe choice. A field error shows on the field itself (`error`, `errorText`) and the panel stays open.
+- **Dismissing a form** (Esc, a click outside, Tab out) is Annuleren: nothing is submitted. The field values are the app's, so reset them when the panel opens. That is why the form layout is only for a few fields; anything that would hurt to lose goes in FwModal.
+- **Closing:** Esc (the focus goes back to the trigger; Esc stops at the panel, so a modal around it stays open), a click or tap outside, Tab out of the panel, choosing a row (`closeOnSelect`), or `close` from the default or `actions` slot.
 
 **Hover** (read-only information), the [tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) pattern with richer content:
 
@@ -111,9 +137,9 @@ FwIcon (row icons). Triggers are usually FwButton (`secondary` with a caret for 
 
 ## Tokens
 
-`color-bg-card`, `color-text-default`, `color-text-muted`, `color-icon-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-card`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
+`color-bg-card`, `color-text-default`, `color-text-muted`, `color-icon-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-card`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `type-label-md`, `space-6`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
 
-New component tokens: `popover-min-width` (240px), `popover-max-width` (420px), `popover-arrow-width` (16px), `popover-arrow-height` (8px).
+New component tokens: `popover-min-width` (240px), `popover-max-width` (420px), `popover-arrow-width` (16px), `popover-arrow-height` (8px), `popover-form-width` (380px, the form layout).
 
 ## Differences from the spec
 
