@@ -70,6 +70,22 @@ describe('FwSelect', () => {
         expect(combobox(wrapper).find('.fw-select-value').text()).toBe('Uitzendbureau')
     })
 
+    it('closes on a second click on the caret, keeping focus in the field', async () => {
+        const wrapper = select()
+        const caret = wrapper.find('.fw-select-caret')
+
+        await caret.trigger('click')
+        expect(combobox(wrapper).attributes('aria-expanded')).toBe('true')
+
+        const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+        caret.element.dispatchEvent(press)
+        await caret.trigger('click')
+
+        expect(press.defaultPrevented).toBe(true)
+        expect(combobox(wrapper).attributes('aria-expanded')).toBe('false')
+        expect(document.activeElement).toBe(combobox(wrapper).element)
+    })
+
     it('has no sizer without fitOptions', () => {
         expect(select().find('.fw-select-sizer').exists()).toBe(false)
     })
