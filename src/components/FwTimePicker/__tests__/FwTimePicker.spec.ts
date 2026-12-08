@@ -303,6 +303,25 @@ describe('FwTimePicker', () => {
         expect(document.activeElement).toBe(field(wrapper).element)
     })
 
+    it('opens on a click in the field when the app hides the button with CSS', async () => {
+        const wrapper = picker()
+        ;(button(wrapper).element as HTMLElement).style.display = 'none'
+
+        await field(wrapper).trigger('click')
+        await flushPromises()
+
+        expect(panel(wrapper).exists()).toBe(true)
+    })
+
+    it('keeps a click in the field for typing while the button shows', async () => {
+        const wrapper = picker()
+
+        await field(wrapper).trigger('click')
+        await flushPromises()
+
+        expect(panel(wrapper).exists()).toBe(false)
+    })
+
     it('uses the aria-label without a label', async () => {
         const wrapper = picker({ label: '', ariaLabel: 'Eindtijd', open: true })
         await flushPromises()

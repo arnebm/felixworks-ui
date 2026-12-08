@@ -60,6 +60,20 @@ describe('FwSelect', () => {
         expect(wrapper.find('.fw-select-placeholder').exists()).toBe(false)
     })
 
+    it('reserves the width of every option with fitOptions, hidden from assistive technology', () => {
+        const wrapper = select({ modelValue: 'agency', fitOptions: true })
+        const sizer = wrapper.find('.fw-select-sizer')
+
+        expect(wrapper.find('.fw-select').classes()).toContain('fw-select-fit')
+        expect(sizer.attributes('aria-hidden')).toBe('true')
+        expect(sizer.findAll('span').map(span => span.text())).toEqual([...options.map(option => option.label), 'Selecteer'])
+        expect(combobox(wrapper).find('.fw-select-value').text()).toBe('Uitzendbureau')
+    })
+
+    it('has no sizer without fitOptions', () => {
+        expect(select().find('.fw-select-sizer').exists()).toBe(false)
+    })
+
     it('opens on click on the chosen option, and chooses with a click', async () => {
         const wrapper = select({ modelValue: 'agency' })
 

@@ -77,6 +77,12 @@ export const Large: Story = {
     args: { size: 'lg' },
 }
 
+/** As wide as the longest option, whichever is chosen: the field doesn't change width in a table row. */
+export const FitOptions: Story = {
+    args: { modelValue: 'client', fitOptions: true },
+    decorators: [() => ({ template: '<div style="display: inline-block;"><story /></div>' })],
+}
+
 // Docs and mockups: v-model:open keeps the list open.
 export const Open: Story = {
     args: { modelValue: 'client', open: true },
