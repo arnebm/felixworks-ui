@@ -60,6 +60,11 @@
       "$type": "dimension",
       "$value": "16px"
     },
+    "form-width": {
+      "$description": "FwPopover form layout (`title` set): the panel's width, from the FW-870 Acties forms. Never wider than the screen minus space-2 each side.",
+      "$type": "dimension",
+      "$value": "380px"
+    },
     "max-width": {
       "$description": "FwPopover: the widest the panel grows with its content before the text wraps (and never wider than the screen).",
       "$type": "dimension",

@@ -183,6 +183,97 @@ describe('FwPopover', () => {
         expect(document.activeElement).toBe(wrapper.find('.opener').element)
     })
 
+    describe('form layout', () => {
+        const fields = '<template #default><input class="time"></template>'
+        const actions = '<template #actions="{ close }"><button type="button" class="cancel" @click="close">Annuleren</button><button type="submit" class="apply">Toepassen</button></template>'
+
+        it('is a dialog named by its title and described by its description, with header, fields and actions', async () => {
+            const wrapper = controlled({ items: [], ariaLabel: undefined, title: 'Starttijd instellen', description: '3 medewerkers geselecteerd' }, { default: fields, actions })
+            expect(wrapper.find('.opener').attributes('aria-haspopup')).toBe('dialog')
+
+            await wrapper.find('.opener').trigger('click')
+            await flushPromises()
+
+            const el = panel()!
+            const title = el.querySelector('.fw-popover-form-title')!
+            const description = el.querySelector('.fw-popover-form-description')!
+            expect(el.getAttribute('role')).toBe('dialog')
+            expect(el.hasAttribute('aria-label')).toBe(false)
+            expect(el.getAttribute('aria-labelledby')).toBe(title.id)
+            expect(title.textContent?.trim()).toBe('Starttijd instellen')
+            expect(el.getAttribute('aria-describedby')).toBe(description.id)
+            expect(description.textContent?.trim()).toBe('3 medewerkers geselecteerd')
+            expect(el.classList).toContain('fw-popover-form-panel')
+            expect(el.querySelector('form.fw-popover-form')?.hasAttribute('novalidate')).toBe(true)
+            expect(el.querySelector('.fw-popover-form-fields .time')).not.toBeNull()
+            expect(el.querySelector('.fw-popover-form-actions .apply')).not.toBeNull()
+            expect(document.activeElement?.classList).toContain('time')
+        })
+
+        it('emits submit on the submit button and on Enter, and stays open', async () => {
+            const wrapper = controlled({ items: [], open: true, title: 'Starttijd instellen' }, { default: fields, actions })
+            await flushPromises()
+
+            document.body.querySelector<HTMLElement>('.apply')!.click()
+            await flushPromises()
+            expect(wrapper.emitted('submit')).toHaveLength(1)
+
+            // Enter in a field submits the form (implicit submission), the same event.
+            document.body.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+            await flushPromises()
+            expect(wrapper.emitted('submit')).toHaveLength(2)
+            expect(lastOpen(wrapper)).not.toBe(false)
+            expect(panel()).not.toBeNull()
+        })
+
+        it('gives the focus back to the trigger when the app closes it after a submit', async () => {
+            const wrapper = popover({ items: [], open: false, title: 'Starttijd instellen' }, { default: fields, actions })
+            await wrapper.setProps({ open: true })
+            await flushPromises()
+            expect(document.activeElement?.classList).toContain('time')
+
+            await wrapper.setProps({ open: false })
+            await flushPromises()
+
+            expect(document.activeElement).toBe(wrapper.find('.opener').element)
+        })
+
+        it('as a confirmation (no fields) focuses Annuleren, which closes it and returns the focus', async () => {
+            const wrapper = controlled({ items: [], title: 'Ziek melden', description: '3 medewerkers krijgen de status Ziek.' }, { actions })
+
+            await wrapper.find('.opener').trigger('click')
+            await flushPromises()
+
+            expect(panel()?.querySelector('.fw-popover-form-fields')).toBeNull()
+            expect(document.activeElement?.classList).toContain('cancel')
+
+            document.body.querySelector<HTMLElement>('.cancel')!.click()
+            await flushPromises()
+
+            expect(wrapper.emitted('submit')).toBeUndefined()
+            expect(lastOpen(wrapper)).toBe(false)
+            expect(document.activeElement).toBe(wrapper.find('.opener').element)
+        })
+
+        it('has no description element without a description', async () => {
+            popover({ items: [], open: true, title: 'Beoordelen' }, { default: fields, actions })
+            await flushPromises()
+
+            expect(panel()?.querySelector('.fw-popover-form-description')).toBeNull()
+            expect(panel()?.hasAttribute('aria-describedby')).toBe(false)
+        })
+
+        it('needs no aria-label, and warns when a title meets items or hover', () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+            popover({ items: [], ariaLabel: undefined, title: 'Beoordelen' })
+            expect(warn).not.toHaveBeenCalled()
+
+            popover({ title: 'Beoordelen' })
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('title (the form layout)'))
+            warn.mockRestore()
+        })
+    })
+
     describe('hover', () => {
         const hover = (props: Record<string, unknown> = {}) => controlled({ trigger: 'hover', items: [], ...props }, {
             default: 'Jan de Vries, Sanne Bakker',
