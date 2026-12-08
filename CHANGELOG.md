@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.12.0 (2026-12-08)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-07 | ds-sync | New component **FwFilterDropdown** (Forms): a filter button (FwButton `secondary` or `tertiary` with a filled caret) that opens FwPopover's panel for the filter's own content, `close` in the slot, `align` start or end, `v-model:open`, `surface`, a dot on the button while `active` with `activeLabel` read out, and a `skeleton`. A duration filter recipe (four FwInputs with units, from and to in minutes) in `src/storybook/recipes/` replaces the old design system's FwDurationFilter. Promotes the provisional token **`color-text-highlight`** (navy on Beige and Coperama, cyan on Blue) and adds the component token `filter-dropdown-dot-size`. | Felixworks design system `components/FwFilterDropdown` 1796718303-1b80 | No |
 | 2026-12-08 | — | **FwSelect, FwMultiSelect, FwDatePicker, FwPeriodSelector, FwTimePicker, FwPeriodNavigator:** the popup is placed with Floating UI (`@floating-ui/dom`, a new dependency bundled into the build) in the shared `usePopup`; FwTimePicker and FwPeriodNavigator drop their own placement and outside-press code for it, and FwPeriodNavigator's calendar now also opens above when there is no room below. It is `position: fixed` against the field, so a table, card or scroll container with `overflow: hidden` no longer clips it; it follows the field on scroll and resize, still opens above when there is no room below, and now slides along the screen edge (`space-2` from it). It stays in its place in the DOM, so `data-theme` and the card surface still apply. No API or token changes. | — (code → design) | No |
 | 2026-12-07 | ds-sync | New component **FwAddButton** (Actions): the full-width row at the end of a list that adds an item. A thin wrapper around FwButton `outline` `block`, 48px (`size-control-lg`) high, a bold 16px `icon` (default `plus`) and the label in `type-body-md` at the start, wrapping next to the icon. `label` or the default slot, `type`, `disabled`, `loading` + `loadingLabel`, `click`, and a `skeleton`. No new tokens. | Felixworks design system components/FwAddButton 1796657104-3f2a | No |
