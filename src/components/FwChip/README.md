@@ -2,7 +2,7 @@
 
 A small beige button with an icon and a short label that opens something related to a card, such as the "Inschrijflijst" chip at the top right of an event card on the Planbord (FW-870, board 0.1). On the day it needs doing it gets an accent dot, a filled icon and a counter: "Inschrijflijst 5 / 8". Rebuilt from the old design system's FwRegistrationButton, made generic.
 
-Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwChip`, version 1796746206-1dda.
+Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwChip`, version 1796747189-bf52.
 
 ## Use
 
