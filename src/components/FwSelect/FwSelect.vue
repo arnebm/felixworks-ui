@@ -38,6 +38,7 @@
                         'fw-field-control-active': open,
                         'fw-field-control-square': open && placement === 'above',
                     }"
+                    @mousedown="onFieldMousedown"
                     @click="onFieldClick"
                 >
                     <input
@@ -268,6 +269,13 @@ function clear() {
     model.value = null
     emit('change', null)
     focusControl()
+}
+
+// A press on the field around the control keeps focus in the control: otherwise the focus loss closes an open list
+// and the click that follows opens it again.
+function onFieldMousedown(event: MouseEvent) {
+    if (props.disabled) return
+    if (!(event.target as Element).closest('.fw-select-button, .fw-select-input, .fw-select-clear')) event.preventDefault()
 }
 
 // A click on the field around the control (the caret, the padding) acts like a click on the control.
