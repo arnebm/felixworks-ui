@@ -420,9 +420,11 @@ function rootElement(): HTMLElement | undefined {
     return root.value?.$el as HTMLElement | undefined
 }
 
-// Opens upward when there is no room below and more above; a press or focus outside closes it.
+// Fixed under the field (above when there is no room below and more above), slid along the screen edge; a press or focus outside closes it.
 const { onFocusout, placement } = usePopup(open, {
     anchor: () => rootElement()?.querySelector('.fw-period-selector-field'),
+    align: () => props.align,
+    gap: '--space-1',
     popup: () => panel.value,
     root: rootElement,
 })

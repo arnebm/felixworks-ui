@@ -136,6 +136,7 @@
                 <div
                     v-show="open"
                     :id="popupId"
+                    ref="popup"
                     class="fw-multi-select-popup"
                     :class="`fw-multi-select-popup-${placement}`"
                     role="dialog"
@@ -287,6 +288,7 @@ const valueText = useTemplateRef<HTMLElement>('value')
 const measureText = useTemplateRef<HTMLElement>('measure')
 const chipList = useTemplateRef<HTMLElement>('chipList')
 const dropdown = useTemplateRef<InstanceType<typeof FwDropdownList>>('dropdown')
+const popup = useTemplateRef<HTMLElement>('popup')
 const searchInput = useTemplateRef<HTMLInputElement>('search')
 const selectAll = useTemplateRef<HTMLElement>('all')
 
@@ -346,7 +348,7 @@ function rootElement(): HTMLElement | undefined {
 
 const { onFocusout, placement } = usePopup(open, {
     anchor: () => field.value,
-    popup: () => dropdown.value?.$el as HTMLElement | undefined,
+    popup: () => popup.value,
     root: rootElement,
 })
 
@@ -714,6 +716,7 @@ onBeforeUnmount(() => observer?.disconnect())
     z-index: 10;
     inset-inline: 0;
     top: 100%;
+    width: var(--fw-popup-anchor-width, auto);
 
     &.fw-multi-select-popup-above {
         top: auto;

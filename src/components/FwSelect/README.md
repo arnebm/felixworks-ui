@@ -57,7 +57,7 @@ Events: `update:modelValue`, `change` (the user chose, not when the owner sets t
 | Clear button | an `x` icon button (`size-icon-sm`, `color-icon-muted`) before the caret, 24px hit area, focus ring at offset 0. |
 | Loading | a 16px spinner in place of the caret. |
 
-**The list** is [FwDropdownList](../FwDropdownList/README.md) in `single` mode, attached under the field: the same width, the field's fill, `radius-md` on the bottom corners and `shadow-card`. It opens upward when there is no room below and more above; the field then squares off where they meet.
+**The list** is [FwDropdownList](../FwDropdownList/README.md) in `single` mode, attached under the field: the same width, the field's fill, `radius-md` on the bottom corners and `shadow-card`. It opens upward when there is no room below and more above; the field then squares off where they meet. The list is `position: fixed` against the field (Floating UI, `src/utils/popup.ts`), so a table or card with `overflow: hidden` around the field never clips it; it follows the field while anything scrolls or resizes.
 
 **Motion:** the line grows from the left and shrinks back to it (`motion-duration-md`, `motion-easing-enter` in, `motion-easing-exit` out), the fill changes in `motion-duration-fast`, the caret turns in `motion-duration-fast`. With reduced motion all of it is instant.
 

@@ -344,7 +344,7 @@ function rootElement(): HTMLElement | undefined {
     return root.value?.$el as HTMLElement | undefined
 }
 
-// Opens upward when there is no room below and more above; a press or focus outside closes it.
+// Fixed under the field (above when there is no room below and more above); a press or focus outside closes it.
 const { onFocusout, placement } = usePopup(open, {
     anchor: () => rootElement()?.querySelector('.fw-select-field'),
     popup: () => dropdown.value?.$el as HTMLElement | undefined,
@@ -416,6 +416,7 @@ onMounted(() => {
     z-index: 10;
     inset-inline: 0;
     top: 100%;
+    width: var(--fw-popup-anchor-width, auto);
 
     &.fw-dropdown-list-above {
         top: auto;
