@@ -14,7 +14,7 @@
                 class="fw-page-header-description-skeleton"
                 type="body-md"
                 :lines="2"
-                width="70ch"
+                width="100%"
             />
             <FwStatsBar
                 :stats="details"
