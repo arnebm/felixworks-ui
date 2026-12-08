@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.13.0 (2026-12-08)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-08 | ds-sync | For the hours table (FW-1632). **FwSelect**: the list is at least as wide as the field and grows to its widest option, so long options no longer scroll sideways. New prop `fitOptions`: the field is as wide as its longest option, so it keeps its width when the choice changes. A second click on the caret or the field's edge closes an open list again (the press took focus out of the field, so the list closed and the click reopened it). **FwTimePicker**: a click in the field also opens the panel when the app hides the clock button with CSS (e.g. in a narrow table cell), not only with `hideButton`. No token changes; the new prop is not breaking. | — (code → design) | No |
 
 ## 0.12.0 (2026-12-08)
