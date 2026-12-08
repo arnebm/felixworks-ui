@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | — | Add FwChip (Actions): a small grey button or link with an icon and a label that opens something of a card, such as Inschrijflijst on an event card: `attention` (filled icon and an accent dot), a counter "5 / 8" with `countLabel`, `href` and a `skeleton`. New tokens `color-bg-muted-hover` and `grey-300`. | Felixworks Sync PoC `components/FwChip`, version 1796746206-1dda | No |
 
 ## 0.14.1 (2026-12-08)
 
