@@ -33,27 +33,29 @@ Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSR
 | `done`, `total` | | A counter after the label, "5 / 8", shown when both are set. |
 | `countLabel` | | What a screen reader hears for the counter (translated): "5 van 8 ingeschreven". Without it, it hears "5 / 8". |
 | `href` | | Renders an `<a>` instead of a `<button type="button">`, for a chip that goes to another page. |
-| `skeleton` | `false` | Loading state: the chip keeps its height, padding and fill and shows one FwSkeleton line in `type-label-sm`, 7rem wide. `aria-busy="true"`; a button is `disabled` and a link loses its `href`. |
+| `skeleton` | `false` | Loading state: the chip keeps its 32px height and the width of a 7rem label, and one FwSkeleton `rect` fills it instead of the chip fill, as in FwAvatar. `aria-busy="true"`; a button is `disabled` and a link loses its `href`. |
 
 Emits the native `click`. Other attributes go to the root. No slots and no tooltip: the label says what it does. For router links, pass the resolved URL to `href`.
 
 ## Look
 
-32px high (`size-control-sm`), padding 0 `space-3`, `space-2` between the parts, `radius-md`. At rest the fill is `color-bg-field-on-card` (beige on a white card) with `type-label-sm` text in `color-text-default` and the icon in `color-icon-default`. Hover and pressed take the primary button colours: `color-bg-action-primary` with `color-text-action-primary` for text and icon (navy with white on Beige and Coperama, cyan with navy on Blue), and 1px down when pressed. The dot has a 2px ring in the chip's current fill.
+32px high (`size-control-sm`), padding 0 `space-3`, `space-2` between the parts, `radius-md`. At rest the fill is the new component token `chip-bg`: beige on the white card (Beige, Coperama), a raised `blue-700` on the `blue-850` card (Blue) with `type-label-sm` text in `color-text-default` and the icon in `color-icon-default`. Hover and pressed take the primary button colours: `color-bg-action-primary` with `color-text-action-primary` for text and icon (navy with white on Beige and Coperama, cyan with navy on Blue), and 1px down when pressed. The dot has a 2px ring in the chip's current fill.
 
-Made for cards: on the wall itself the beige fill doesn't show.
+Made for cards: on the Beige and Coperama wall itself the beige fill doesn't show.
 
 ## Accessibility
 
 - A native `<button type="button">` or `<a href>`. Its name is the label plus the counter, or the label plus `countLabel`.
-- The icon and dot are decorative (`aria-hidden`). `attention` is never shown by colour alone: the icon fills too. The orange dot is 2.0:1 on the beige fill, so it is an extra cue only.
-- Text: 14.8:1 at rest on Beige and Coperama, 16.1:1 at rest on Blue; on hover 16.1:1 (white on navy) and 10.1:1 (navy on cyan).
+- The icon and dot are decorative (`aria-hidden`). `attention` is never shown by colour alone: the icon fills too. The orange dot is 2.0:1 on the beige fill, so it is an extra cue only there (5.0:1 on Blue).
+- Text: 14.8:1 at rest on Beige and Coperama, 10.6:1 at rest on Blue (white on `blue-700`); on hover 16.1:1 (white on navy) and 10.1:1 (navy on cyan).
 - The beige fill is 1.1:1 against the white card: the label and icon say it is a control and the hover fill confirms it, as on the board.
 - Forced colours: a 1px `ButtonText` border, the dot in `Highlight`. Reduced motion: no colour transition and no 1px move.
 
 ## Tokens
 
-`color-bg-field-on-card`, `color-bg-action-primary`, `color-text-action-primary`, `color-text-default`, `color-icon-default`, `color-bg-accent`, `size-control-sm`, `space-2`, `space-3`, `radius-md`, `type-label-sm`, `motion-duration-fast`, `motion-easing-standard`. No new tokens.
+`chip-bg` (new), `color-bg-action-primary`, `color-text-action-primary`, `color-text-default`, `color-icon-default`, `color-bg-accent`, `size-control-sm`, `space-2`, `space-3`, `radius-md`, `type-label-sm`, `motion-duration-fast`, `motion-easing-standard`.
+
+New component token `chip-bg`, one value per theme: `beige-50` on Beige and Coperama, `blue-700` on Blue. No existing semantic token is beige on the light walls and lighter than the card on Blue; `color-bg-field-on-card` is `blue-900` on Blue, darker than the card, so the chip looked sunken there.
 
 ## Differences from the board
 

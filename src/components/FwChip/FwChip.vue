@@ -10,9 +10,10 @@
     >
         <FwSkeleton
             v-if="skeleton"
-            class="fw-chip-skeleton-line"
-            type="label-sm"
-            width="7rem"
+            class="fw-chip-skeleton-shape"
+            shape="rect"
+            height="100%"
+            radius="md"
         />
         <template v-else>
             <span
@@ -77,7 +78,7 @@ watchEffect(() => {
 @use '../../tokens' as *;
 
 .fw-chip {
-    --fw-chip-bg: var(--color-bg-field-on-card);
+    --fw-chip-bg: var(--chip-bg);
     --fw-chip-fg: var(--color-text-default);
     --fw-chip-icon: var(--color-icon-default);
 
@@ -150,12 +151,16 @@ watchEffect(() => {
 }
 
 // Loading: the chip keeps its size and fill; nothing to click.
+// Loading: the chip keeps its size (a 7rem label) and the skeleton fills it instead of the chip fill.
 .fw-chip-skeleton {
+    position: relative;
+    width: calc(7rem + 2 * var(--space-3));
     cursor: default;
+    background: none;
 
     &:hover,
     &:active {
-        --fw-chip-bg: var(--color-bg-field-on-card);
+        --fw-chip-bg: var(--chip-bg);
         --fw-chip-fg: var(--color-text-default);
         --fw-chip-icon: var(--color-icon-default);
 
@@ -163,7 +168,8 @@ watchEffect(() => {
     }
 }
 
-.fw-chip-skeleton-line {
-    flex: none;
+.fw-chip-skeleton-shape {
+    position: absolute;
+    inset: 0;
 }
 </style>

@@ -69,7 +69,8 @@ describe('FwChip', () => {
 
         expect(wrapper.attributes('aria-busy')).toBe('true')
         expect(wrapper.attributes('disabled')).toBeDefined()
-        expect(wrapper.findComponent(FwSkeleton).exists()).toBe(true)
+        expect(wrapper.findComponent(FwSkeleton).props('shape')).toBe('rect')
+        expect(wrapper.find('.fw-chip-label').exists()).toBe(false)
         expect(wrapper.find('.fw-chip-icon').exists()).toBe(false)
         expect(wrapper.classes()).not.toContain('fw-chip-attention')
     })
