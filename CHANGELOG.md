@@ -6,6 +6,11 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+
+## 0.14.0 (2026-12-08)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
 | 2026-12-08 | #62 | Add FwEmptyState (Feedback): what a list or table shows when it is empty: a title, a description, an optional icon and actions, `surface` `card` or `none`. No skeleton. | Felixworks Sync PoC `components/FwEmptyState`, version 1796739974-222b | No |
 | 2026-12-08 | #61 | Add FwPageHeader (Layout): the page title as a heading, an intro text and a row of details with FwStatsBar, and a skeleton. | Felixworks Sync PoC `components/FwPageHeader`, version 1796739974-222b | No |
 | 2026-12-08 | #60 | FwPopover form layout: `title`, `description`, an `actions` slot and a `submit` event (Enter or the submit button) for the FW-870 Acties forms and confirmations; new component token `popover-form-width` (380px). `ariaLabel` is no longer needed with a `title`. | Felixworks Sync PoC `components/FwPopover`, version 1796739021-8603 | No |
