@@ -47,7 +47,7 @@ Events: `update:modelValue`, `change` (the user changed the choice, not when the
 | Summary (default) | the chosen labels joined with ", " in `type-body-md`, one line. When they don't fit, `countLabel(n)`; when every enabled option is chosen and there is an `allLabel`, that. Nothing chosen: the placeholder in `color-text-muted`. |
 | Chips | `chips`: one chip per choice in the field, up to `maxChips`, then a "+n" chip. A chip is `type-body-sm`, `space-0-5` × `space-2` padding, `radius-sm`, fill `color-bg-muted`, with an `x` icon button (16px icon, 24px hit area). The field grows to two rows at most, then "+n" takes the rest. |
 
-**The list** is [FwDropdownList](../FwDropdownList/README.md) in `multiple` mode (`single` off), attached under the field as in FwSelect: the same width, fill, corners and shadow, upward when there is no room below. From the top:
+**The list** is [FwDropdownList](../FwDropdownList/README.md) in `multiple` mode (`single` off), attached under the field as in FwSelect: the same width, fill, corners and shadow, upward when there is no room below, `position: fixed` so no `overflow: hidden` around the field clips it. From the top:
 
 1. **Search row** (`searchable`): a `magnifying-glass` icon and an input in `type-body-md`, a 1px `color-border-field` line under it that turns into the 2px `color-border-field-focus` line on focus. It stays at the top while the list scrolls (FwDropdownList's `header` slot).
 2. **Select all** (`selectAllLabel`): an FwCheckbox row with a divider (`color-border-default-subtle`) under it. It also stays at the top.
