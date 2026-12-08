@@ -2,7 +2,7 @@
 
 What a list or table shows when it has nothing to show: a short title that says what is missing, a line on why or what to do, an optional icon and one or two actions that fix it. From the FW-870 boards: "Nog geen aanwezige medewerkers" on the Uitschrijflijst and "Geen uren gevonden" in Urenlijsten.
 
-Built from spec: Felixworks Sync PoC `components/FwEmptyState`, version 1796739974-222b.
+Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwEmptyState`, version 1796739974-222b.
 
 ## Use
 
