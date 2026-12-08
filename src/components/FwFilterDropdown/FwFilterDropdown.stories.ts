@@ -3,6 +3,7 @@ import { useArgs } from 'storybook/preview-api'
 import FwButton from '../FwButton/FwButton.vue'
 import FwCheckboxGroup from '../FwCheckboxGroup/FwCheckboxGroup.vue'
 import FwFilterDropdown from './FwFilterDropdown.vue'
+import DurationFilterRecipe from '../../storybook/recipes/DurationFilterRecipe.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
@@ -17,7 +18,7 @@ const durations = [
 const stage = 'display: flex; gap: 1rem; padding: 1rem 1rem 16rem'
 
 // A filter with its own content: a checkbox list and Wissen. The dot follows whether anything is chosen.
-const DurationFilter = defineComponent({
+const WeeksFilter = defineComponent({
     components: { FwButton, FwCheckboxGroup, FwFilterDropdown },
     props: {
         align: { type: String, default: 'start' },
@@ -102,9 +103,20 @@ export const Open: Story = {
 // Live: choosing an option sets the dot, Wissen clears it, Klaar closes the panel and returns the focus.
 export const Live: Story = {
     render: () => ({
-        components: { DurationFilter },
+        components: { WeeksFilter },
         setup: () => ({ stage }),
-        template: '<div :style="stage"><DurationFilter /></div>',
+        template: '<div :style="stage"><WeeksFilter /></div>',
+    }),
+}
+
+// Recipe (src/storybook/recipes/DurationFilterRecipe.vue): a duration filter in hours and minutes. Four FwInputs with a unit suffix, a summary
+// as a polite status, Wissen and Klaar. The values are applied on change (blur or Enter), as FwInput applies min and max.
+export const DurationRecipe: Story = {
+    name: 'Recipe: duration',
+    render: () => ({
+        components: { DurationFilterRecipe },
+        setup: () => ({ stage }),
+        template: '<div :style="stage"><DurationFilterRecipe start-open /></div>',
     }),
 }
 
@@ -144,17 +156,17 @@ export const Skeleton: Story = {
 export const Themes: Story = {
     parameters: { surface: false },
     render: () => ({
-        components: { DurationFilter, FwFilterDropdown, SurfaceGrid },
+        components: { WeeksFilter, FwFilterDropdown, SurfaceGrid },
         template: `
             <SurfaceGrid>
                 <template #default="{ surface }">
                     <div v-if="surface === 'page'" style="display: flex; gap: 1rem; align-items: flex-start; height: 15rem">
-                        <DurationFilter :start-value="['upTo4']" start-open />
-                        <DurationFilter variant="tertiary" :start-value="['upTo4']" />
+                        <WeeksFilter :start-value="['upTo4']" start-open />
+                        <WeeksFilter variant="tertiary" :start-value="['upTo4']" />
                     </div>
                     <div v-else style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start">
-                        <DurationFilter surface="card" :start-value="['upTo4']" />
-                        <DurationFilter surface="card" />
+                        <WeeksFilter surface="card" :start-value="['upTo4']" />
+                        <WeeksFilter surface="card" />
                         <FwFilterDropdown skeleton />
                     </div>
                 </template>

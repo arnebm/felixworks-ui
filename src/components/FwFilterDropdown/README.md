@@ -2,7 +2,7 @@
 
 A filter button that opens a panel with the filter's own content: a range, a few fields, a checkbox list with Wissen and Klaar. A filled caret on the button, and a dot on its corner while a filter is applied.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwFilterDropdown`, version 1796658660-b066, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwFilterDropdown.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwFilterDropdown`, version 1796718303-1b80, rebuilt from the [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55)'s FwFilterDropdown.
 
 ## Use
 
@@ -21,6 +21,15 @@ Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiD
 - `active`: a dot on the button's top-end corner in `color-text-highlight`, ringed in the surface colour. `activeLabel` is read out after the label.
 - `align` `end` for a filter at the end of a toolbar. `variant` `tertiary` in a dark toolbar. `surface="card"` on a card.
 - `v-model:open` shows the panel open in docs and mockups.
+
+## Recipe: duration
+
+A duration filter (the length of a shift or a break) is FwFilterDropdown with four FwInputs, not a component of its own: copy it from [`src/storybook/recipes/DurationFilterRecipe.vue`](../../storybook/recipes/DurationFilterRecipe.vue) (Storybook: "Recipe: duration").
+
+- `type="number"` fields with `suffix` "u" and "m" and `surface="card"`: hours `min` 0 `max` 24, minutes `min` 0 `max` 59, applied on change. Each field is named in full ("Van, uren"); two `role="group"` named "Van" and "Tot", a dash between them.
+- Keep `from` and `to` in minutes, `null` while empty, so the list filters on one number. `active` is `from !== null || to !== null`.
+- A summary under the fields as a polite status (`type-body-sm`, `color-text-muted`): "Vanaf 1 u 30 m", "Tot …", "Tussen … en …".
+- Wissen (FwButton `text` sm, disabled while empty) and Klaar (`close`).
 
 ## Accessibility
 
