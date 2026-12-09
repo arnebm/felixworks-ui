@@ -4,7 +4,7 @@ import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 import type { FwButtonVariant } from './FwButton.types'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-const variants: FwButtonVariant[] = ['primary', 'secondary', 'tertiary', 'dark', 'accent', 'danger', 'success', 'clear', 'text', 'outline']
+const variants: FwButtonVariant[] = ['primary', 'secondary', 'tertiary', 'dark', 'accent', 'danger', 'success', 'clear', 'text', 'outline', 'subtle']
 const title = (variant: string) => variant[0].toUpperCase() + variant.slice(1)
 
 const meta = {
@@ -103,6 +103,27 @@ export const Link: Story = {
     args: { label: 'Naar evenementen', href: '#', iconRight: 'arrow-right' },
 }
 
+// On a card: the Inschrijflijst button of an event (FW-870). The day of the event adds the indicator dot and a counter.
+export const Subtle: Story = {
+    args: { variant: 'subtle', size: 'sm', iconLeft: 'clipboard-text', label: 'Inschrijflijst' },
+    render: args => ({
+        components: { FwButton },
+        setup: () => ({ args }),
+        template: `
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;">
+                <FwButton v-bind="args" />
+                <FwButton v-bind="args" label="" indicator indicator-label="5 van 8 ingeschreven" href="#inschrijflijst">
+                    Inschrijflijst <span aria-hidden="true">5 / 8</span>
+                </FwButton>
+            </div>
+        `,
+    }),
+}
+
+export const Indicator: Story = {
+    args: { variant: 'tertiary', iconLeft: 'bell', label: 'Meldingen', indicator: true, indicatorLabel: '3 nieuwe meldingen' },
+}
+
 export const Block: Story = {
     args: { block: true },
 }
@@ -120,6 +141,8 @@ export const Themes: Story = {
                         <FwButton v-bind="args" :variant="variant" :label="title(variant)" />
                         <FwButton v-bind="args" :variant="variant" :label="title(variant)" disabled />
                     </template>
+                    <FwButton v-bind="args" variant="subtle" size="sm" icon-left="clipboard-text" label="Inschrijflijst" />
+                    <FwButton v-bind="args" variant="subtle" size="sm" icon-left="clipboard-text" label="Inschrijflijst 5 / 8" indicator indicator-label="5 van 8 ingeschreven" />
                 </div>
             </SurfaceGrid>
         `,

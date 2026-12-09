@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | #65 | FwButton: a `subtle` variant (beige on a card, a raised `blue-700` on Blue, the primary colours on hover) and an `indicator` dot on the left icon with an `indicatorLabel` for screen readers, for the Inschrijflijst button on the FW-870 event card. New tokens `button-subtle-bg` (themed) and `button-indicator-size`. Replaces FwChip (#63, not merged). | Felixworks Sync PoC `components/FwButton`, version 1796806167-64f2 | No |
 
 ## 0.14.1 (2026-12-08)
 

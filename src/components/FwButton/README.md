@@ -1,8 +1,8 @@
 # FwButton
 
-The button of Felixworks: ten variants, two sizes, a link mode, loading and toggle states. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
+The button of Felixworks: eleven variants, two sizes, a link mode, loading and toggle states, and an indicator dot. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. The `subtle` variant and the `indicator`: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwButton`, version 1796806167-64f2 (they replace FwChip, from FW-870).
 
 ## Use
 
@@ -14,6 +14,21 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 <FwButton variant="danger" :label="t('actions.delete')" />
 <FwButton variant="tertiary" :label="t('actions.filter')" :pressed="open" @click="open = !open" />
 <FwButton :label="t('actions.open')" href="/events" />
+
+<!-- on a card: the Inschrijflijst button of an event (FW-870) -->
+<FwButton variant="subtle" size="sm" icon-left="clipboard-text" :label="t('planboard.registrationList')" @click="openList(event)" />
+
+<!-- the day of the event: a dot on the icon and a counter in the label -->
+<FwButton
+    variant="subtle"
+    size="sm"
+    icon-left="clipboard-text"
+    indicator
+    :indicator-label="t('planboard.registrationCount', { done: 5, total: 8 })"
+    :href="listUrl(event)"
+>
+    {{ t('planboard.registrationList') }} <span aria-hidden="true">5 / 8</span>
+</FwButton>
 ```
 
 ## Variants
@@ -30,8 +45,15 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 | `clear` | Low emphasis, in the accent text colour (navy on beige, orange on blue) | transparent / `color-text-accent`, `color-bg-default-hover` |
 | `text` | Inline actions, and icon buttons in rows and cards; underlined | transparent / `color-text-default`, `color-bg-default-hover` |
 | `outline` | A neutral action with a frame, such as the wide "add" row | transparent / `color-text-default` with a 1px frame, `color-bg-default-hover` |
+| `subtle` | A small action on a card that opens something of it, such as Inschrijflijst on an event card. For cards: on the Beige and Coperama wall itself the beige fill doesn't show | `button-subtle-bg` (beige on the white card, a raised `blue-700` on Blue) / `color-text-default`; hover and pressed take the primary colours |
 
 On hover a button with dark text gets lighter and one with light text darker, so the text never loses contrast. Pressed keeps the hover fill and moves the button 1px down.
+
+## Indicator
+
+`indicator` puts an accent dot (`color-bg-accent`, `button-indicator-size` 8px) on the top-end corner of the left icon, and the icon switches to its `fill` weight: something on the other side needs attention today, such as the registration list on the day of the event. It needs `icon-left` (it warns in development without one). The dot has a 2px ring in the button's fill, at rest and on hover.
+
+The dot is not read out: say what it means in `indicator-label` (translated), read after the label. A counter such as "5 / 8" goes in the label (the default slot), `aria-hidden` when `indicator-label` already says it. On an icon-only button `aria-label` replaces the content, so say it there instead.
 
 ## Sizes
 
@@ -53,8 +75,8 @@ On hover a button with dark text gets lighter and one with light text darker, so
 - Every label and `aria-label` is translated and passed in; the button has no text of its own.
 - An icon-only button needs `aria-label`; without one it warns in development. Wrap it in a tooltip with the same text so sighted users see what it does.
 - Other attributes, such as `aria-describedby` or `data-*`, go to the root element.
-- Contrast, text on fill, in every theme: primary 16.1 (beige) / 10.1 (blue), secondary 10.1 / 10.6, tertiary 10.6 / 16.1, dark 17.2, accent 7.6 (Coperama 4.7), danger 4.6, success 5.8. Hover fills only raise these. `clear` is 7.6:1 on the blue wall, 14.8:1 (navy) on beige.
-- In forced-colors mode every button keeps a `ButtonText` border and a pressed toggle shows `Highlight`.
+- Contrast, text on fill, in every theme: primary 16.1 (beige) / 10.1 (blue), secondary 10.1 / 10.6, tertiary 10.6 / 16.1, dark 17.2, accent 7.6 (Coperama 4.7), danger 4.6, success 5.8. Hover fills only raise these. `clear` is 7.6:1 on the blue wall, 14.8:1 (navy) on beige. `subtle` is 14.8:1 (navy on beige) / 10.6:1 (white on `blue-700`), its hover the primary's.
+- In forced-colors mode every button keeps a `ButtonText` border, a pressed toggle shows `Highlight` and so does the indicator dot.
 
 ## Differences from the spec
 
