@@ -93,9 +93,11 @@
                             'fw-event-calendar-outside': !sameMonth(day, view),
                             'fw-event-calendar-has-events': hasEvents(day),
                             'fw-event-calendar-selected': sameDay(model, day),
+                            'fw-event-calendar-today': sameDay(todayDate, day),
                         }"
                         :aria-label="dayName(day)"
                         :aria-current="sameDay(todayDate, day) ? 'date' : undefined"
+                        :aria-disabled="!available(day) || undefined"
                         :tabindex="sameDay(tabDate, day) ? 0 : -1"
                         :data-focus="sameDay(tabDate, day)"
                         @click="choose(day)"
@@ -167,10 +169,13 @@ watch(() => props.eventDates.length > 0 && !props.eventLabel, (missing) => {
     if (isDev() && missing) console.warn('[FwEventCalendar] Give `eventLabel` with `eventDates`, so the dot is read too.')
 }, { immediate: true })
 
+/** Only days with events in the shown month can be picked: a day without events has nothing to jump to. */
+const available = (date: Date) => hasEvents(date) && sameMonth(date, view.value)
+
 function choose(date: Date) {
     focusDate.value = date
+    if (!available(date)) return
     model.value = date
-    if (!sameMonth(date, view.value)) view.value = firstOfMonth(date)
 }
 
 function step(direction: -1 | 1) {
@@ -274,10 +279,19 @@ onMounted(() => emit('month-change', view.value))
 
     @include focus-ring;
 
-    &:not(.fw-event-calendar-has-events, .fw-event-calendar-selected):hover,
-    &:not(.fw-event-calendar-has-events, .fw-event-calendar-selected):active {
+    &:not([aria-disabled], .fw-event-calendar-selected):hover,
+    &:not([aria-disabled], .fw-event-calendar-selected):active {
         background: var(--color-bg-default-hover);
     }
+
+    &[aria-disabled] {
+        cursor: default;
+    }
+}
+
+// Today: medium weight only, so it never clashes with the event dot.
+.fw-event-calendar-today {
+    font-weight: var(--font-weight-medium);
 }
 
 // Outside the month: muted, still clickable (it turns the page).
@@ -292,7 +306,7 @@ onMounted(() => emit('month-change', view.value))
 // The dot carries the contrast; the card-coloured cell is the second cue.
 .fw-event-calendar-dot {
     position: absolute;
-    top: calc(50% + var(--space-2));
+    top: calc(50% + var(--space-2-5));
     left: 50%;
     width: var(--space-1);
     height: var(--space-1);
