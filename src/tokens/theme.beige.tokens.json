@@ -264,6 +264,11 @@
         "$type": "color",
         "$value": "{white}"
       },
+      "info": {
+        "$description": "Info icons, e.g. in FwNotice. 5.7:1 on white, 5.1:1 on the wall.",
+        "$type": "color",
+        "$value": "{blue.500}"
+      },
       "muted": {
         "$description": "Decorative and muted icons. 2.3:1 on white: never the only cue.",
         "$type": "color",
@@ -273,6 +278,11 @@
         "$description": "Success icons.",
         "$type": "color",
         "$value": "{green.600}"
+      },
+      "warning": {
+        "$description": "Warning icons, e.g. in FwNotice. 4.2:1 on white, 3.8:1 on the wall.",
+        "$type": "color",
+        "$value": "{orange.700}"
       }
     },
     "text": {
