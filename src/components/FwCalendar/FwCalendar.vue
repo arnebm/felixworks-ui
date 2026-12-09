@@ -263,6 +263,7 @@
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
+import { addDays, addMonths, capitalise, dayKey, isoWeek, mondayOf, monthWeeks, sameDay, sameMonth, startOfDay, weekdayNames } from '../../utils/date'
 
 import type { FwCalendarProps, FwCalendarValue, FwDateRange } from './FwCalendar.types'
 
@@ -287,28 +288,10 @@ const emit = defineEmits<{
     commit: [value: FwCalendarValue]
 }>()
 
-// Dates, always at local midnight.
-const DAY = 86_400_000
-const startOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
-const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
-function addMonths(date: Date, months: number) {
-    const first = new Date(date.getFullYear(), date.getMonth() + months, 1)
-    const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()
-    return new Date(first.getFullYear(), first.getMonth(), Math.min(date.getDate(), last))
-}
-const mondayOf = (date: Date) => addDays(startOf(date), -((date.getDay() + 6) % 7))
-const same = (a: Date | null | undefined, b: Date) => !!a && startOf(a).getTime() === startOf(b).getTime()
-const sameMonth = (a: Date | null | undefined, b: Date) => !!a && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()
-const key = (date: Date) => `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
-const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+const startOf = startOfDay
+const same = sameDay
+const key = dayKey
 const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(props.locale, options)
-
-function isoWeek(date: Date) {
-    const thursday = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
-    thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7))
-    const yearStart = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1))
-    return Math.ceil(((thursday.getTime() - yearStart.getTime()) / DAY + 1) / 7)
-}
 
 const todayDate = computed(() => startOf(props.today ?? new Date()))
 
@@ -350,26 +333,9 @@ const title = computed(() => (showMonths.value
     ? String(view.value.getFullYear())
     : capitalise(format({ month: 'long', year: 'numeric' }).format(view.value))))
 
-const weekdays = computed(() => {
-    const short = format({ weekday: 'short' })
-    const long = format({ weekday: 'long' })
-    // 1 January 2024 is a Monday.
-    return Array.from({ length: 7 }, (_, i) => {
-        const date = new Date(2024, 0, 1 + i)
-        return { long: long.format(date), short: short.format(date).replace('.', '').slice(0, 2) }
-    })
-})
+const weekdays = computed(() => weekdayNames(props.locale))
 
-const rows = computed(() => {
-    const first = view.value
-    const start = mondayOf(first)
-    const end = new Date(first.getFullYear(), first.getMonth() + 1, 0)
-    const count = Math.ceil((Math.round((end.getTime() - start.getTime()) / DAY) + 1) / 7)
-    return Array.from({ length: count }, (_, r) => {
-        const monday = addDays(start, r * 7)
-        return { days: Array.from({ length: 7 }, (_, i) => addDays(monday, i)), monday, week: isoWeek(monday) }
-    })
-})
+const rows = computed(() => monthWeeks(view.value))
 
 const months = computed(() => {
     const short = format({ month: 'short' })
