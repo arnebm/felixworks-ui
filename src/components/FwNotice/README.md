@@ -2,7 +2,7 @@
 
 A short message that stays in place inside a page, a modal or a form: what the person should know before they act. In FW-870 it heads the correction modals: info "Deze uren zijn goedgekeurd, maar nog niet gefactureerd" and warning "Deze uren zijn al gefactureerd".
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwNotice`, version 1796814118-2c22.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwNotice`, version 1796814495-d313.
 
 For a reply to something the person just did, use FwToast; for a field's own problem, the field's `error` and `errorText`; for an empty list, FwEmptyState.
 
