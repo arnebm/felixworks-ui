@@ -1,0 +1,1 @@
+| 2026-12-09 | — | Add FwNotice (Feedback): a short message that stays in place in a page, modal or form, `info`, `warning`, `success` or `danger` by icon shape and colour, an optional title, `surface` `card`. New tokens `color-icon-info` and `color-icon-warning`. For the correction modals in FW-870. | 1796814118-2c22 | No |
