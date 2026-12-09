@@ -111,7 +111,7 @@
         "$value": "{red.500}"
       },
       "danger-subtle": {
-        "$description": "Danger badge and row background.",
+        "$description": "Danger badge and row background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it.",
         "$type": "color",
         "$value": "{red.100}"
       },
@@ -140,6 +140,11 @@
         "$type": "color",
         "$value": "{cyan.400}"
       },
+      "info-subtle": {
+        "$description": "Info badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it.",
+        "$type": "color",
+        "$value": "{sky.100}"
+      },
       "inverse": {
         "$description": "Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card.",
         "$type": "color",
@@ -160,6 +165,11 @@
         "$type": "color",
         "$value": "{beige.50}"
       },
+      "progress-subtle": {
+        "$description": "Progress badge background: something under way, between info and success. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it.",
+        "$type": "color",
+        "$value": "{jade.100}"
+      },
       "skeleton": {
         "$description": "FwSkeleton: the fill of a loading placeholder. The same on the page and on a card.",
         "$type": "color",
@@ -176,7 +186,7 @@
         "$value": "{green.300}"
       },
       "success-subtle": {
-        "$description": "Success badge background.",
+        "$description": "Success badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it.",
         "$type": "color",
         "$value": "{green.100}"
       },
@@ -186,9 +196,9 @@
         "$value": "{yellow.400}"
       },
       "warning-subtle": {
-        "$description": "Warning badge background.",
+        "$description": "Warning badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it.",
         "$type": "color",
-        "$value": "{orange.50}"
+        "$value": "{orange.100}"
       }
     },
     "border": {

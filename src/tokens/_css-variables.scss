@@ -2,7 +2,7 @@
 :root {
   --beige-50: #f7f5f1; /* Used by color-bg-page (beige, coperama), color-bg-field-on-card (beige, coperama). Replaces --beige. */
   --black: #000000; /* No core semantic token uses it yet. Planned: shadow family only (with transparency); not a semantic colour. */
-  --blue-200: #a8b9d8; /* No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour. */
+  --blue-200: #a8b9d8; /* Alt lilac: the statistics screens. No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour. */
   --blue-300: #719ece; /* No core semantic token uses it yet. Planned: component token event-border; not a semantic colour. */
   --blue-500: #056ab2; /* No core semantic token uses it yet. Planned: color-bg-action-primary-pressed (beige wall); its focus shadow goes to the shadow family. */
   --blue-600: #445d79; /* Used by color-bg-action-primary-hover (beige, coperama), color-bg-action-secondary-hover (blue), color-bg-skeleton-shine (blue). */
@@ -13,8 +13,7 @@
   --blue-950: #121c25; /* No core semantic token uses it yet. Planned: color-bg-inverse-strong (darkest fills: dark button, agency card). */
   --border-width-1: 1px; /* Default line: field underline, card and table borders, dividers. 70 uses in the app. */
   --border-width-2: 2px; /* Emphasis line: focus and selected states, the active tab, a field in error. 37 uses in the app. */
-  --cyan-50: #e2f5fa; /* No core semantic token uses it yet. Planned: color-bg-info-subtle. */
-  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan, --light-blue. */
+  --cyan-400: #4be1e1; /* Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan. */
   --cyan-600: #00abab; /* Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama). */
   --focus-ring-offset: 2px; /* Gap between an element and its focus ring, so the ring stays visible against the element's own fill. Small controls inside a field (clear, show password) use 0. */
   --focus-ring-width: 2px; /* Width of the focus ring: an outline in color-border-default-focus (navy on beige, cyan on blue). Underlined fields show a bottom line of this width instead. Replaces the app's focus glows (72 box-shadow rings in 35 values, mostly orange at 25 to 50%), which are about 1.2:1 on beige and disappear in high-contrast mode. */
@@ -22,17 +21,21 @@
   --font-weight-medium: 500; /* Buttons, labels, tabs, the chosen option. 112 uses in the app, including --font-medium (450, which renders as 500 because Basier Circle has no 450). */
   --font-weight-regular: 400; /* Body text, fields, headings. 59 uses in the app. */
   --font-weight-semibold: 600; /* Strong emphasis: amounts, totals, names. 28 uses in the app, including 700 and bold (rendered as 600: there is no bold file). */
-  --green-100: #def1e1; /* Used by color-bg-success-subtle (beige, coperama). Replaces --light-green. */
+  --green-100: #dbefdc; /* green-500 at 20% over white. Used by color-bg-success-subtle (beige, coperama). Replaces --light-green. */
   --green-300: #86ce8f; /* Used by color-bg-success, color-text-success (blue), color-icon-success (blue). Replaces --green. */
   --green-400: #79c37c; /* Used by color-bg-action-success-hover: green-500 with 25% white (7.6:1 with dark text). */
-  --green-500: #4caf50; /* No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1). */
+  --green-500: #4caf50; /* No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1). Base of green-100 and green-900. */
   --green-600: #529758; /* Used by color-icon-success (beige, coperama). Replaces --dark-green. */
   --green-700: #198754; /* Used by color-text-success (beige, coperama). */
+  --green-900: #214542; /* green-500 at 20% over blue-850 (the Blue card). Used by color-bg-success-subtle (blue). */
   --grey-150: #eaeaea; /* Used by color-bg-field-hover (beige, coperama), color-border-default-subtle (beige, coperama), color-border-field (blue), color-bg-skeleton-shine (beige, coperama). Replaces --grey-1. */
   --grey-200: #dddddd; /* Used by color-border-default (beige, coperama), color-bg-skeleton (beige, coperama). */
   --grey-250: #dde2e6; /* Used by color-bg-muted (beige, coperama). From Figma (Grey 300); not in the app. */
   --grey-400: #aeaeae; /* Used by color-border-default-strong (beige, coperama). Replaces --grey-2. */
   --grey-600: #737373; /* Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama). */
+  --jade-100: #cce2de; /* jade-700 at 20% over white. Used by color-bg-progress-subtle (beige, coperama). */
+  --jade-700: #006d5b; /* Alt green: the Felix Connect Interview statuses and the statistics screens. Base of jade-100 and jade-800. */
+  --jade-800: #0d454a; /* jade-700 at 40% over blue-850 (the Blue card); 40% because jade-700 is dark. Used by color-bg-progress-subtle (blue). */
   --motion-duration-fast: 150ms; /* Colour, background and opacity changes on hover and press. The app uses 0.15 to 0.2s for these. */
   --motion-duration-md: 300ms; /* Small movement: a line growing under a field, a dropdown or popover opening, a fade. The app's most used duration (0.3s). */
   --motion-duration-slow: 500ms; /* Larger movement: a panel sliding in, a section expanding. 0.5s in the app. */
@@ -40,12 +43,14 @@
   --motion-easing-exit: cubic-bezier(0.4, 0, 0.2, 1); /* Things that close or shrink back. */
   --motion-easing-standard: ease; /* Colour and opacity changes: the browser's default curve, which most of the app uses. */
   --opacity-disabled: 0.5; /* Disabled controls: the whole control at half strength, still readable as a control that is off. 22 uses in the app (0.3 in 11 more, from the old design system, moves here). Never the only cue: disabled controls also get the disabled attribute or aria-disabled. */
-  --orange-50: #fef0dc; /* Used by color-bg-warning-subtle. */
+  --orange-50: #fef0dc; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle. */
+  --orange-100: #ffebd4; /* orange-500 at 20% over white. Used by color-bg-warning-subtle (beige, coperama). */
   --orange-200: #ffcf98; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-selected (planning selection). */
   --orange-300: #ffbb6e; /* No core semantic token uses it yet. Planned: color-bg-accent-subtle-hover. */
   --orange-500: #fe9a28; /* Used by color-bg-accent (beige, blue), back-link-color (component). Replaces --orange. */
   --orange-600: #df7700; /* Used by color-bg-accent-hover (beige, blue). Replaces --orange-hover. */
   --orange-700: #be6500; /* Used by color-bg-accent-pressed (beige, blue). Replaces --orange-active. */
+  --orange-900: #44403a; /* orange-500 at 20% over blue-850 (the Blue card). Used by color-bg-warning-subtle (blue). */
   --radius-2xl: 32px; /* Modals. Not in the app's styles yet: it comes from the old design system's modal. */
   --radius-circle: 50%; /* Circles: avatars, indicator dots, round icon buttons. 35 uses in the app. */
   --radius-lg: 16px; /* Content cards: event, registration, hours and employee cards. 12 uses in the app (with 15px folded in). */
@@ -53,17 +58,20 @@
   --radius-pill: 9999px; /* Fully rounded ends: segmented control, period navigator, search field, round field. 13 uses in the app (100px, 1000px and 160px). */
   --radius-sm: 4px; /* Small parts: chips, tags, tooltips, the toast's left corners, checkboxes. 60 uses in the app (with 2px, 3.2px, 5px, 6px folded in). */
   --radius-xl: 24px; /* Large panels and round dropdown panels: event detail panel, dress-code bar. 19 uses in the app (with 20px folded in). */
-  --red-100: #fbdddc; /* Used by color-bg-danger-subtle (beige, coperama). */
+  --red-100: #fbdddc; /* red-500 at 20% over white. Used by color-bg-danger-subtle (beige, coperama). */
   --red-400: #f0807b; /* Used by color-bg-action-danger-hover: red-500 with 25% white, so dark text gains contrast on hover (6.2:1). */
   --red-500: #eb564f; /* Used by color-bg-danger, color-text-danger (blue), color-border-danger-strong (blue), color-icon-danger. Replaces --red. */
   --red-600: #dc3545; /* Used by color-border-danger-strong (beige, coperama). */
   --red-800: #9e2531; /* Used by color-text-danger (beige, coperama). */
-  --red-900: #382c3d; /* Used by color-bg-danger-subtle (blue). */
+  --red-900: #413342; /* red-500 at 20% over blue-850 (the Blue card). Used by color-bg-danger-subtle (blue). */
   --size-control-lg: 48px; /* Height of large fields, toasts and the add button. Also the minimum touch target on small screens. */
   --size-control-md: 40px; /* Default height of buttons, fields, segmented controls and the period navigator. */
   --size-control-sm: 32px; /* Height of small buttons, small fields and compact controls. */
   --size-icon-md: 24px; /* Default icon size. */
   --size-icon-sm: 16px; /* Icons in small buttons and fields. */
+  --sky-100: #e2f5fa; /* sky-400 at 20% over white. Used by color-bg-info-subtle (beige, coperama). */
+  --sky-400: #6fcce7; /* The app's light blue, the Felix Connect Shortlist status and the statistics screens. Base of sky-100 and sky-900. Replaces --light-blue. */
+  --sky-900: #284a61; /* sky-400 at 20% over blue-850 (the Blue card). Used by color-bg-info-subtle (blue). */
   --slate-300: #a4acb3; /* Used by color-text-muted (blue), color-icon-muted. Replaces --grey-4. */
   --slate-600: #5d7080; /* Used by color-text-muted (beige, coperama), color-text-default-disabled (blue). Replaces --grey-3, --dark-blue-secondary. */
   --space-1: 0.25rem; /* Label to field, icon to text in tight controls, Bootstrap 1. 138 uses in the app (with 5px folded in). */
@@ -84,7 +92,6 @@
   --teal-500: #159b8b; /* Used by color-bg-accent (coperama). Replaces --orange (coperama). */
   --teal-600: #117e72; /* Used by color-bg-accent-hover (coperama). */
   --teal-700: #0d6258; /* Used by color-bg-accent-pressed (coperama). */
-  --teal-900: #183e3d; /* Used by color-bg-success-subtle (blue). */
   --type-body-md: 400 1rem/1.25rem var(--font-sans); /* Body text, options, toasts. 16px on 20px. 93 font-size uses in the app (with 15.2px, 17.6px, 18px folded in). */
   --type-body-md-size: 1rem;
   --type-body-md-line-height: 1.25rem;
@@ -158,22 +165,24 @@
   --color-bg-action-tertiary-hover: var(--blue-600); /* Tertiary button, hover. */
   --color-bg-card: var(--white); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
-  --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. */
+  --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-default-hover: var(--grey-200); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--white); /* Field background on the page. */
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-info-subtle: var(--sky-100); /* Info badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
+  --color-bg-progress-subtle: var(--jade-100); /* Progress badge background: something under way, between info and success. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
   --color-bg-skeleton-shine: var(--grey-150); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
-  --color-bg-success-subtle: var(--green-100); /* Success badge background. */
+  --color-bg-success-subtle: var(--green-100); /* Success badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
-  --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-bg-warning-subtle: var(--orange-100); /* Warning badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-border-accent-selected: var(--blue-900); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
@@ -231,22 +240,24 @@
   --color-bg-action-tertiary-hover: var(--grey-150); /* Tertiary button, hover. */
   --color-bg-card: var(--blue-850); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
-  --color-bg-danger-subtle: var(--red-900); /* Danger badge and row background. */
+  --color-bg-danger-subtle: var(--red-900); /* Danger badge and row background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-default-hover: var(--blue-800); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--blue-850); /* Field background on the page. */
   --color-bg-field-hover: var(--blue-800); /* Field and option hover. */
   --color-bg-field-on-card: var(--blue-900); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-info-subtle: var(--sky-900); /* Info badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--blue-700); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-300); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--blue-900); /* Page background: the wall. */
+  --color-bg-progress-subtle: var(--jade-800); /* Progress badge background: something under way, between info and success. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-skeleton: var(--blue-700); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
   --color-bg-skeleton-shine: var(--blue-600); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
-  --color-bg-success-subtle: var(--teal-900); /* Success badge background. */
+  --color-bg-success-subtle: var(--green-900); /* Success badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
-  --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-bg-warning-subtle: var(--orange-900); /* Warning badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-border-accent-selected: var(--orange-500); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
@@ -304,22 +315,24 @@
   --color-bg-action-tertiary-hover: var(--blue-600); /* Tertiary button, hover. */
   --color-bg-card: var(--white); /* Cards, panels, popovers and modals on the page. */
   --color-bg-danger: var(--red-500); /* Error toast bar and danger fills. */
-  --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. */
+  --color-bg-danger-subtle: var(--red-100); /* Danger badge and row background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-default-hover: var(--grey-200); /* Hover fill of rows, menu items and other plain surfaces. Also the hover of transparent buttons (clear, text, outline). */
   --color-bg-field: var(--white); /* Field background on the page. */
   --color-bg-field-hover: var(--grey-150); /* Field and option hover. */
   --color-bg-field-on-card: var(--beige-50); /* Field background on a card. */
   --color-bg-info: var(--cyan-400); /* Info toast bar. */
+  --color-bg-info-subtle: var(--sky-100); /* Info badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-inverse: var(--blue-900); /* Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card. */
   --color-bg-muted: var(--grey-250); /* Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it. */
   --color-bg-muted-strong: var(--slate-600); /* Locked checkbox: checked for good, a quieter fill than color-bg-accent-selected. 4.7:1 or more on the wall and on a card. */
   --color-bg-page: var(--beige-50); /* Page background: the wall. */
+  --color-bg-progress-subtle: var(--jade-100); /* Progress badge background: something under way, between info and success. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-skeleton: var(--grey-200); /* FwSkeleton: the fill of a loading placeholder. The same on the page and on a card. */
   --color-bg-skeleton-shine: var(--grey-150); /* FwSkeleton: the band of the shimmer that sweeps over color-bg-skeleton. */
   --color-bg-success: var(--green-300); /* Success toast bar and fills. */
-  --color-bg-success-subtle: var(--green-100); /* Success badge background. */
+  --color-bg-success-subtle: var(--green-100); /* Success badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-bg-warning: var(--yellow-400); /* Warning toast bar. */
-  --color-bg-warning-subtle: var(--orange-50); /* Warning badge background. */
+  --color-bg-warning-subtle: var(--orange-100); /* Warning badge background. The tone's base at 20% over white; on Blue 20% over the card (40% for jade). Text in color-text-default on it. */
   --color-border-accent-selected: var(--blue-900); /* Border of a checked card option (checkbox or radio card), in the colour of color-bg-accent-selected. */
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
