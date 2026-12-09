@@ -187,10 +187,10 @@
   --color-icon-default: var(--blue-900); /* Icons. */
   --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
-  --color-icon-info: var(--blue-500); /* Info icons, e.g. in FwNotice. 5.7:1 on white, 5.1:1 on the wall. */
+  --color-icon-info: var(--blue-900); /* Info icons, e.g. in FwNotice. 15.9:1 on white, 14.4:1 on the wall. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
-  --color-icon-warning: var(--orange-700); /* Warning icons, e.g. in FwNotice. 4.2:1 on white, 3.8:1 on the wall. */
+  --color-icon-warning: var(--orange-500); /* Warning icons, e.g. in FwNotice. Known gap, chosen for one brand orange: 2.1:1 on white and 1.9:1 on the wall; the triangle shape and the notice's title carry the meaning, never the colour alone. */
   --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
   --color-text-action-accent: var(--blue-900); /* Text on the accent button. */
   --color-text-action-danger: var(--blue-900); /* Text on the danger button. */
@@ -261,7 +261,7 @@
   --color-icon-default: var(--white); /* Icons. */
   --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--blue-900); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
-  --color-icon-info: var(--cyan-400); /* Info icons, e.g. in FwNotice. 9.2:1 on the card, 10:1 on the wall. */
+  --color-icon-info: var(--cyan-400); /* Info icons, e.g. in FwNotice. 9.2:1 on the card, 10:1 on the wall: navy would vanish here. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-300); /* Success icons. */
   --color-icon-warning: var(--orange-500); /* Warning icons, e.g. in FwNotice. 6.9:1 on the card, 7.6:1 on the wall. */
@@ -335,10 +335,10 @@
   --color-icon-default: var(--blue-900); /* Icons. */
   --color-icon-default-on-inverse: var(--white); /* Marks that stay white on a dark or saturated fill on every wall: the knob of a toggle that is on. Known gap, chosen to match the app: white on the blue wall's orange track is 2.1:1; the track itself (7.6:1 on the wall) and the knob position carry the state. */
   --color-icon-default-selected: var(--white); /* Icon on color-bg-accent-selected and color-bg-muted-strong: the check of a checkbox, the dot of a radio. 5.1:1 or more. */
-  --color-icon-info: var(--blue-500); /* Info icons, e.g. in FwNotice. 5.7:1 on white, 5.1:1 on the wall. */
+  --color-icon-info: var(--blue-900); /* Info icons, e.g. in FwNotice. 15.9:1 on white, 14.4:1 on the wall. */
   --color-icon-muted: var(--slate-300); /* Decorative and muted icons. 2.3:1 on white: never the only cue. */
   --color-icon-success: var(--green-600); /* Success icons. */
-  --color-icon-warning: var(--orange-700); /* Warning icons, e.g. in FwNotice. 4.2:1 on white, 3.8:1 on the wall. */
+  --color-icon-warning: var(--orange-500); /* Warning icons, e.g. in FwNotice. Known gap, chosen for one brand orange: 2.1:1 on white and 1.9:1 on the wall; the triangle shape and the notice's title carry the meaning, never the colour alone. */
   --color-text-accent: var(--blue-900); /* Accent text: links and titles. Navy on beige (orange text fails there), orange on blue. */
   --color-text-action-accent: var(--blue-900); /* Text on the accent button. */
   --color-text-action-danger: var(--blue-900); /* Text on the danger button. */
