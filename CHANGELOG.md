@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-09 | — | Add FwFileUpload (Form fields): a file field in the FwInput family. Click to choose; the name and size in the field with a remove button; `multiple` lists the files under it; `accept` and `maxSize` with a `reject` event; `locale` for the size; `size`, `surface`, `error`, `disabled`, skeleton. It never uploads. For Bewijslast in FW-870. | 1796809536-457d | No |
+| 2026-12-09 | #68 | Add FwFileUpload (Form fields): a file field in the FwInput family. Click to choose; the name and size in the field with a remove button; `multiple` lists the files under it; `accept` and `maxSize` with a `reject` event; `locale` for the size; `size`, `surface`, `error`, `disabled`, skeleton. It never uploads. For Bewijslast in FW-870. | 1796809536-457d | No |
 
 ## 0.14.1 (2026-12-08)
 
