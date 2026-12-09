@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-08 | | FwInput, FwSelect, FwTimePicker READMEs: `errorText` is optional with `error` (for table rows whose message shows elsewhere); docs only. | Felixworks Sync PoC FwInput, FwSelect, FwTimePicker READMEs, version 1796738872-4e2e | No |
+| 2026-12-08 | #67 | FwInput, FwSelect, FwTimePicker READMEs: `errorText` is optional with `error` (for table rows whose message shows elsewhere); docs only. | Felixworks Sync PoC FwInput, FwSelect, FwTimePicker READMEs, version 1796738872-4e2e | No |
 
 ## 0.14.1 (2026-12-08)
 
