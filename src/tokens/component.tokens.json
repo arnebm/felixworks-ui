@@ -35,6 +35,13 @@
       "$value": "{orange.500}"
     }
   },
+  "button": {
+    "indicator-size": {
+      "$description": "FwButton indicator: the accent dot on the left icon. Component token: no icon or control size is 8px.",
+      "$type": "dimension",
+      "$value": "8px"
+    }
+  },
   "dropdown-list": {
     "max-height": {
       "$description": "FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows.",

@@ -98,6 +98,50 @@ describe('FwButton', () => {
         expect(icons[0].attributes('aria-hidden')).toBe('true')
     })
 
+    it('applies the subtle variant', () => {
+        const wrapper = mount(FwButton, { props: { label: 'Inschrijflijst', variant: 'subtle', size: 'sm' } })
+
+        expect(wrapper.classes()).toContain('fw-button-subtle')
+    })
+
+    describe('indicator', () => {
+        it('puts a hidden dot on the left icon and fills the icon', () => {
+            const wrapper = mount(FwButton, { props: { label: 'Inschrijflijst', iconLeft: 'clipboard-text', indicator: true } })
+            const icon = wrapper.find('.fw-button-icon')
+
+            expect(icon.exists()).toBe(true)
+            expect(icon.find('.fw-icon').classes()).toEqual(expect.arrayContaining(['ph-fill', 'ph-clipboard-text']))
+            expect(icon.find('.fw-button-indicator').attributes('aria-hidden')).toBe('true')
+            expect(wrapper.element.firstElementChild).toBe(icon.element)
+        })
+
+        it('reads the indicator label after the label', () => {
+            const wrapper = mount(FwButton, {
+                props: { label: 'Inschrijflijst', iconLeft: 'clipboard-text', indicator: true, indicatorLabel: '5 van 8 ingeschreven' },
+            })
+            const hidden = wrapper.findAll('.visually-hidden').map(el => el.text())
+
+            expect(hidden).toContain(', 5 van 8 ingeschreven')
+        })
+
+        it('shows no dot and no indicator label without indicator', () => {
+            const wrapper = mount(FwButton, { props: { label: 'Inschrijflijst', iconLeft: 'clipboard-text', indicatorLabel: '5 van 8 ingeschreven' } })
+
+            expect(wrapper.find('.fw-button-indicator').exists()).toBe(false)
+            expect(wrapper.find('.fw-icon').classes()).toContain('ph')
+            expect(wrapper.text()).not.toContain('5 van 8')
+        })
+
+        it('warns in development without a left icon', () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+            mount(FwButton, { props: { label: 'Inschrijflijst', indicator: true } })
+
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('`indicator` puts a dot on the left icon'))
+            warn.mockRestore()
+        })
+    })
+
     it('uses small icons in the small size', () => {
         const wrapper = mount(FwButton, { props: { label: 'Toevoegen', size: 'sm', iconLeft: 'plus' } })
 

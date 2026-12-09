@@ -48,6 +48,7 @@ export const themes = {
         "white": "#ffffff",
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
+        "button-subtle-bg": "#f7f5f1",
         "color-bg-accent": "#fe9a28",
         "color-bg-accent-hover": "#df7700",
         "color-bg-accent-pressed": "#be6500",
@@ -167,6 +168,7 @@ export const themes = {
         "white": "#ffffff",
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
+        "button-subtle-bg": "#2f4053",
         "color-bg-accent": "#fe9a28",
         "color-bg-accent-hover": "#df7700",
         "color-bg-accent-pressed": "#be6500",
@@ -286,6 +288,7 @@ export const themes = {
         "white": "#ffffff",
         "yellow-400": "#ffc107",
         "back-link-color": "#fe9a28",
+        "button-subtle-bg": "#f7f5f1",
         "color-bg-accent": "#159b8b",
         "color-bg-accent-hover": "#117e72",
         "color-bg-accent-pressed": "#0d6258",
@@ -407,6 +410,9 @@ export const tokens = {
     "avatar": {
         "avatar-size-lg": "64px",
         "avatar-size-xl": "96px"
+    },
+    "button": {
+        "button-indicator-size": "8px"
     },
     "dropdown-list": {
         "dropdown-list-max-height": "20rem"

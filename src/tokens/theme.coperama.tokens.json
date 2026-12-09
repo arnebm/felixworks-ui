@@ -380,5 +380,12 @@
         "spread": "0px"
       }
     }
+  },
+  "button": {
+    "subtle-bg": {
+      "$description": "FwButton subtle at rest, on a card: beige on the white card (beige, coperama), a raised blue-700 on the blue-850 card (blue). Hover takes the primary button colours.",
+      "$type": "color",
+      "$value": "{beige.50}"
+    }
   }
 }

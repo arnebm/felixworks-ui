@@ -1,7 +1,7 @@
 {
   "beige": {
     "50": {
-      "$description": "Used by color-bg-page (beige, coperama), color-bg-field-on-card (beige, coperama). Replaces --beige.",
+      "$description": "Used by color-bg-page (beige, coperama), color-bg-field-on-card (beige, coperama), button-subtle-bg (beige, coperama). Replaces --beige.",
       "$type": "color",
       "$value": "#f7f5f1"
     }
@@ -33,7 +33,7 @@
       "$value": "#445d79"
     },
     "700": {
-      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue), color-bg-muted (blue). Replaces --medium-blue, --dark-blue (coperama).",
+      "$description": "Used by color-bg-action-secondary (blue), color-border-default-strong (blue), color-bg-skeleton (blue), color-bg-muted (blue), button-subtle-bg (blue). Replaces --medium-blue, --dark-blue (coperama).",
       "$type": "color",
       "$value": "#2f4053"
     },

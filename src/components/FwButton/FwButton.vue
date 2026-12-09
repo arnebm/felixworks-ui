@@ -32,8 +32,22 @@
             aria-hidden="true"
         ></span>
         <slot name="icon-left">
+            <span
+                v-if="iconLeft && indicator"
+                class="fw-button-icon"
+            >
+                <FwIcon
+                    :name="iconLeft"
+                    :size="iconSize"
+                    weight="fill"
+                />
+                <span
+                    class="fw-button-indicator"
+                    aria-hidden="true"
+                ></span>
+            </span>
             <FwIcon
-                v-if="iconLeft"
+                v-else-if="iconLeft"
                 :name="iconLeft"
                 :size="iconSize"
             />
@@ -49,6 +63,10 @@
                 :size="iconSize"
             />
         </slot>
+        <span
+            v-if="indicator && indicatorLabel"
+            class="visually-hidden"
+        >, {{ indicatorLabel }}</span>
         <span
             v-if="loading && loadingLabel"
             class="visually-hidden"
@@ -71,6 +89,8 @@ const props = withDefaults(defineProps<FwButtonProps>(), {
     href: undefined,
     iconLeft: undefined,
     iconRight: undefined,
+    indicator: false,
+    indicatorLabel: '',
     label: '',
     loading: false,
     loadingLabel: '',
@@ -125,6 +145,9 @@ function onClick(event: MouseEvent) {
 onMounted(() => {
     if (isDev() && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwButton] An icon-only button needs an aria-label.')
+    }
+    if (isDev() && props.indicator && !props.iconLeft && !slots['icon-left']) {
+        console.warn('[FwButton] `indicator` puts a dot on the left icon: it needs `iconLeft`.')
     }
     if (isDev() && props.to !== undefined && !hasRouter && typeof props.to !== 'string') {
         console.warn('[FwButton] `to` needs vue-router in the app for a route object; it renders a button now.')
@@ -231,6 +254,14 @@ onMounted(() => {
         @include transparent(var(--color-text-accent));
     }
 
+    // On a card: a beige fill at rest, the primary colours on hover and pressed.
+    &.fw-button-subtle {
+        --bs-btn-bg: var(--button-subtle-bg);
+        --bs-btn-color: var(--color-text-default);
+        --bs-btn-hover-bg: var(--color-bg-action-primary);
+        --bs-btn-hover-color: var(--color-text-action-primary);
+    }
+
     &.fw-button-outline {
         @include transparent(var(--color-text-default));
 
@@ -292,6 +323,39 @@ onMounted(() => {
             color: HighlightText;
             background: Highlight;
         }
+    }
+}
+
+// Indicator: an accent dot on the left icon's top-end corner, ringed in the button's fill so it stands off the icon.
+.fw-button-icon {
+    position: relative;
+    display: inline-flex;
+}
+
+.fw-button-indicator {
+    position: absolute;
+    top: calc(var(--button-indicator-size) / -4);
+    right: calc(var(--button-indicator-size) / -3);
+    width: var(--button-indicator-size);
+    height: var(--button-indicator-size);
+    background: var(--color-bg-accent);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 var(--border-width-2) var(--bs-btn-bg);
+
+    .fw-button:hover &,
+    .fw-button:active &,
+    .fw-button.active & {
+        box-shadow: 0 0 0 var(--border-width-2) var(--bs-btn-hover-bg);
+    }
+
+    [dir='rtl'] & {
+        right: auto;
+        left: calc(var(--button-indicator-size) / -3);
+    }
+
+    @media (forced-colors: active) {
+        background: Highlight;
+        forced-color-adjust: none;
     }
 }
 

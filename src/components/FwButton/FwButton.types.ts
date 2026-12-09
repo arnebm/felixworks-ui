@@ -12,6 +12,7 @@ import type { PhosphorIconName } from '../FwIcon/phosphor-icons'
  * - `clear`: low emphasis, no fill, in the accent text colour.
  * - `text`: no fill, underlined, in the text colour: inline actions and icon buttons in rows and cards.
  * - `outline`: no fill, a 1px frame in the text colour.
+ * - `subtle`: beige on a card (a raised blue on Blue), the primary colours on hover: a small action that opens something of the card.
  */
 export type FwButtonVariant =
   | 'accent'
@@ -21,6 +22,7 @@ export type FwButtonVariant =
   | 'outline'
   | 'primary'
   | 'secondary'
+  | 'subtle'
   | 'success'
   | 'tertiary'
   | 'text'
@@ -41,6 +43,10 @@ export interface FwButtonProps {
     iconLeft?: PhosphorIconName
     /** Phosphor icon after the label. */
     iconRight?: PhosphorIconName
+    /** An accent dot on the left icon, which switches to its fill weight: something on the other side needs attention. Needs `iconLeft`. */
+    indicator?: boolean
+    /** What the dot means (translated), read after the label, e.g. "5 van 8 ingeschreven". The dot itself is not read out. */
+    indicatorLabel?: string
     /** Visible label (translated). The default slot replaces it. */
     label?: string
     /** Busy: a centred spinner replaces the content (the width stays), clicks are blocked, focus stays. */
