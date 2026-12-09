@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | — | Add FwBadge (Status & data): a small status label with `tone` (`neutral`, `info`, `progress`, `success`, `warning`, `danger`, `accent`, `plain`), `size` `md`/`sm`, an optional `icon` and a skeleton. Status fills are now tints of primitives: new primitives `jade-700` (alt green) and `sky-400` (the app's light blue) with tints `jade-100`, `jade-800`, `sky-100`, `sky-900`, plus `green-900`, `orange-100`, `orange-900`; `green-100` and `red-900` change value; `color-bg-info-subtle` promoted, `color-bg-progress-subtle` new, `color-bg-success-subtle`, `-warning-subtle` and `-danger-subtle` move to the tints (FwPopover's danger row on Blue is a shade lighter). Removes the primitives `cyan-50` (now `sky-100`) and `teal-900` (use `green-900`). | Felixworks Sync PoC `components/FwBadge`, version 1796805344-b089 | Yes: `cyan-50` and `teal-900` removed |
 
 ## 0.14.1 (2026-12-08)
 

@@ -18,7 +18,7 @@ Core semantic tokens are in `src/tokens/theme.*.tokens.json`. A role marked * is
 | `--beige` | `:root` | `#f7f5f1` | `beige-50` (`#f7f5f1`) | the beige wall: `color-bg-page`; fields on cards: `color-bg-field-on-card` | 28 |
 | `--grey-3` | `:root` | `#616f7e` | `slate-600` (`#5d7080`) | `color-text-muted` | 24 |
 | `--dark-blue-secondary` | `:root` | `#5d7080` | `slate-600` (`#5d7080`) | `color-text-muted` | 21 |
-| `--light-blue` | `:root` | `#6fcce7` | `cyan-400` (`#4be1e1`) | titles and icons on dark: `color-text-highlight` *; info: `color-bg-info` | 13 |
+| `--light-blue` | `:root` | `#6fcce7` | `sky-400` (`#6fcce7`) | titles and icons on dark: `color-text-highlight` *; info: `color-bg-info`; status badges: `color-bg-info-subtle` | 13 |
 | `--green` | `:root` | `#86ce8f` | `green-300` (`#86ce8f`) | `color-bg-success` | 12 |
 | `--medium-blue` | `:root` | `#2f4053` | `blue-700` (`#2f4053`) | secondary button (blue): `color-bg-action-secondary`; lines (blue): `color-border-default-strong` | 10 |
 | `--text` | `:root` | `#222222` | `blue-900` (`#03233a`) | `color-text-default` | 8 |
@@ -26,7 +26,7 @@ Core semantic tokens are in `src/tokens/theme.*.tokens.json`. A role marked * is
 | `--orange-active` | `:root` | `#be6500` | `orange-700` (`#be6500`) | `color-bg-accent-pressed` | 6 |
 | `--orange-hover` | `:root` | `#df7700` | `orange-600` (`#df7700`) | `color-bg-accent-hover` | 5 |
 | `--dark-green` | `:root` | `#529758` | `green-600` (`#529758`) | icons: `color-icon-success`; text: `color-text-success` | 4 |
-| `--light-green` | `:root` | `#def1e1` | `green-100` (`#def1e1`) | `color-bg-success-subtle` | 2 |
+| `--light-green` | `:root` | `#def1e1` | `green-100` (`#dbefdc`) | `color-bg-success-subtle` | 2 |
 | `--orange` | `.coperama` | `#159b8b` | `teal-500` (`#159b8b`) | `color-bg-accent` in the coperama theme | 289 |
 | `--dark-blue` | `.coperama` | `#294459` | `blue-700` (`#2f4053`) | no override: the coperama theme keeps the Felixworks navy (blue-900). To decide: does Coperama need its own navy? | 250 |
 
@@ -44,7 +44,7 @@ Hard-coded colours in SCSS, CSS, Vue and TS files, by the primitive they move to
 | `#f8f5f5` | `beige-50` (was #f8f5f5, now `#f7f5f1`) | 2 | 2 |
 | `#f6f6f6` | `beige-50` (was #f6f6f6, now `#f7f5f1`) | 2 | 2 |
 | `#000000` | `black` | 27 | 19 |
-| `#a8b9d8` | `blue-200` | 6 | 4 |
+| `#a8b9d8` | `blue-200` (alt lilac) | 6 | 4 |
 | `#719ece` | `blue-300` | 4 | 1 |
 | `#6bacea` | `blue-300` (was #6bacea, now `#719ece`) | 2 | 2 |
 | `#61a8ea` | `blue-300` (was #61a8ea, now `#719ece`) | 1 | 1 |
@@ -93,17 +93,17 @@ Hard-coded colours in SCSS, CSS, Vue and TS files, by the primitive they move to
 | `#121c25` | `blue-950` | 3 | 2 |
 | `#061320` | `blue-950` (was #061320, now `#121c25`) | 2 | 1 |
 | `#00ffff` | `cyan-400` (was #00ffff, now `#4be1e1`) | 10 | 2 |
-| `#6fcce7` | `cyan-400` (was #6fcce7, now `#4be1e1`) | 4 | 3 |
+| `#6fcce7` | `sky-400` | 4 | 3 |
 | `#4be1e1` | `cyan-400` | 1 | 1 |
 | `#7cd0e8` | `cyan-400` (was #7cd0e8, now `#4be1e1`) | 1 | 1 |
 | `#93d7ea` | `cyan-400` (was #93d7ea, now `#4be1e1`) | 1 | 1 |
-| `#e2f5fa` | `cyan-50` | 4 | 2 |
+| `#e2f5fa` | `sky-100` | 4 | 2 |
 | `#00abab` | `cyan-600` | 10 | 2 |
-| `#dbefdc` | `green-100` (was #dbefdc, now `#def1e1`) | 3 | 2 |
-| `#cce2de` | `green-100` (was #cce2de, now `#def1e1`) | 2 | 1 |
-| `#def1e1` | `green-100` | 1 | 1 |
-| `#e5f4e6` | `green-100` (was #e5f4e6, now `#def1e1`) | 1 | 1 |
-| `#c4f5c8` | `green-100` (was #c4f5c8, now `#def1e1`) | 1 | 1 |
+| `#dbefdc` | `green-100` | 3 | 2 |
+| `#cce2de` | `jade-100` | 2 | 1 |
+| `#def1e1` | `green-100` (was #def1e1, now `#dbefdc`) | 1 | 1 |
+| `#e5f4e6` | `green-100` (was #e5f4e6, now `#dbefdc`) | 1 | 1 |
+| `#c4f5c8` | `green-100` (was #c4f5c8, now `#dbefdc`) | 1 | 1 |
 | `#86ce8f` | `green-300` | 3 | 2 |
 | `#76d275` | `green-300` (was #76d275, now `#86ce8f`) | 2 | 2 |
 | `#a3d9b1` | `green-300` (was #a3d9b1, now `#86ce8f`) | 2 | 2 |
@@ -165,7 +165,7 @@ Hard-coded colours in SCSS, CSS, Vue and TS files, by the primitive they move to
 | `#dc3545` | `red-600` | 6 | 1 |
 | `#e53935` | `red-600` (was #e53935, now `#dc3545`) | 2 | 1 |
 | `#9e2531` | `red-800` | 2 | 1 |
-| `#382c3d` | `red-900` | 2 | 2 |
+| `#382c3d` | `red-900` (was #382c3d, now `#413342`) | 2 | 2 |
 | `#a4acb3` | `slate-300` | 4 | 4 |
 | `#aaaeb7` | `slate-300` (was #aaaeb7, now `#a4acb3`) | 3 | 3 |
 | `#6c757d` | `slate-600` (was #6c757d, now `#5d7080`) | 3 | 3 |
@@ -174,8 +174,8 @@ Hard-coded colours in SCSS, CSS, Vue and TS files, by the primitive they move to
 | `#5e6e7c` | `slate-600` (was #5e6e7c, now `#5d7080`) | 1 | 1 |
 | `#159b8b` | `teal-500` | 5 | 1 |
 | `#117e72` | `teal-600` | 3 | 1 |
-| `#006d5b` | `teal-700` (was #006d5b, now `#0d6258`) | 7 | 4 |
+| `#006d5b` | `jade-700` | 7 | 4 |
 | `#0d6258` | `teal-700` | 1 | 1 |
-| `#183e3d` | `teal-900` | 2 | 2 |
+| `#183e3d` | `green-900` (was #183e3d, now `#214542`) | 2 | 2 |
 | `#ffffff` | `white` | 301 | 87 |
 | `#fafafa` | `white` (was #fafafa, now `#ffffff`) | 2 | 2 |
