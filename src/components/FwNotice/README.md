@@ -18,7 +18,8 @@ For a reply to something the person just did, use FwToast; for a field's own pro
 - `title`: an optional bold first line that names the situation. The text goes in the default slot and may hold a link.
 - `surface`: `page` (default) is a card-coloured box on the page or in a modal; `card` a page-coloured box on a card or panel.
 - `role="note"`: read in place, not announced. A message that must be heard when it appears is a toast.
-- New tokens: `color-icon-info` and `color-icon-warning`, 3:1 or more on the box in every theme.
+- New tokens: `color-icon-info` (navy `blue.900`; `cyan.400` on the Blue wall) and `color-icon-warning` (`orange.500` in every theme).
+- Known gap: the warning icon is 2.1:1 on white in Beige and Coperama, under the 3:1 for icons, chosen to keep one brand orange. The triangle shape and the title carry the meaning, so colour is never the only cue.
 
 ## Skeleton
 

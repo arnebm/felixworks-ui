@@ -264,7 +264,7 @@
         "$value": "{blue.900}"
       },
       "info": {
-        "$description": "Info icons, e.g. in FwNotice. 9.2:1 on the card, 10:1 on the wall.",
+        "$description": "Info icons, e.g. in FwNotice. 9.2:1 on the card, 10:1 on the wall: navy would vanish here.",
         "$type": "color",
         "$value": "{cyan.400}"
       },
