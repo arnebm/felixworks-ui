@@ -13,7 +13,7 @@
   },
   "blue": {
     "200": {
-      "$description": "No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour.",
+      "$description": "Alt lilac: the statistics screens. No core semantic token uses it yet. Planned: component tokens chart-series and status-badge-bg; not a semantic colour.",
       "$type": "color",
       "$value": "#a8b9d8"
     },
@@ -72,14 +72,9 @@
   },
   "cyan": {
     "400": {
-      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan, --light-blue.",
+      "$description": "Used by color-bg-action-primary (blue), color-bg-action-secondary (beige, coperama), color-bg-info, color-border-default-focus (blue), color-border-field-focus (blue), color-text-highlight (blue). Replaces --cyan.",
       "$type": "color",
       "$value": "#4be1e1"
-    },
-    "50": {
-      "$description": "No core semantic token uses it yet. Planned: color-bg-info-subtle.",
-      "$type": "color",
-      "$value": "#e2f5fa"
     },
     "600": {
       "$description": "Used by color-bg-action-primary-hover (blue), color-bg-action-secondary-hover (beige, coperama).",
@@ -149,9 +144,9 @@
   },
   "green": {
     "100": {
-      "$description": "Used by color-bg-success-subtle (beige, coperama). Replaces --light-green.",
+      "$description": "green-500 at 20% over white. Used by color-bg-success-subtle (beige, coperama). Replaces --light-green.",
       "$type": "color",
-      "$value": "#def1e1"
+      "$value": "#dbefdc"
     },
     "300": {
       "$description": "Used by color-bg-success, color-text-success (blue), color-icon-success (blue). Replaces --green.",
@@ -164,7 +159,7 @@
       "$value": "#79c37c"
     },
     "500": {
-      "$description": "No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1).",
+      "$description": "No core semantic token uses it yet. Planned: color-bg-action-success (dark text on it, 5.8:1). Base of green-100 and green-900.",
       "$type": "color",
       "$value": "#4caf50"
     },
@@ -177,6 +172,11 @@
       "$description": "Used by color-text-success (beige, coperama).",
       "$type": "color",
       "$value": "#198754"
+    },
+    "900": {
+      "$description": "green-500 at 20% over blue-850 (the Blue card). Used by color-bg-success-subtle (blue).",
+      "$type": "color",
+      "$value": "#214542"
     }
   },
   "grey": {
@@ -204,6 +204,23 @@
       "$description": "Used by color-text-default-disabled (beige, coperama), color-border-field (beige, coperama).",
       "$type": "color",
       "$value": "#737373"
+    }
+  },
+  "jade": {
+    "100": {
+      "$description": "jade-700 at 20% over white. Used by color-bg-progress-subtle (beige, coperama).",
+      "$type": "color",
+      "$value": "#cce2de"
+    },
+    "700": {
+      "$description": "Alt green: the Felix Connect Interview statuses and the statistics screens. Base of jade-100 and jade-800.",
+      "$type": "color",
+      "$value": "#006d5b"
+    },
+    "800": {
+      "$description": "jade-700 at 40% over blue-850 (the Blue card); 40% because jade-700 is dark. Used by color-bg-progress-subtle (blue).",
+      "$type": "color",
+      "$value": "#0d454a"
     }
   },
   "motion": {
@@ -251,9 +268,14 @@
       "$value": "#ffbb6e"
     },
     "50": {
-      "$description": "Used by color-bg-warning-subtle.",
+      "$description": "No core semantic token uses it yet. Planned: color-bg-accent-subtle.",
       "$type": "color",
       "$value": "#fef0dc"
+    },
+    "100": {
+      "$description": "orange-500 at 20% over white. Used by color-bg-warning-subtle (beige, coperama).",
+      "$type": "color",
+      "$value": "#ffebd4"
     },
     "500": {
       "$description": "Used by color-bg-accent (beige, blue), back-link-color (component). Replaces --orange.",
@@ -269,6 +291,11 @@
       "$description": "Used by color-bg-accent-pressed (beige, blue). Replaces --orange-active.",
       "$type": "color",
       "$value": "#be6500"
+    },
+    "900": {
+      "$description": "orange-500 at 20% over blue-850 (the Blue card). Used by color-bg-warning-subtle (blue).",
+      "$type": "color",
+      "$value": "#44403a"
     }
   },
   "radius": {
@@ -310,7 +337,7 @@
   },
   "red": {
     "100": {
-      "$description": "Used by color-bg-danger-subtle (beige, coperama).",
+      "$description": "red-500 at 20% over white. Used by color-bg-danger-subtle (beige, coperama).",
       "$type": "color",
       "$value": "#fbdddc"
     },
@@ -335,9 +362,9 @@
       "$value": "#9e2531"
     },
     "900": {
-      "$description": "Used by color-bg-danger-subtle (blue).",
+      "$description": "red-500 at 20% over blue-850 (the Blue card). Used by color-bg-danger-subtle (blue).",
       "$type": "color",
-      "$value": "#382c3d"
+      "$value": "#413342"
     }
   },
   "size": {
@@ -365,6 +392,23 @@
       "$description": "Icons in small buttons and fields.",
       "$type": "dimension",
       "$value": "16px"
+    }
+  },
+  "sky": {
+    "100": {
+      "$description": "sky-400 at 20% over white. Used by color-bg-info-subtle (beige, coperama).",
+      "$type": "color",
+      "$value": "#e2f5fa"
+    },
+    "400": {
+      "$description": "The app's light blue, the Felix Connect Shortlist status and the statistics screens. Base of sky-100 and sky-900. Replaces --light-blue.",
+      "$type": "color",
+      "$value": "#6fcce7"
+    },
+    "900": {
+      "$description": "sky-400 at 20% over blue-850 (the Blue card). Used by color-bg-info-subtle (blue).",
+      "$type": "color",
+      "$value": "#284a61"
     }
   },
   "slate": {
@@ -471,11 +515,6 @@
       "$description": "Used by color-bg-accent-pressed (coperama).",
       "$type": "color",
       "$value": "#0d6258"
-    },
-    "900": {
-      "$description": "Used by color-bg-success-subtle (blue).",
-      "$type": "color",
-      "$value": "#183e3d"
     }
   },
   "type": {
