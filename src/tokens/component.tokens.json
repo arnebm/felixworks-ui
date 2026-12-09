@@ -35,6 +35,13 @@
       "$value": "{orange.500}"
     }
   },
+  "button": {
+    "indicator-size": {
+      "$description": "FwButton indicator: the accent dot on the left icon. Component token: no icon or control size is 8px.",
+      "$type": "dimension",
+      "$value": "8px"
+    }
+  },
   "rating": {
     "color-neutral": {
       "$description": "FwRating: the chosen neutral face, orange on every wall, like the app. 1.9:1 on beige and 2.1:1 on white, below the 3:1 for icons; kept on request: the face's shape tells the three faces apart.",
