@@ -70,9 +70,9 @@ export const Themes: Story = {
         setup: () => ({ args }),
         template: `
             <SurfaceGrid>
-                <div style="display: flex; gap: var(--space-6); flex-wrap: wrap">
-                    <div style="width: 350px"><FwEventCalendar v-bind="args" /></div>
-                    <div style="width: 350px"><FwEventCalendar v-bind="args" skeleton /></div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-6)">
+                    <FwEventCalendar v-bind="args" />
+                    <FwEventCalendar v-bind="args" skeleton />
                 </div>
             </SurfaceGrid>
         `,
