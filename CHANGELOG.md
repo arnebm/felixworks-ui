@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-09 | — | FwAccordion: `size="sm"` for a group inside a section (a status group in an Urenlijsten day) and the `after` and `actions` slots in the heading row, outside the button. | 1796813464-48ad | No |
+| 2026-12-09 | #69 | FwAccordion: `size="sm"` for a group inside a section (a status group in an Urenlijsten day) and the `after` and `actions` slots in the heading row, outside the button. | 1796813464-48ad | No |
 
 ## 0.14.1 (2026-12-08)
 
