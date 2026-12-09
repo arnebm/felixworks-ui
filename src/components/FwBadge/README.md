@@ -28,7 +28,7 @@ Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSR
 | `size` | `'md'` | `md` 24px (`type-body-sm`), `sm` 20px (`type-caption`) for dense tables and lists. |
 | `skeleton` | `false` | Loading state (see below). |
 
-Not interactive: a `<span>`. Other attributes go to the root. For a badge you click, use FwChip.
+Not interactive: a `<span>`. Other attributes go to the root. For a badge you click, use FwButton `subtle`.
 
 Felix Connect statuses: Voorgesteld `neutral`, Shortlist `info`, Uitgenodigd and Interview `progress`, Aangenomen `success`, Teruggetrokken `warning`, Afgewezen `danger`.
 
