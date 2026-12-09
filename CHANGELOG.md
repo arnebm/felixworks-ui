@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-09 | — | Add FwEventCalendar (Navigation): the Planbord's month overview on the wall. Days with events get a card-coloured cell and a dot, read with `eventLabel`; `v-model` is the day the page shows; `month-change` on mount and when the month changes, to load `eventDates`; the WAI-ARIA grid keys; a skeleton. FwCalendar's date logic moves to `src/utils/date.ts`, shared by both; FwCalendar is unchanged. | 1796806991-db71 | No |
+| 2026-12-09 | — | Add FwEventCalendar (Navigation): the Planbord's month overview on the wall. Days with events get a card-coloured cell and a dot, read with `eventLabel`, and only they can be picked (as the app's Planning calendar); today in medium weight; `v-model` is the day the page shows; `month-change` on mount and when the month changes, to load `eventDates`; the WAI-ARIA grid keys; a skeleton. FwCalendar's date logic moves to `src/utils/date.ts`, shared by both; FwCalendar is unchanged. | 1796807423-4713 | No |
 
 ## 0.14.1 (2026-12-08)
 

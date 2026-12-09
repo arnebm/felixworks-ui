@@ -50,19 +50,28 @@ describe('FwEventCalendar', () => {
         const selected = day(wrapper, 'vrijdag 30 oktober 2026')
         expect(selected.classes()).toContain('fw-event-calendar-selected')
         expect(selected.element.parentElement?.getAttribute('aria-selected')).toBe('true')
-        expect(day(wrapper, 'woensdag 28 oktober 2026').attributes('aria-current')).toBe('date')
+        const today = day(wrapper, 'woensdag 28 oktober 2026')
+        expect(today.attributes('aria-current')).toBe('date')
+        expect(today.classes()).toContain('fw-event-calendar-today')
     })
 
-    it('updates v-model on a click', async () => {
-        const wrapper = make()
+    it('updates v-model when a day with events is clicked', async () => {
+        const wrapper = make({ eventDates: [new Date(2026, 9, 22)], eventLabel: 'evenementen' })
         await day(wrapper, 'donderdag 22 oktober 2026').trigger('click')
         expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([new Date(2026, 9, 22)])
     })
 
-    it('turns the page when a day of another month is clicked', async () => {
-        const wrapper = make()
-        await day(wrapper, 'zondag 1 november 2026').trigger('click')
-        expect(wrapper.find('.fw-event-calendar-title').text()).toBe('November 2026')
+    it('does not pick days without events or days outside the month', async () => {
+        const wrapper = make({ eventDates: [new Date(2026, 10, 1)], eventLabel: 'evenementen' })
+        const empty = day(wrapper, 'vrijdag 23 oktober 2026')
+        const outside = day(wrapper, 'zondag 1 november 2026')
+        expect(empty.attributes('aria-disabled')).toBe('true')
+        expect(outside.attributes('aria-disabled')).toBe('true')
+        expect(outside.find('.fw-event-calendar-dot').exists()).toBe(true)
+        await empty.trigger('click')
+        await outside.trigger('click')
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+        expect(wrapper.find('.fw-event-calendar-title').text()).toBe('Oktober 2026')
     })
 
     it('emits month-change on mount and when the arrows turn the page', async () => {
@@ -96,6 +105,7 @@ describe('FwEventCalendar', () => {
         expect(stops()[0].attributes('aria-label')).toBe('maandag 2 november 2026')
         await stops()[0].trigger('keydown', { key: 'PageUp' })
         expect(stops()[0].attributes('aria-label')).toBe('vrijdag 2 oktober 2026')
+        expect(stops()[0].attributes('aria-disabled')).toBe('true')
     })
 
     it('names the arrows and the grid', () => {
