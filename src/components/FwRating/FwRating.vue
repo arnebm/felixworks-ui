@@ -288,7 +288,7 @@ onMounted(() => {
 
     // The fill of a selected radio: navy on beige and coperama, orange on blue. Orange is 1.9:1 on beige.
     &.fw-rating-neutral.fw-rating-on {
-        --fw-rating-color: var(--color-bg-accent-selected);
+        --fw-rating-color: var(--rating-color-neutral);
     }
 
     &.fw-rating-happy.fw-rating-on {

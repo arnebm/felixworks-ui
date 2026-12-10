@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | #PR | FwRating: the chosen neutral face is orange on every wall, with the new component token `rating-color-neutral` (`{orange.500}`) in place of `color-bg-accent-selected`; below 3:1 on Beige and Coperama by design. `md` faces are now the size for tables too (docs only). | Felixworks Sync PoC `components/FwRating`, version 1796895526-582c | No |
 | 2026-12-10 | #71 | FwButton: icon toggle. An icon-only button with `pressed` has no pressed fill and shows its icon in the fill weight while pressed; new prop `pressedTone` (`danger`) colours the pressed icon `color-icon-danger` (the red favourite heart). Labelled toggles are unchanged. | Felixworks Sync PoC `components/FwButton`, version 1796895526-582c | No |
 
 ## 0.14.1 (2026-12-08)

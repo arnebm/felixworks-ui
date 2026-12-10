@@ -35,6 +35,13 @@
       "$value": "{orange.500}"
     }
   },
+  "rating": {
+    "color-neutral": {
+      "$description": "FwRating: the chosen neutral face, orange on every wall, like the app. 1.9:1 on beige and 2.1:1 on white, below the 3:1 for icons; kept on request: the face's shape tells the three faces apart.",
+      "$type": "color",
+      "$value": "{orange.500}"
+    }
+  },
   "dropdown-list": {
     "max-height": {
       "$description": "FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows.",

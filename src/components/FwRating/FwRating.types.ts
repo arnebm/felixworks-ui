@@ -4,7 +4,7 @@ export type FwRatingValue = 'happy' | 'neutral' | 'sad'
 /** 2: sad and happy, for yes-or-no questions ("Op tijd"). 3: sad, neutral and happy. */
 export type FwRatingCount = 2 | 3
 
-/** sm: 16px faces in a 24px target (tables). md: 24px faces (forms, modals). */
+/** md: 24px faces (forms, modals, tables). sm: 16px faces in a 24px target, only where a row has no room. */
 export type FwRatingSize = 'md' | 'sm'
 
 /** The name of each face (translated). `neutral` is needed with `count` 3. */
