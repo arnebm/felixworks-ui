@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | #70 | Add FwNotice (Feedback): a short message that stays in place in a page, modal or form, `info`, `warning`, `success` or `danger` by icon shape and colour, an optional title, `surface` `card`. New tokens `color-icon-info` and `color-icon-warning`. For the correction modals in FW-870. | 1796814495-d313 | No |
 
 ## 0.15.0 (2026-12-10)
 

@@ -263,6 +263,11 @@
         "$type": "color",
         "$value": "{white}"
       },
+      "info": {
+        "$description": "Info icons, e.g. in FwNotice. 15.9:1 on white, 14.4:1 on the wall.",
+        "$type": "color",
+        "$value": "{blue.900}"
+      },
       "muted": {
         "$description": "Decorative and muted icons. 2.3:1 on white: never the only cue.",
         "$type": "color",
@@ -272,6 +277,11 @@
         "$description": "Success icons.",
         "$type": "color",
         "$value": "{green.600}"
+      },
+      "warning": {
+        "$description": "Warning icons, e.g. in FwNotice. Known gap, chosen for one brand orange: 2.1:1 on white and 1.9:1 on the wall; the triangle shape and the notice's title carry the meaning, never the colour alone.",
+        "$type": "color",
+        "$value": "{orange.500}"
       }
     },
     "text": {
