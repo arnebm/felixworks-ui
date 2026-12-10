@@ -206,8 +206,8 @@
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
-  --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
-  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
+  --shadow-card: 0 16px 16px #0000000d; /* Raised cards and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips, small floating bubbles and popovers (FwPopover). Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
 }
 [data-theme="blue"] {
   --color-bg-accent: var(--orange-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -278,8 +278,8 @@
   --color-text-highlight: var(--cyan-400); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-300); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-300); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
-  --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
-  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
+  --shadow-card: 0 16px 16px #0000000d; /* Raised cards and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips, small floating bubbles and popovers (FwPopover). Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
 }
 [data-theme="coperama"] {
   --color-bg-accent: var(--teal-500); /* Accent fills: accent button, avatar placeholder, menu cap, event card bar. 1.9:1 on beige, so never the only cue there: checked controls on beige use color-bg-default-selected. */
@@ -350,6 +350,6 @@
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
   --color-text-muted: var(--slate-600); /* Secondary and muted text: column heads, descriptions, times. */
   --color-text-success: var(--green-700); /* Success text. Known gap: 4.2:1 on beige (4.5:1 on white); use it on cards, or bold 19px+ on the page. */
-  --shadow-card: 0 16px 16px #0000000d; /* Raised cards, popovers and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
-  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips and small floating bubbles. Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
+  --shadow-card: 0 16px 16px #0000000d; /* Raised cards and dropdown panels (Figma effect style Shadow Card). Depth is flat: this and shadow-tooltip are the only shadows. The same on every wall, as in the old design system; a theme can get its own value later. The app has 10 elevation shadows in 9 values; they all move here or to shadow-tooltip. */
+  --shadow-tooltip: 2px 4px 4px #00000026; /* Under tooltips, small floating bubbles and popovers (FwPopover). Also the navbar and sticky bars (the app's 0 1px 6px shadows). The same on every wall. */
 }
