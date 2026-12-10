@@ -2,7 +2,7 @@
 
 The bar that floats up at the bottom of the screen once rows in a list are selected: how many are selected, a button to clear the selection, and the actions for the selection, with at most one primary action (Figma: FW-870 handoff, selection bar).
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwActionBar`, version 1796383882-72a4.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwActionBar`, version 1796383882-72a4; `shadow-floating` from version 1796906588-a34c.
 
 It replaces nothing one to one: today the app has no selection bar. Bulk work goes through a button in the page header that opens a modal (`BatchActionModal` in Facturatie) or one row at a time. The FW-870 handoff boards (in- and out-registration lists 1.3, 1.5, 1.6, 1.8, Te verwerken uren 2.2 and the agency variants) draw a hand-built bar for it; this is that bar. Actions on the whole list (Alles opsturen, Alles goedkeuren) are not selection actions and stay as buttons in the page header.
 
@@ -48,7 +48,7 @@ Events: `clear` (the clear button), `primary` (the primary action; not while it 
 
 | Part | How |
 | --- | --- |
-| Bar | Fill `color-bg-card` (white on Beige and Coperama, deep blue on Blue), `shadow-tooltip` (the sticky-bar shadow), `radius-lg`, padding `space-4` by `space-6`, text `color-text-default`. |
+| Bar | Fill `color-bg-card` (white on Beige and Coperama, deep blue on Blue), `shadow-floating` (15% black on all four sides, so the bar stands clearly on top of the page; the same as FwPopover), `radius-lg`, padding `space-4` by `space-6`, text `color-text-default`. |
 | Place | Fixed to the bottom centre of the screen, `action-bar-offset` (`space-8`, 32px) up plus the phone's safe area, at most `action-bar-max-width` (960px) wide and `space-4` from each screen edge. Stacks at `action-bar-z-index` (1030, Bootstrap's fixed level): above the page and sticky headers, under modals and toasts. |
 | Selection | The label in `type-label-md`, the description under it in `type-body-sm` and `color-text-muted`; then the clear button, FwButton `text` (underlined), `space-6` away. |
 | Actions | On the right, `space-3` apart: the `actions` slot, then the primary action, FwButton `primary`. |
@@ -81,7 +81,7 @@ None: the bar only shows once the user has selected rows, so it never waits for 
 
 ## Tokens
 
-`color-bg-card`, `color-text-default`, `color-text-muted`, `shadow-tooltip`, `radius-lg`, `space-3`, `space-4`, `space-6`, `type-label-md`, `type-body-sm`, `border-width-1`, `motion-duration-md`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-exit`, and three new component tokens:
+`color-bg-card`, `color-text-default`, `color-text-muted`, `shadow-floating`, `radius-lg`, `space-3`, `space-4`, `space-6`, `type-label-md`, `type-body-sm`, `border-width-1`, `motion-duration-md`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-exit`, and three new component tokens:
 
 | Token | Value | |
 | --- | --- | --- |
