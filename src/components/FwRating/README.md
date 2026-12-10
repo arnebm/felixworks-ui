@@ -2,7 +2,7 @@
 
 A smiley rating: two or three faces (sad, neutral, happy) to rate an employee on one point, such as being on time, grooming, skill or attitude. Chosen as a radio group, or shown read-only as the one face that was given.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRating`, version 1796384003-10a8; orange neutral face and `md` in tables from version 1796895526-582c.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRating`, version 1796384003-10a8; orange neutral face and `md` in tables from version 1796895526-582c; 4px between the faces from version 1796896108-027c.
 
 It replaces the hand-built smiley rows in the app: the four ratings per employee in the check-in list (`CheckInList`, `on_time` with two faces, `grooming`, `skill` and `attitude` with three), the same four in `CheckInListNoteModal` (input, and read-only once the list is closed) and the smileys in the statistics tables (`TopAgenciesCard`). The app stores the faces as 1, 2 and 3 (0 or `null` is not rated). The 1–10 score next to them is a number field, not this component.
 
@@ -38,7 +38,7 @@ Events: `update:modelValue`, `change` (the user chose a face or cleared it, not 
 
 | Part | How |
 | --- | --- |
-| Faces | Phosphor `smiley-sad`, `smiley-meh` and `smiley`: bold while not chosen, fill once chosen. `size-icon-md` (24px) or `size-icon-sm` (16px), each in a 24px (`size-icon-md`) round target, `space-2` apart. |
+| Faces | Phosphor `smiley-sad`, `smiley-meh` and `smiley`: bold while not chosen, fill once chosen. `size-icon-md` (24px) or `size-icon-sm` (16px), each in a 24px (`size-icon-md`) round target, `space-1` (4px) apart. |
 | Not chosen | `color-icon-default`: navy on Beige and Coperama, white on Blue. |
 | Chosen, sad | `color-icon-danger` (red-500). |
 | Chosen, neutral | `rating-color-neutral` (orange-500) on every wall, as in the app. Below 3:1 on Beige and Coperama, kept on request (see the contrast table). |
@@ -86,7 +86,7 @@ FwIcon (the faces), FwSkeleton. Not FwButton: the faces are radios with a filled
 
 ## Tokens
 
-`color-icon-default`, `color-icon-danger`, `color-icon-success`, `rating-color-neutral`, `color-text-default`, `color-text-muted`, `size-icon-sm`, `size-icon-md`, `space-1`, `space-2`, `radius-circle`, `type-body-sm`, `type-body-md`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-standard`, `focus-ring-width`, `focus-ring-offset`, `color-border-default-focus`. Component token: `rating-color-neutral` (`{orange.500}`).
+`color-icon-default`, `color-icon-danger`, `color-icon-success`, `rating-color-neutral`, `color-text-default`, `color-text-muted`, `size-icon-sm`, `size-icon-md`, `space-1`, `radius-circle`, `type-body-sm`, `type-body-md`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-standard`, `focus-ring-width`, `focus-ring-offset`, `color-border-default-focus`. Component token: `rating-color-neutral` (`{orange.500}`).
 
 ## Differences from the spec
 
