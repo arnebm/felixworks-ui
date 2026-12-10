@@ -35,7 +35,7 @@ Use it for every free-text, number and amount field. To choose from a list: [FwS
 | `min`, `max` | number | `number`: applied on change (blur or Enter), never while typing. |
 | `clearLabel` | string | `search`: the name of the clear button ("Wissen"). |
 | `showPasswordLabel`, `hidePasswordLabel` | string | `password`: the names of the show/hide button. |
-| `error`, `errorText` | boolean, string | Invalid: the danger line, `aria-invalid` and the message under the field. Always give a text. |
+| `error`, `errorText` | boolean, string | Invalid: the danger line, `aria-invalid` and, with `errorText`, the message under the field. `errorText` is optional: leave it out where the problem is explained elsewhere, such as a table row whose message sits above the list or in a toast. Then make sure that message names the field, because the red line alone is a colour-only cue. |
 | `confirmed`, `confirmedLabel` | boolean, string | Valid and checked: a green `check-circle` at the end, named by `confirmedLabel`. |
 | `disabled`, `readonly` | boolean | Disabled fades the field and can't be focused; readonly can be focused and selected, not changed. |
 | `multiline`, `rows` | boolean, number | A `<textarea>` of `rows` lines (3), resizable vertically. No icons, units or buttons. |
