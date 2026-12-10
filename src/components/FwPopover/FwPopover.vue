@@ -488,7 +488,7 @@ onBeforeUnmount(() => {
     left: 0;
     box-sizing: border-box;
     color: var(--color-text-default);
-    box-shadow: var(--shadow-tooltip);
+    box-shadow: var(--shadow-floating);
 
     // Focused only by script, when there is nothing inside to focus.
     &:focus {
