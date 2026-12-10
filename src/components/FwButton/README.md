@@ -2,7 +2,7 @@
 
 The button of Felixworks: ten variants, two sizes, a link mode, loading and toggle states. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c.
 
 ## Use
 
@@ -13,6 +13,7 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 <FwButton :label="t('actions.save')" :loading="saving" :loading-label="t('states.saving')" type="submit" />
 <FwButton variant="danger" :label="t('actions.delete')" />
 <FwButton variant="tertiary" :label="t('actions.filter')" :pressed="open" @click="open = !open" />
+<FwButton variant="text" icon-left="heart" pressed-tone="danger" :aria-label="t('actions.favourite')" :pressed="favourite" @click="favourite = !favourite" />
 <FwButton :label="t('actions.open')" href="/events" />
 ```
 
@@ -47,6 +48,7 @@ On hover a button with dark text gets lighter and one with light text darker, so
 | Disabled | Native `disabled`, `opacity-disabled`, skipped by Tab. A disabled link loses `href`, gets `aria-disabled` and `tabindex="-1"` |
 | Loading | A centred spinner; the label and icons stay in place but invisible, so the width and the accessible name don't change. Blocks the click (and a form submit), keeps focus, sets `aria-busy` and `aria-disabled`; `loading-label` is read out. Without motion the spinner stands still |
 | Toggle | `pressed` sets `aria-pressed` and shows the pressed fill. Leave it out for a normal button |
+| Icon toggle | An icon-only button with `pressed` (favourite, note): no pressed fill, only the hover fill. Its icon is the regular weight while off and the fill weight while pressed. `pressedTone="danger"` colours the pressed icon `color-icon-danger` (the red favourite heart: 3.5:1 on white, 3.2:1 on beige, 4.2:1 on the Blue card) |
 
 ## Accessibility
 
@@ -55,6 +57,7 @@ On hover a button with dark text gets lighter and one with light text darker, so
 - Other attributes, such as `aria-describedby` or `data-*`, go to the root element.
 - Contrast, text on fill, in every theme: primary 16.1 (beige) / 10.1 (blue), secondary 10.1 / 10.6, tertiary 10.6 / 16.1, dark 17.2, accent 7.6 (Coperama 4.7), danger 4.6, success 5.8. Hover fills only raise these. `clear` is 7.6:1 on the blue wall, 14.8:1 (navy) on beige.
 - In forced-colors mode every button keeps a `ButtonText` border and a pressed toggle shows `Highlight`.
+- An icon toggle's state is never colour alone: the icon's weight changes (outline to filled), and `aria-pressed` tells screen readers.
 
 ## Differences from the spec
 

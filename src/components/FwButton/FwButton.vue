@@ -6,10 +6,12 @@
             `fw-button-${variant}`,
             `fw-button-${size}`,
             {
-                'active': pressed,
+                'active': pressed && !isIconToggle,
                 'disabled': isLink && disabled,
                 'fw-button-block': block,
                 'fw-button-icon-only': !hasLabel,
+                'fw-button-icon-toggle': isIconToggle,
+                [`fw-button-pressed-${pressedTone}`]: isIconToggle && pressedTone,
                 'fw-button-loading': loading,
             },
         ]"
@@ -36,6 +38,7 @@
                 v-if="iconLeft"
                 :name="iconLeft"
                 :size="iconSize"
+                :weight="iconWeight"
             />
         </slot>
         <span
@@ -47,6 +50,7 @@
                 v-if="iconRight"
                 :name="iconRight"
                 :size="iconSize"
+                :weight="iconWeight"
             />
         </slot>
         <span
@@ -75,6 +79,7 @@ const props = withDefaults(defineProps<FwButtonProps>(), {
     loading: false,
     loadingLabel: '',
     pressed: undefined,
+    pressedTone: undefined,
     rel: undefined,
     size: 'md',
     target: undefined,
@@ -104,6 +109,9 @@ const isLink = computed(() => Boolean(linkHref.value))
 const hasLabel = computed(() => Boolean(props.label) || Boolean(slots.default))
 const inert = computed(() => props.disabled || props.loading)
 const iconSize = computed(() => (props.size === 'sm' ? 'sm' : 'md'))
+// An icon-only toggle (a favourite heart, a note) shows its state in the icon, not in a fill.
+const isIconToggle = computed(() => !hasLabel.value && props.pressed !== undefined)
+const iconWeight = computed(() => (isIconToggle.value && props.pressed ? 'fill' : undefined))
 // A link without href drops out of the tab order: a disabled one should, a loading one keeps its focus.
 const linkTabindex = computed(() => {
     if (!isLink.value || !inert.value) return undefined
@@ -266,6 +274,18 @@ onMounted(() => {
 
         &.fw-button-sm {
             min-width: var(--size-control-sm);
+        }
+    }
+
+    // Icon-only toggle: no pressed fill (hover keeps its fill); the icon turns to the fill weight while pressed.
+
+    &.fw-button-icon-toggle {
+        --bs-btn-active-bg: var(--bs-btn-bg);
+
+        &.fw-button-pressed-danger[aria-pressed='true'] {
+            --bs-btn-color: var(--color-icon-danger);
+            --bs-btn-hover-color: var(--color-icon-danger);
+            --bs-btn-active-color: var(--color-icon-danger);
         }
     }
 
