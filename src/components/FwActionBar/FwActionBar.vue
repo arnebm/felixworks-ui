@@ -99,7 +99,7 @@ onMounted(() => {
 <style lang="scss">
 @use '../../tokens' as *;
 
-// Floats at the bottom centre of the screen on the card surface, raised by the sticky-bar shadow.
+// Floats at the bottom centre of the screen on the card surface, raised by the floating shadow on all four sides.
 .fw-action-bar {
     position: fixed;
     inset-inline: 0;
@@ -118,7 +118,7 @@ onMounted(() => {
     color: var(--color-text-default);
     background: var(--color-bg-card);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-tooltip);
+    box-shadow: var(--shadow-floating);
 
     &.fw-action-bar-inline {
         position: relative;
