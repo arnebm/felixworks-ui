@@ -101,7 +101,6 @@ onMounted(() => {
 }
 
 .fw-page-header-description {
-    max-width: 70ch;
     margin: 0;
     font: var(--type-body-md);
     color: var(--color-text-default);
