@@ -2,7 +2,7 @@
 
 The top of a page: the page title as a heading, an intro text that says what the page is for, and a row of details with icons (location, date, how many are present). Every page with a title can use it; it comes from the FW-870 In-/uitschrijflijst boards.
 
-Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwPageHeader`, version 1796739974-222b.
+Built from: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) `components/FwPageHeader`, version 1796739974-222b; full-width description from version 1796895526-582c.
 
 ## Use
 
@@ -47,7 +47,7 @@ No events. Other attributes (`class`, `id`, `data-*`) go to the root `<header>`.
 
 - A column with `space-4` between title, description and details. No padding or surface: the header sits on the wall, in the page's own gutter.
 - Title: `type-heading-sm` in `color-text-muted`, a quiet label for where you are; the page's content carries the weight.
-- Description: `type-body-md` in `color-text-default`, at most 70ch wide so lines stay readable.
+- Description: `type-body-md` in `color-text-default`, the full width of the header (no 70ch limit since the FW-870 Sync PoC review). Keep the text short: one or two lines on a desktop.
 - Details: FwStatsBar, unchanged.
 
 ## Accessibility
@@ -58,7 +58,7 @@ No events. Other attributes (`class`, `id`, `data-*`) go to the root `<header>`.
 
 ## Skeleton
 
-`skeleton`: the `<header>` stays, with `aria-busy="true"`. A FwSkeleton line in `type-heading-sm` for the title (as wide as `title` in `ch` when given, else 12rem), two `type-body-md` lines for the description (the second at 60%, at most 70ch) when `description` is set or a `description` slot is passed, and FwStatsBar's own skeleton for the details (one item per entry in `details`, else 3). No heading, nothing to click or focus.
+`skeleton`: the `<header>` stays, with `aria-busy="true"`. A FwSkeleton line in `type-heading-sm` for the title (as wide as `title` in `ch` when given, else 12rem), two `type-body-md` lines for the description (the second at 60%) when `description` is set or a `description` slot is passed, and FwStatsBar's own skeleton for the details (one item per entry in `details`, else 3). No heading, nothing to click or focus.
 
 ## Tokens
 
