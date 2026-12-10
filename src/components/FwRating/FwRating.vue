@@ -264,7 +264,7 @@ onMounted(() => {
 
 .fw-rating-faces {
     display: flex;
-    gap: var(--space-2);
+    gap: var(--space-1);
     align-items: center;
 }
 
