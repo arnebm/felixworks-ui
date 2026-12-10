@@ -25,6 +25,9 @@ export type FwButtonVariant =
   | 'tertiary'
   | 'text'
 
+/** Colour of a pressed icon-only toggle. */
+export type FwButtonPressedTone = 'danger'
+
 /** `sm` = 32px, `md` = 40px. */
 export type FwButtonSize = 'md' | 'sm'
 
@@ -47,8 +50,10 @@ export interface FwButtonProps {
     loading?: boolean
     /** Text read out while loading (translated), e.g. "Bezig met opslaan". */
     loadingLabel?: string
-    /** Toggle button: sets `aria-pressed`. Leave it out for a normal button. */
+    /** Toggle button: sets `aria-pressed`. Leave it out for a normal button. With a label it shows the pressed fill; icon-only it has no pressed fill and its icon turns to the fill weight while pressed. */
     pressed?: boolean
+    /** Colour of an icon-only toggle's icon while pressed: `danger` for a favourite heart. Leave it out to keep the variant's colour. */
+    pressedTone?: FwButtonPressedTone
     /** `rel` of the link. Only with `href`. */
     rel?: string
     /** `sm` = 32px high, `md` = 40px. Use `md` on touch screens. */

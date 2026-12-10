@@ -99,6 +99,22 @@ export const Toggle: Story = {
     args: { label: 'Filter', variant: 'tertiary', iconLeft: 'funnel', pressed: true },
 }
 
+// An icon-only toggle: no pressed fill, the icon turns to the fill weight; `pressedTone` colours it.
+export const IconToggle: Story = {
+    args: { label: '', variant: 'text', iconLeft: 'heart', ariaLabel: 'Favoriet', pressed: true, pressedTone: 'danger' },
+    render: (args) => ({
+        components: { FwButton },
+        setup: () => ({ args }),
+        template: `
+            <div style="display: flex; gap: var(--space-3); align-items: center;">
+                <FwButton v-bind="args" :pressed="false" />
+                <FwButton v-bind="args" />
+                <FwButton v-bind="args" icon-left="chat-circle-text" aria-label="Notitie" :pressed-tone="undefined" />
+            </div>
+        `,
+    }),
+}
+
 export const Link: Story = {
     args: { label: 'Naar evenementen', href: '#', iconRight: 'arrow-right' },
 }

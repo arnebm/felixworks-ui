@@ -131,6 +131,26 @@ describe('FwButton', () => {
         expect(plain.attributes('aria-pressed')).toBeUndefined()
     })
 
+    it('shows an icon-only toggle in the icon, not in a fill', () => {
+        const on = mount(FwButton, { props: { iconLeft: 'heart', ariaLabel: 'Favoriet', pressed: true, pressedTone: 'danger' } })
+        const off = mount(FwButton, { props: { iconLeft: 'heart', ariaLabel: 'Favoriet', pressed: false, pressedTone: 'danger' } })
+
+        expect(on.attributes('aria-pressed')).toBe('true')
+        expect(on.classes()).toContain('fw-button-icon-toggle')
+        expect(on.classes()).toContain('fw-button-pressed-danger')
+        expect(on.classes()).not.toContain('active')
+        expect(on.find('.fw-icon').classes()).toContain('ph-fill')
+        expect(off.find('.fw-icon').classes()).toContain('ph')
+        expect(off.find('.fw-icon').classes()).not.toContain('ph-fill')
+    })
+
+    it('keeps the regular icon on a labelled toggle', () => {
+        const wrapper = mount(FwButton, { props: { label: 'Filter', iconLeft: 'funnel', pressed: true } })
+
+        expect(wrapper.classes()).not.toContain('fw-button-icon-toggle')
+        expect(wrapper.find('.fw-icon').classes()).not.toContain('ph-fill')
+    })
+
     it('renders a link with href, target and rel', () => {
         const wrapper = mount(FwButton, { props: { label: 'Openen', href: '/events', target: '_blank', rel: 'noopener' } })
 
