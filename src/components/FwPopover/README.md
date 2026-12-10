@@ -2,7 +2,7 @@
 
 A card-coloured panel that floats next to the element that opened it: a short menu of actions, a small form (a title, a few fields, then Annuleren and Toepassen), or read-only extra information on hover. It is not a modal: no close button, no backdrop, and the page behind it stays usable.
 
-Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version 1796389927-1c91; the form layout from version 1796739021-8603 (FW-870); `shadow-tooltip` from version 1796895526-582c.
+Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwPopover`, version 1796389927-1c91; the form layout from version 1796739021-8603 (FW-870); `shadow-floating` from version 1796906588-a34c.
 
 It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on hover, 128 with an arrow, 96 with rich `#content`: lists of names, rate breakdowns), the wrapper `Tooltip.vue` where it shows more than a sentence, and the Bootstrap action dropdowns (`dropdown-menu` with `dropdown-item` rows) that hold actions rather than a value to choose. A value to choose is FwSelect; one short sentence on hover is FwTooltip. A short form or confirmation that acts on what the trigger belongs to (the selection, a row) is the form layout below; a longer form (more than three fields), an explanation longer than a sentence, or a step that must not be dismissed by a click elsewhere is FwModal.
 
@@ -72,7 +72,7 @@ Events: `update:open`, `select` (the chosen row's `key`; never for a disabled ro
 
 | Part | How |
 | --- | --- |
-| Panel | `color-bg-card` (white on Beige and Coperama, deep blue on Blue), `color-text-default`, `radius-md`, `shadow-tooltip` (the heavier shadow, as FwActionBar, which it often opens from). No border. On a card it is the card's colour too: the shadow lifts it. |
+| Panel | `color-bg-card` (white on Beige and Coperama, deep blue on Blue), `color-text-default`, `radius-md`, `shadow-floating` (15% black on all four sides, so it stands clearly on top of the page; the same as FwActionBar, which it often opens from). No border. On a card it is the card's colour too: the shadow lifts it. |
 | Padding | `space-4` around free content and hover content, `space-2` around menu rows. |
 | Width | Grows with its content up to `popover-max-width` (420px, never wider than the screen minus `space-2` each side). A menu is at least `popover-min-width` (240px). |
 | Height | At most the screen height minus `space-4` each side; the content scrolls inside, the panel and its arrow stay put. |
@@ -137,7 +137,7 @@ FwIcon (row icons). Triggers are usually FwButton (`secondary` with a caret for 
 
 ## Tokens
 
-`color-bg-card`, `color-text-default`, `color-text-muted`, `color-icon-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-tooltip`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `type-label-md`, `space-6`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
+`color-bg-card`, `color-text-default`, `color-text-muted`, `color-icon-danger`, `color-icon-default`, `color-bg-default-hover`, `color-bg-danger-subtle`, `color-border-default`, `shadow-floating`, `radius-md`, `radius-sm`, `space-1`, `space-2`, `space-3`, `space-4`, `size-control-md`, `border-width-1`, `type-body-md`, `type-body-sm`, `type-label-sm`, `type-label-md`, `space-6`, `opacity-disabled`, `motion-duration-fast`, `motion-easing-enter`, `motion-easing-standard`, `focus-ring-width`.
 
 New component tokens: `popover-min-width` (240px), `popover-max-width` (420px), `popover-arrow-width` (16px), `popover-arrow-height` (8px), `popover-form-width` (380px, the form layout).
 

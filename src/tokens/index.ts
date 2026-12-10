@@ -118,6 +118,7 @@ export const themes = {
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
+        "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"
     },
     "blue": {
@@ -238,6 +239,7 @@ export const themes = {
         "color-text-muted": "#a4acb3",
         "color-text-success": "#86ce8f",
         "shadow-card": "0 16px 16px #0000000d",
+        "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"
     },
     "coperama": {
@@ -358,6 +360,7 @@ export const themes = {
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
         "shadow-card": "0 16px 16px #0000000d",
+        "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"
     }
 } as const
