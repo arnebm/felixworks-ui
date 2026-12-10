@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-10 | #PR | FwActionBar: the bar uses the new `shadow-floating` (`0 0 6px`, 15% black, on all four sides) instead of `shadow-tooltip`, so it stands clearly on top of the page. The token comes with #73. | Felixworks Sync PoC `components/FwActionBar`, version 1796906588-a34c | No |
+| 2026-12-10 | #75 | FwActionBar: the bar uses the new `shadow-floating` (`0 0 6px`, 15% black, on all four sides) instead of `shadow-tooltip`, so it stands clearly on top of the page. The token comes with #73. | Felixworks Sync PoC `components/FwActionBar`, version 1796906588-a34c | No |
 | 2026-12-10 | #74 | FwPageHeader: the description runs the full width of the header; the 70ch limit is gone. | Felixworks Sync PoC `components/FwPageHeader`, version 1796895526-582c | No |
 | 2026-12-10 | #73 | New shadow token `shadow-floating` (`0 0 6px`, 15% black, on all four sides) for panels that float over the page. FwPopover: the panel uses it instead of `shadow-card`. Token descriptions of `shadow-card` and `shadow-tooltip` updated. | Felixworks Sync PoC `tokens.json` and `components/FwPopover`, version 1796906588-a34c | No |
 | 2026-12-10 | #72 | FwRating: the chosen neutral face is orange on every wall, with the new component token `rating-color-neutral` (`{orange.500}`) in place of `color-bg-accent-selected`; below 3:1 on Beige and Coperama by design. `md` faces are now the size for tables too (docs only). The faces are `space-1` (4px) apart instead of `space-2`. | Felixworks Sync PoC `components/FwRating`, version 1796896108-027c | No |
