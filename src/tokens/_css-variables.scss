@@ -125,6 +125,7 @@
   --avatar-size-lg: 64px; /* FwAvatar lg: employee cards. Component token: no control or icon size is 64px. */
   --avatar-size-xl: 96px; /* FwAvatar xl: the employee form. Component token: no control or icon size is 96px. */
   --back-link-color: var(--orange-500); /* FwBackLink: the arrow and the label, orange on every wall (the app's look). 2.0:1 on beige, below WCAG AA for text; kept on request, the underline and the arrow carry it too. */
+  --rating-color-neutral: var(--orange-500); /* FwRating: the chosen neutral face, orange on every wall, like the app. 1.9:1 on beige and 2.1:1 on white, below the 3:1 for icons; kept on request: the face's shape tells the three faces apart. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
   --filter-dropdown-dot-size: 10px; /* FwFilterDropdown: the dot on the button while a filter is applied. Component token: no icon or control size is 10px. */
   --popover-arrow-height: 8px; /* FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px. */
