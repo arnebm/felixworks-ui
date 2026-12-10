@@ -6,7 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
-| 2026-12-10 | #PR | FwButton: icon toggle. An icon-only button with `pressed` has no pressed fill and shows its icon in the fill weight while pressed; new prop `pressedTone` (`danger`) colours the pressed icon `color-icon-danger` (the red favourite heart). Labelled toggles are unchanged. | Felixworks Sync PoC `components/FwButton`, version 1796895526-582c | No |
+| 2026-12-10 | #71 | FwButton: icon toggle. An icon-only button with `pressed` has no pressed fill and shows its icon in the fill weight while pressed; new prop `pressedTone` (`danger`) colours the pressed icon `color-icon-danger` (the red favourite heart). Labelled toggles are unchanged. | Felixworks Sync PoC `components/FwButton`, version 1796895526-582c | No |
 
 ## 0.14.1 (2026-12-08)
 
