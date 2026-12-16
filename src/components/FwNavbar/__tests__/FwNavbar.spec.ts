@@ -148,6 +148,15 @@ describe('FwNavbar', () => {
         expect(navbar().find('h1').exists()).toBe(false)
     })
 
+    it('puts the start group, the title and the end group in the bar as its three columns', () => {
+        const wrapper = navbar({ title: 'Planning' }, { slots: { logo: '<img alt="Felix" src="logo.svg">' } })
+        const columns = wrapper.findAll('.fw-navbar-bar > *').map(column => column.classes()[0])
+
+        expect(columns).toEqual(['fw-navbar-start', 'fw-navbar-title', 'fw-navbar-end'])
+        expect(wrapper.find('.fw-navbar-start .fw-navbar-logo').exists()).toBe(true)
+        expect(wrapper.find('.fw-navbar-start nav').exists()).toBe(true)
+    })
+
     it('renders the logo and actions slots', () => {
         const wrapper = navbar({}, { slots: { logo: '<img alt="Felix" src="logo.svg">', actions: '<button class="export">Exporteren</button>' } })
 

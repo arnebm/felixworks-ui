@@ -87,6 +87,11 @@ export const AppMenu: Story = {
     args: { items: [], menuControls: 'main-menu', userName: undefined, userDetail: undefined },
 }
 
+// The title stays in the centre of the bar: only the menu button at the start, two actions and the user at the end.
+export const CentredTitle: Story = {
+    args: { items: [], menuControls: 'main-menu', title: 'Inschrijflijst' },
+}
+
 // No title: the items, then the actions and the user at the end.
 export const ItemsOnly: Story = {
     args: { title: undefined },

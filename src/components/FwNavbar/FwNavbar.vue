@@ -4,91 +4,101 @@
         class="fw-navbar"
         :class="{ 'fw-navbar-has-items': hasItems, 'fw-navbar-open': menuOpen && hasItems, 'fw-navbar-skeleton': skeleton }"
         :aria-busy="skeleton ? 'true' : undefined"
+        :style="sideWidth ? { '--fw-navbar-side': `${sideWidth}px` } : undefined"
         @keydown="onKeydown"
     >
-        <div class="fw-navbar-bar">
+        <div
+            ref="bar"
+            class="fw-navbar-bar"
+        >
+            <!-- The start group, the title and the end group are the bar's three columns: the title stays in the centre. -->
             <div
-                v-if="$slots.logo"
-                class="fw-navbar-logo"
-                :inert="skeleton || undefined"
+                ref="start"
+                class="fw-navbar-start"
             >
-                <slot name="logo" />
-            </div>
-
-            <!-- Loading: a bar per item (or 3) in the label size; nothing to click or focus. -->
-            <div
-                v-if="skeleton"
-                class="fw-navbar-nav"
-            >
-                <div class="fw-navbar-items">
-                    <span
-                        v-for="n in skeletonCount"
-                        :key="n"
-                        class="fw-navbar-item fw-navbar-skeleton-item"
-                    >
-                        <FwSkeleton
-                            type="label-md"
-                            width="5rem"
-                        />
-                    </span>
+                <div
+                    v-if="$slots.logo"
+                    class="fw-navbar-logo"
+                    :inert="skeleton || undefined"
+                >
+                    <slot name="logo" />
                 </div>
-            </div>
-            <nav
-                v-else-if="hasItems || menuLabel"
-                class="fw-navbar-nav"
-                :aria-label="ariaLabel"
-            >
-                <button
-                    v-if="menuLabel"
-                    ref="toggle"
-                    type="button"
-                    class="fw-navbar-toggle"
-                    :aria-expanded="menuOpen"
-                    :aria-controls="hasItems ? listId : menuControls"
-                    @click="menuOpen = !menuOpen"
+
+                <!-- Loading: a bar per item (or 3) in the label size; nothing to click or focus. -->
+                <div
+                    v-if="skeleton"
+                    class="fw-navbar-nav"
                 >
-                    <FwIcon
-                        :name="menuOpen && hasItems ? 'x' : 'list'"
-                        size="md"
-                    />
-                    <span class="fw-navbar-toggle-label">{{ menuLabel }}</span>
-                    <FwIcon
-                        v-if="!hasItems"
-                        class="fw-navbar-toggle-caret"
-                        :name="menuOpen ? 'caret-up' : 'caret-down'"
-                        weight="fill"
-                        size="sm"
-                    />
-                </button>
-                <ul
-                    v-if="hasItems"
-                    :id="listId"
-                    class="fw-navbar-items"
-                >
-                    <li
-                        v-for="item in items"
-                        :key="item.value"
-                        class="fw-navbar-items-entry"
-                    >
-                        <component
-                            :is="isLink(item) ? 'a' : 'button'"
-                            class="fw-navbar-item"
-                            :class="{ 'fw-navbar-item-current': item.value === model }"
-                            :href="isLink(item) ? hrefOf(item) : undefined"
-                            :type="isLink(item) ? undefined : 'button'"
-                            :aria-current="item.value === model ? (isLink(item) ? 'page' : 'true') : undefined"
-                            @click="onItemClick(item, $event)"
+                    <div class="fw-navbar-items">
+                        <span
+                            v-for="n in skeletonCount"
+                            :key="n"
+                            class="fw-navbar-item fw-navbar-skeleton-item"
                         >
-                            <FwIcon
-                                v-if="item.icon"
-                                :name="item.icon"
-                                size="md"
+                            <FwSkeleton
+                                type="label-md"
+                                width="5rem"
                             />
-                            <span class="fw-navbar-item-label">{{ item.label }}</span>
-                        </component>
-                    </li>
-                </ul>
-            </nav>
+                        </span>
+                    </div>
+                </div>
+                <nav
+                    v-else-if="hasItems || menuLabel"
+                    class="fw-navbar-nav"
+                    :aria-label="ariaLabel"
+                >
+                    <button
+                        v-if="menuLabel"
+                        ref="toggle"
+                        type="button"
+                        class="fw-navbar-toggle"
+                        :aria-expanded="menuOpen"
+                        :aria-controls="hasItems ? listId : menuControls"
+                        @click="menuOpen = !menuOpen"
+                    >
+                        <FwIcon
+                            :name="menuOpen && hasItems ? 'x' : 'list'"
+                            size="md"
+                        />
+                        <span class="fw-navbar-toggle-label">{{ menuLabel }}</span>
+                        <FwIcon
+                            v-if="!hasItems"
+                            class="fw-navbar-toggle-caret"
+                            :name="menuOpen ? 'caret-up' : 'caret-down'"
+                            weight="fill"
+                            size="sm"
+                        />
+                    </button>
+                    <ul
+                        v-if="hasItems"
+                        :id="listId"
+                        class="fw-navbar-items"
+                    >
+                        <li
+                            v-for="item in items"
+                            :key="item.value"
+                            class="fw-navbar-items-entry"
+                        >
+                            <component
+                                :is="isLink(item) ? 'a' : 'button'"
+                                class="fw-navbar-item"
+                                :class="{ 'fw-navbar-item-current': item.value === model }"
+                                :href="isLink(item) ? hrefOf(item) : undefined"
+                                :type="isLink(item) ? undefined : 'button'"
+                                :aria-current="item.value === model ? (isLink(item) ? 'page' : 'true') : undefined"
+                                @click="onItemClick(item, $event)"
+                            >
+                                <FwIcon
+                                    v-if="item.icon"
+                                    :name="item.icon"
+                                    size="md"
+                                />
+                                <span class="fw-navbar-item-label">{{ item.label }}</span>
+                            </component>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
 
             <div
                 v-if="skeleton"
@@ -109,7 +119,10 @@
                 </slot>
             </h1>
 
-            <div class="fw-navbar-end">
+            <div
+                ref="end"
+                class="fw-navbar-end"
+            >
                 <div
                     v-if="$slots.actions && !skeleton"
                     class="fw-navbar-actions"
@@ -182,7 +195,7 @@
 
 <script lang="ts" setup>
 import { Dropdown } from 'bootstrap'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, useId, useTemplateRef, watch } from 'vue'
 import FwAvatar from '../FwAvatar/FwAvatar.vue'
 import FwIcon from '../FwIcon/FwIcon.vue'
 import FwSkeleton from '../FwSkeleton/FwSkeleton.vue'
@@ -299,8 +312,55 @@ function syncDropdown() {
 
 watch(userToggle, syncDropdown, { flush: 'post' })
 
+// The title stays in the centre of the bar: both side columns get the width of the wider side while the bar has room
+// for that, so a long title truncates before it moves. The grid alone keeps it centred only while both sides fit.
+const bar = useTemplateRef<HTMLElement>('bar')
+const start = useTemplateRef<HTMLElement>('start')
+const end = useTemplateRef<HTMLElement>('end')
+const sideWidth = ref<number>()
+let sideObserver: ResizeObserver | undefined
+
+// The width of what a group holds, from its first to its last shown child: the group itself grows with sideWidth.
+function contentWidth(group: HTMLElement | null): number {
+    const rects = Array.from(group?.children ?? [], child => child.getBoundingClientRect()).filter(rect => rect.width > 0)
+    if (!rects.length) {
+        return 0
+    }
+    return Math.max(...rects.map(rect => rect.right)) - Math.min(...rects.map(rect => rect.left))
+}
+
+function measureSides() {
+    if (!bar.value) {
+        return
+    }
+    const style = getComputedStyle(bar.value)
+    const inner = bar.value.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)
+    const room = (inner - 2 * parseFloat(style.columnGap)) / 2
+    const side = Math.ceil(Math.max(contentWidth(start.value), contentWidth(end.value)))
+    // Too narrow for two equal sides: each side keeps its own width and the title moves towards the shorter one.
+    sideWidth.value = side > 0 && side <= room ? side : undefined
+}
+
+function observeSides() {
+    if (!sideObserver) {
+        return
+    }
+    sideObserver.disconnect()
+    for (const element of [bar.value, ...(start.value?.children ?? []), ...(end.value?.children ?? [])]) {
+        if (element) {
+            sideObserver.observe(element)
+        }
+    }
+}
+
+onUpdated(observeSides)
+
 onMounted(() => {
     syncDropdown()
+    if (typeof ResizeObserver !== 'undefined') {
+        sideObserver = new ResizeObserver(measureSides)
+        observeSides()
+    }
     if (isDev() && !props.ariaLabel) {
         console.warn('[FwNavbar] A navbar needs an aria-label for its nav landmark.')
     }
@@ -310,6 +370,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+    sideObserver?.disconnect()
     document.removeEventListener('click', onDocumentClick)
     disposeDropdown()
 })
@@ -339,11 +400,23 @@ onBeforeUnmount(() => {
 }
 
 .fw-navbar-bar {
-    display: flex;
+    // Three columns: the side columns share the free space equally (but never get narrower than what they hold), so the
+    // title sits in the centre of the bar. When the bar is too narrow for that, the title moves and then truncates.
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
     gap: var(--space-6);
     align-items: center;
     min-height: var(--navbar-height);
     padding-inline: var(--space-10);
+}
+
+.fw-navbar-start {
+    display: flex;
+    grid-column: 1;
+    gap: var(--space-6);
+    align-items: center;
+    justify-self: start;
+    min-width: var(--fw-navbar-side, 0);
 }
 
 .fw-navbar-logo {
@@ -419,7 +492,7 @@ onBeforeUnmount(() => {
 }
 
 .fw-navbar-title {
-    flex: 1 1 0;
+    grid-column: 2;
     min-width: 0;
     margin: 0;
     overflow: hidden;
@@ -437,10 +510,12 @@ onBeforeUnmount(() => {
 
 .fw-navbar-end {
     display: flex;
-    flex: none;
+    grid-column: 3;
     gap: var(--space-4);
     align-items: center;
-    margin-inline-start: auto;
+    justify-content: flex-end;
+    justify-self: end;
+    min-width: var(--fw-navbar-side, 0);
 }
 
 .fw-navbar-actions {
@@ -548,8 +623,12 @@ onBeforeUnmount(() => {
 // Narrow bar (under 62rem of its own width, where the app's navbar-expand-lg collapses): less padding, the labels
 // of the hamburger (with items) and the user button only for screen readers, and the items in a panel under the bar.
 @container fw-navbar (width < 62rem) {
-    .fw-navbar-bar {
+    .fw-navbar-bar,
+    .fw-navbar-start {
         gap: var(--space-3);
+    }
+
+    .fw-navbar-bar {
         padding-inline: var(--space-4);
     }
 
