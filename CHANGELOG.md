@@ -6,6 +6,7 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 | Date | PR | Change | Spec | Breaking |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | ds-sync | New component **FwTable** (Status & data): a data table, a real `<table>` with a visually hidden `<caption>`, `<th scope="col">` headers and the first column as row headers. `columns` (`label`, `align`, `width`, `hideLabel`, `rowHeader`) and `rows`; `cell-<key>`, `header-<key>` and `total-<key>` slots for components; a `totals` row in `<tfoot>`; a full-width `details` row under a row; `compact`; sideways scrolling (focusable while it scrolls) with an optional `stickyFirstColumn`; `skeleton` and an empty state with FwEmptyState. Headers in `type-caption`, cells in `type-body-md`, lines in `color-border-default`. | Felixworks Sync PoC `components/FwTable`, version 1797424809-53dd | No |
 
 ## 0.15.0 (2026-12-10)
 
