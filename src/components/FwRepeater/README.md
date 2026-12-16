@@ -2,7 +2,7 @@
 
 A list of rows with fields that people add and remove: travel cost rules, the default break ladder, breaks (Van–Tot). Optional column headers, a remove button per row, FwAddButton under the list, errors per row and for the whole list.
 
-Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRepeater`, version 1797425774-baea.
+Built from spec: [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwRepeater`, version 1797425850-0645.
 
 It replaces the `flex-table` in `DeclarationRulesModal.vue` and the break rows in the settings.
 
@@ -26,14 +26,15 @@ It replaces the `flex-table` in `DeclarationRulesModal.vue` and the break rows i
     :disabled="!differFromClient"
 >
     <template #row="{ row, disabled }">
-        <FwSelect v-model="row.type" :aria-label="t('travelCosts.type')" :options="types" :disabled="disabled" />
-        <FwInput v-model="row.rate" :aria-label="t('travelCosts.ratePer')" prefix="€" :disabled="disabled" />
-        <FwInput v-model="row.max" :aria-label="t('travelCosts.maxAmount')" :disabled="disabled" />
+        <FwSelect v-model="row.type" surface="card" :aria-label="t('travelCosts.type')" :options="types" :disabled="disabled" />
+        <FwInput v-model="row.rate" surface="card" :aria-label="t('travelCosts.ratePer')" prefix="€" :disabled="disabled" />
+        <FwInput v-model="row.max" surface="card" :aria-label="t('travelCosts.maxAmount')" :disabled="disabled" />
     </template>
 </FwRepeater>
 ```
 
 - **Rows:** `v-model` is the list. FwRepeater adds (`createRow`) and removes rows; the `row` slot (`{ row, index, disabled }`) changes a row's fields, one element per column.
+- **Surface:** the fields in the slots keep their own `surface`: pass `surface="card"` to FwInput, FwSelect and FwTimePicker when the repeater sits on a card (a modal or FwCard).
 - **Columns:** `columns` gives the headers and the grid (`width` is a grid track, `1fr` by default). The headers are visual only, so name every field (`ariaLabel`).
 - **Limits:** `min` hides the remove buttons at the minimum (with `min` 1 the last row stays); `max` hides the add button at the maximum.
 - **Errors:** `rowErrors` (by index) under each row, `errorText` under the list, both linked with `aria-describedby` and announced politely.

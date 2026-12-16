@@ -27,8 +27,8 @@ const rules: Rule[] = [
 const ruleRow = `
     <template #row="{ row, index, disabled }">
         <span class="story-type">{{ row.type }}</span>
-        <FwInput :model-value="row.rate" prefix="€" :aria-label="'Tarief per, ' + row.type" :disabled="disabled" :error="!!args.rowErrors?.[index]" @update:model-value="v => patch(index, { rate: v })" />
-        <FwInput :model-value="row.max" :aria-label="'Maximum aantal, ' + row.type" :disabled="disabled" @update:model-value="v => patch(index, { max: v })" />
+        <FwInput :surface="surface" :model-value="row.rate" prefix="€" :aria-label="'Tarief per, ' + row.type" :disabled="disabled" :error="!!args.rowErrors?.[index]" @update:model-value="v => patch(index, { rate: v })" />
+        <FwInput :surface="surface" :model-value="row.max" :aria-label="'Maximum aantal, ' + row.type" :disabled="disabled" @update:model-value="v => patch(index, { max: v })" />
     </template>`
 
 const style = '<component is="style">.story-type{font:var(--type-body-md)}</component>'
@@ -61,6 +61,7 @@ const meta = {
             components: { FwInput, FwRepeater },
             setup: () => ({
                 args,
+                surface: 'card',
                 update: (rows: Rule[]) => updateArgs({ modelValue: rows }),
                 patch: (index: number, change: Partial<Rule>) => updateArgs({
                     modelValue: (args.modelValue as Rule[]).map((row, i) => i === index ? { ...row, ...change } : row),
@@ -115,12 +116,12 @@ export const BreakLadder: Story = {
                     fixed-label="Diensten langer dan 9 uur"
                 >
                     <template #row="{ row }">
-                        <FwInput v-model="row.after" suffix="uur" aria-label="Dienst langer dan" />
-                        <FwInput v-model="row.pause" suffix="min" aria-label="Pauze" />
+                        <FwInput v-model="row.after" surface="card" suffix="uur" aria-label="Dienst langer dan" />
+                        <FwInput v-model="row.pause" surface="card" suffix="min" aria-label="Pauze" />
                     </template>
                     <template #fixed>
                         <span class="story-type">Diensten langer dan 9 uur</span>
-                        <FwInput model-value="60" suffix="min" aria-label="Pauze, diensten langer dan 9 uur" />
+                        <FwInput model-value="60" surface="card" suffix="min" aria-label="Pauze, diensten langer dan 9 uur" />
                     </template>
                 </FwRepeater>
             </div>`,
@@ -146,11 +147,13 @@ export const Themes: Story = {
         template: `
             ${style}
             <SurfaceGrid>
+                <template #default="{ surface }">
                 <div style="display: flex; flex-direction: column; gap: var(--space-6)">
                     <FwRepeater :model-value="rules" label="Reiskostenregels" :columns="columns" :create-row="createRow" add-label="Reiskosten type toevoegen" :remove-label="i => 'Regel ' + (i + 1) + ' verwijderen'" :row-errors="args.rowErrors" error-text="Twee regels hebben hetzelfde type">${ruleRow}</FwRepeater>
                     <FwRepeater :model-value="rules" label="Reiskostenregels" :columns="columns" :create-row="createRow" add-label="Reiskosten type toevoegen" :remove-label="i => 'Regel ' + (i + 1) + ' verwijderen'" disabled>${ruleRow}</FwRepeater>
                     <FwRepeater :model-value="[]" label="Reiskostenregels" :columns="columns" :create-row="createRow" add-label="Reiskosten type toevoegen" :remove-label="i => ''" skeleton />
                 </div>
+                </template>
             </SurfaceGrid>
         `,
     }),
