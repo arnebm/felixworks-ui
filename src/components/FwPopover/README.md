@@ -60,6 +60,7 @@ It replaces the app's 191 `vue3-popper` `<Popper>` uses in 75 files (186 open on
 | `title` | string | Turns on the form layout (`click` only, not with `items`): the visible title of the panel, which also names it. E.g. "Starttijd instellen". |
 | `description` | string | Form layout: one muted line under the title, e.g. who it applies to ("3 medewerkers geselecteerd") or what a confirmation changes. |
 | `closeOnSelect` | boolean, default `true` | Close after a menu row was chosen, and give the focus back to the trigger. |
+| `inline` | boolean | The panel in place and open, without trigger, positioning, focus moves or outside-click closing: for docs, previews and design canvases. The trigger slot isn't rendered. |
 | `disabled` | boolean | Never opens; an open panel closes. The trigger stays as it is (disable the button itself if it can't be used). |
 
 Menu rows: `key` (emitted with `select`), `label`, `icon` (Phosphor, 24px) with `iconWeight`, `description` (a muted second line), `heading` (a group caption above the row: a heading starts a new group, with a divider above it except at the top), `separator` (a divider above the row without a caption), `disabled` (dimmed, still reachable with the arrow keys, does nothing) and `danger` (a destructive action: label and icon in the danger colour, a red tint on hover).

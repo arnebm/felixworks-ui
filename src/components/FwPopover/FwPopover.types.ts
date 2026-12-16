@@ -58,6 +58,8 @@ export interface FwPopoverProps {
     description?: string
     /** Never opens; an open panel closes. The trigger itself stays as it is. */
     disabled?: boolean
+    /** Renders the panel in place and open, without trigger, positioning or outside-click closing: for docs, previews and designs. */
+    inline?: boolean
     /** Rows of a menu (`click` only). Leave it out and use the default slot for free content. */
     items?: FwPopoverItem[]
     /** Where the panel opens. It flips to the other side when there is no room and slides along the screen edge. */

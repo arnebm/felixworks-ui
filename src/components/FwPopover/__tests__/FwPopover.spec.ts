@@ -447,4 +447,21 @@ describe('FwPopover', () => {
         expect(wrapper.attributes('aria-busy')).toBeUndefined()
         expect(wrapper.find('.fw-skeleton').exists()).toBe(false)
     })
+
+    it('inline: renders the panel open in place, without trigger or outside-click closing', async () => {
+        const wrapper = mount(FwPopover, {
+            attachTo: document.body,
+            props: { inline: true, title: 'Starttijd instellen' },
+            slots: { default: '<input class="field">' },
+        })
+        await flushPromises()
+        expect(wrapper.classes()).toContain('fw-popover-inline')
+        expect(wrapper.find('.fw-popover-trigger').exists()).toBe(false)
+        expect(wrapper.find('.fw-popover-panel').attributes('style')).toBeUndefined()
+        expect(wrapper.find('.field').exists()).toBe(true)
+        document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+        await flushPromises()
+        expect(wrapper.find('.fw-popover-panel').exists()).toBe(true)
+        expect(document.activeElement).not.toBe(wrapper.find('.fw-popover-panel').element)
+    })
 })

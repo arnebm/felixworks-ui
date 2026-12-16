@@ -119,6 +119,24 @@ export const FormLayout: Story = {
     },
 }
 
+// Inline: the panel in place and open, without trigger or positioning, for docs, previews and design canvases.
+export const Inline: Story = {
+    args: { ariaLabel: undefined, inline: true, items: [], title: 'Starttijd instellen', description: '3 medewerkers geselecteerd' },
+    render: args => ({
+        components: { FwButton, FwPopover, FwTimePicker },
+        setup: () => ({ args, time: ref('09:00') }),
+        template: `
+            <FwPopover v-bind="args">
+                <FwTimePicker v-model="time" label="Starttijd" surface="card" hours-label="Uren" minutes-label="Minuten" open-label="Kies een tijd" />
+                <template #actions>
+                    <FwButton variant="accent" label="Annuleren" />
+                    <FwButton type="submit" label="Toepassen" />
+                </template>
+            </FwPopover>
+        `,
+    }),
+}
+
 // The form layout as a confirmation: no fields. Opening focuses Annuleren, the safe choice.
 export const Confirmation: Story = {
     args: { ariaLabel: undefined, items: [], open: true, title: 'Ziek melden', description: '3 medewerkers krijgen de status Ziek.' },

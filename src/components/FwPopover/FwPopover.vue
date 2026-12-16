@@ -2,6 +2,7 @@
     <div
         ref="root"
         class="fw-popover"
+        :class="{ 'fw-popover-inline': inline }"
         @keydown.esc="onEscape"
         @focusin="onFocusIn"
         @focusout="onFocusOut"
@@ -9,6 +10,7 @@
         @pointerleave="onPointerLeave"
     >
         <span
+            v-if="!inline"
             ref="triggerEl"
             class="fw-popover-trigger"
             @click="onTriggerClick"
@@ -36,11 +38,11 @@
             :aria-labelledby="isForm ? titleId : undefined"
             :aria-describedby="isForm && description ? descriptionId : undefined"
             :tabindex="isHover ? undefined : -1"
-            :style="panelStyle"
+            :style="inline ? undefined : panelStyle"
             @keydown="onPanelKeydown"
         >
             <span
-                v-if="arrow"
+                v-if="arrow && !inline"
                 ref="arrowEl"
                 class="fw-popover-arrow popover-arrow"
                 :style="arrowStyle"
@@ -158,6 +160,7 @@ const props = withDefaults(defineProps<FwPopoverProps>(), {
     ariaLabel: undefined,
     closeOnSelect: true,
     disabled: false,
+    inline: false,
     items: () => [],
     placement: 'bottom-start',
     trigger: 'click',
@@ -196,7 +199,7 @@ const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), selec
 const bootstrapSide: Record<Side, string> = { top: 'top', bottom: 'bottom', left: 'start', right: 'end' }
 
 const isHover = computed(() => props.trigger === 'hover')
-const isOpen = computed(() => open.value && !props.disabled)
+const isOpen = computed(() => props.inline || (open.value && !props.disabled))
 const isMenu = computed(() => !isHover.value && props.items.length > 0)
 const isForm = computed(() => !isHover.value && !isMenu.value && !!props.title)
 const role = computed(() => (isHover.value ? 'tooltip' : isMenu.value ? 'menu' : 'dialog'))
@@ -427,6 +430,7 @@ watch(isOpen, async (value) => {
         cancelClose()
         return
     }
+    if (props.inline) return
     await nextTick()
     listen(true)
     await place()
@@ -438,12 +442,12 @@ onUpdated(syncAria)
 
 onMounted(() => {
     syncAria()
-    if (isOpen.value) {
+    if (isOpen.value && !props.inline) {
         listen(true)
         void place()
     }
     if (!isDev()) return
-    if (!triggerTarget()) console.warn('[FwPopover] The trigger slot needs a focusable element (a button or a link).')
+    if (!props.inline && !triggerTarget()) console.warn('[FwPopover] The trigger slot needs a focusable element (a button or a link).')
     if (!isHover.value && !props.ariaLabel && !props.title) console.warn('[FwPopover] A click popover needs an aria-label or a title: its panel has no visible name.')
     if (props.title && (isHover.value || props.items.length)) console.warn('[FwPopover] title (the form layout) needs trigger="click" and no items.')
     if (isHover.value && props.items.length) console.warn('[FwPopover] Menu items need trigger="click"; a hover panel shows read-only content.')
@@ -686,6 +690,16 @@ onBeforeUnmount(() => {
 @keyframes fw-popover-in {
     from {
         opacity: 0;
+    }
+}
+
+// Inline: the panel in the flow, open, for docs, previews and designs.
+.fw-popover-inline {
+    display: block;
+
+    .fw-popover-panel {
+        position: relative;
+        inset: auto;
     }
 }
 </style>
