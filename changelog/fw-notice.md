@@ -1,2 +1,2 @@
 | 2026-12-09 | #70 | Add FwNotice (Feedback): a short message that stays in place in a page, modal or form, `info`, `warning`, `success` or `danger` by icon shape and colour, an optional title, `surface` `card`. New tokens `color-icon-info` and `color-icon-warning`. For the correction modals in FW-870. | 1796814495-d313 | No |
-| 2026-12-16 | #70 | FwNotice: an `action` slot for one follow-up action under the text (an FwButton `text`, "Markeer als afgehandeld"). | Felixworks Sync PoC `components/FwNotice`, version SPECVER | No |
+| 2026-12-16 | #70 | FwNotice: an `action` slot for one follow-up action under the text (an FwButton `text`, "Markeer als afgehandeld"). | Felixworks Sync PoC `components/FwNotice`, version 1797426593-4d41 | No |
