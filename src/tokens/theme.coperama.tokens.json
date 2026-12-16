@@ -140,7 +140,7 @@
         "$value": "{cyan.400}"
       },
       "inverse": {
-        "$description": "Dark fill for small floating bubbles that sit on any surface: FwTooltip. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card.",
+        "$description": "Dark fill that stays dark on every wall, for things that sit on any surface: FwTooltip's bubble and the toast (FwToast). Text on it is color-text-default-on-inverse. Deep blue on every wall, as in the old design system (surface-inverse). On the blue wall it is the page colour itself, so the bubble relies on shadow-tooltip and its arrow to stand off the page; on a blue card it is darker than the card.",
         "$type": "color",
         "$value": "{blue.900}"
       },
@@ -210,6 +210,11 @@
         "$description": "Focus ring.",
         "$type": "color",
         "$value": "{blue.900}"
+      },
+      "default-focus-on-inverse": {
+        "$description": "Focus ring on color-bg-inverse: the toast's buttons. 10.1:1 on blue-900.",
+        "$type": "color",
+        "$value": "{cyan.400}"
       },
       "default-strong": {
         "$description": "Stronger dividers and selected tab lines.",
@@ -331,7 +336,7 @@
         "$value": "{grey.600}"
       },
       "default-on-inverse": {
-        "$description": "Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900.",
+        "$description": "Text on color-bg-inverse: the tooltip text and the toast's title, message and buttons. White on every wall, 16.1:1 on blue-900.",
         "$type": "color",
         "$value": "{white}"
       },

@@ -89,6 +89,7 @@ export const themes = {
         "color-border-danger-strong": "#dc3545",
         "color-border-default": "#dddddd",
         "color-border-default-focus": "#03233a",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
         "color-border-field": "#737373",
@@ -210,6 +211,7 @@ export const themes = {
         "color-border-danger-strong": "#eb564f",
         "color-border-default": "#18344a",
         "color-border-default-focus": "#4be1e1",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#2f4053",
         "color-border-default-subtle": "#18344a",
         "color-border-field": "#eaeaea",
@@ -331,6 +333,7 @@ export const themes = {
         "color-border-danger-strong": "#dc3545",
         "color-border-default": "#dddddd",
         "color-border-default-focus": "#03233a",
+        "color-border-default-focus-on-inverse": "#4be1e1",
         "color-border-default-strong": "#aeaeae",
         "color-border-default-subtle": "#eaeaea",
         "color-border-field": "#737373",
@@ -426,6 +429,10 @@ export const tokens = {
         "popover-form-width": "380px",
         "popover-max-width": "420px",
         "popover-min-width": "240px"
+    },
+    "toast": {
+        "toast-edge-width": "4px",
+        "toast-width": "520px"
     },
     "tooltip": {
         "tooltip-max-width": "320px"
