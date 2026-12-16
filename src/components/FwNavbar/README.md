@@ -2,6 +2,8 @@
 
 The dark bar at the top of every screen: the logo, the menu button or the main links, the page title, the page's actions and the signed-in user (Figma: Page elements > Navbar).
 
+> **Design only, for now.** FwNavbar is used in designs and in the design system, to show how the top bar should look and behave. Felixworks-Frontend keeps `Navbar.vue` with its `btn-outline-light` page actions for now: don't switch the app to FwNavbar or rebuild it one to one from a design. Build that part with the app's own version and the content inside it (fields, buttons, texts) with the library components the design uses. FwNavbar may be merged, released and synced like any other component; that doesn't change this. See "Design-only components" in the [design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) README.
+
 Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwNavbar`, version 1796389927-1c91.
 
 It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the centred `<h1>` page title and the `#navbar-right-btn` slot that the views teleport their `btn-outline-light` actions into) and the global `.navbar` and `.nav-link` styles in `_navbar.scss`. The main menu itself (`MenuModal`, the old spec's FwMenu) and the "logged in as" bar under it stay out: the menu button opens the app's menu, and the backoffice bar is the app's own.
