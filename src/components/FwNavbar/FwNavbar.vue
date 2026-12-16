@@ -217,7 +217,7 @@ const props = withDefaults(defineProps<FwNavbarProps>(), {
 })
 
 const slots = defineSlots<{
-    /** Page actions at the end of the bar: FwButtons, a dropdown. Every FwButton here gets the bar's look: white text, cyan with a cyan outline on hover. */
+    /** Page actions at the end of the bar: FwButtons with `variant="outline-inverse"` (white text, cyan with a cyan outline on hover), a dropdown. */
     actions?(): unknown
     /** The logo at the start of the bar (the Felixworks or Coperama logo, as the app chooses), optionally a link home. */
     logo?(): unknown
@@ -366,6 +366,9 @@ onMounted(() => {
     }
     if (isDev() && hasItems.value && !props.menuLabel) {
         console.warn('[FwNavbar] A navbar with items needs a menuLabel: the items fold behind the menu button on a narrow bar.')
+    }
+    if (isDev() && root.value?.querySelector('.fw-navbar-actions .fw-button:not(.fw-button-outline-inverse)')) {
+        console.warn('[FwNavbar] Page actions are FwButton variant="outline-inverse": other variants are made for a light surface.')
     }
 })
 
@@ -524,28 +527,10 @@ onBeforeUnmount(() => {
     align-items: center;
 }
 
-// Page actions look like the app's: white text on the bar, cyan text and a 1px cyan outline on hover (the border is
-// always there, transparent, so nothing shifts). Whatever FwButton variant the app passes, the bar decides the look.
+// Page actions are FwButton `outline-inverse`, which has the bar's look (white text; cyan text and a 1px cyan outline
+// on hover). The bar only tightens their padding to the items' `space-3`.
 .fw-navbar .fw-navbar-actions .btn.fw-button {
     --bs-btn-padding-x: var(--space-3);
-    --bs-btn-bg: transparent;
-    --bs-btn-color: var(--color-text-default-on-inverse);
-    --bs-btn-border-color: transparent;
-    --bs-btn-hover-bg: transparent;
-    --bs-btn-hover-color: var(--navbar-item-color-hover);
-    --bs-btn-hover-border-color: var(--navbar-item-color-hover);
-    --bs-btn-active-bg: transparent;
-    --bs-btn-active-color: var(--navbar-item-color-hover);
-    --bs-btn-active-border-color: var(--navbar-item-color-hover);
-    --bs-btn-disabled-bg: transparent;
-    --bs-btn-disabled-color: var(--color-text-default-on-inverse);
-    --bs-btn-disabled-border-color: transparent;
-
-    @include focus-ring($color: var(--color-border-default-focus-on-inverse));
-
-    .fw-button-label {
-        text-decoration: none;
-    }
 }
 
 .fw-navbar-user {

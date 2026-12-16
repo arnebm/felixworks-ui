@@ -157,6 +157,16 @@ describe('FwNavbar', () => {
         expect(wrapper.find('.fw-navbar-start nav').exists()).toBe(true)
     })
 
+    it('warns in development about an action that is not FwButton outline-inverse', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+        navbar({}, { slots: { actions: '<button class="btn fw-button fw-button-outline">Exporteren</button>' } })
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('outline-inverse'))
+        warn.mockClear()
+        navbar({}, { slots: { actions: '<button class="btn fw-button fw-button-outline-inverse">Exporteren</button>' } })
+        expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('outline-inverse'))
+        warn.mockRestore()
+    })
+
     it('renders the logo and actions slots', () => {
         const wrapper = navbar({}, { slots: { logo: '<img alt="Felix" src="logo.svg">', actions: '<button class="export">Exporteren</button>' } })
 
