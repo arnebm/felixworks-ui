@@ -51,4 +51,15 @@ describe('FwNotice', () => {
         expect(wrapper.classes()).toContain('extra')
         expect(wrapper.attributes('id')).toBe('notice')
     })
+
+    it('shows the action slot under the text, and nothing without it', () => {
+        const wrapper = mount(FwNotice, {
+            slots: { default: 'Uren afgekeurd', action: '<button type="button">Markeer als afgehandeld</button>' },
+        })
+
+        const action = wrapper.find('.fw-notice-action')
+        expect(action.find('button').text()).toBe('Markeer als afgehandeld')
+        expect(action.element.previousElementSibling?.classList).toContain('fw-notice-text')
+        expect(mount(FwNotice, { slots: { default: 'Tekst' } }).find('.fw-notice-action').exists()).toBe(false)
+    })
 })

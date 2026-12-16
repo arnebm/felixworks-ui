@@ -1,3 +1,4 @@
+import FwButton from '../FwButton/FwButton.vue'
 import FwNotice from './FwNotice.vue'
 import SurfaceGrid from '../../storybook/SurfaceGrid.vue'
 
@@ -51,6 +52,34 @@ export const Success: Story = {
 
 export const Danger: Story = {
     args: { title: 'Deze uren kunnen niet meer worden gecorrigeerd', variant: 'danger' },
+}
+
+// The rejection message in the Urenlijst: a follow-up action under the text.
+export const WithAction: Story = {
+    args: { title: '', variant: 'danger' },
+    render: args => ({
+        components: { FwButton, FwNotice },
+        setup: () => ({ args }),
+        template: `
+            <div style="max-width: 32rem">
+                <FwNotice v-bind="args">
+                    Afgekeurd door AenF Horeca Uitzendbureau: de eindtijd klopt niet.
+                    <template #action>
+                        <FwButton variant="text" label="Markeer als afgehandeld" />
+                    </template>
+                </FwNotice>
+            </div>
+        `,
+    }),
+}
+
+export const SurchargeWarning: Story = {
+    args: { title: '', variant: 'warning' },
+    render: args => ({
+        components: { FwNotice },
+        setup: () => ({ args }),
+        template: '<div style="max-width: 32rem"><FwNotice v-bind="args">Deze dienst valt (deels) in een toeslagperiode. De toeslag wordt automatisch berekend.</FwNotice></div>',
+    }),
 }
 
 export const WithoutTitle: Story = {

@@ -17,6 +17,12 @@
             <span class="fw-notice-text">
                 <slot />
             </span>
+            <div
+                v-if="slots.action"
+                class="fw-notice-action"
+            >
+                <slot name="action" />
+            </div>
         </div>
     </div>
 </template>
@@ -33,7 +39,9 @@ withDefaults(defineProps<FwNoticeProps>(), {
     variant: 'info',
 })
 
-defineSlots<{
+const slots = defineSlots<{
+    /** One follow-up action under the text, usually an FwButton `text` ("Markeer als afgehandeld"). */
+    action?(): unknown
     /** The text (translated); it may hold a link. */
     default?(): unknown
 }>()
@@ -97,6 +105,13 @@ const icons: Record<FwNoticeVariant, PhosphorIconName> = {
 
 .fw-notice-text {
     font: var(--type-body-md);
+}
+
+.fw-notice-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
 }
 
 // High contrast drops the fill: a real border, the icon in the text colour.
