@@ -2,6 +2,8 @@
 
 A dialog over the page for a short task that has to be finished or cancelled before you go on: a confirmation, a small form, a choice (Figma: Modal).
 
+> **Design only, for now.** FwModal is used in designs and in the design system, to show how a modal should look and behave. Felixworks-Frontend keeps `BootstrapModal` and the modal markup in `components/popup/modals` for now: don't switch the app to FwModal or rebuild it one to one from a design. Build that part with the app's own version and the content inside it (fields, buttons, texts) with the library components the design uses. FwModal may be merged, released and synced like any other component; that doesn't change this. See "Design-only components" in the [design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) README.
+
 Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwModal`, version 1796406824-85f3.
 
 It replaces the app's `BootstrapModal` wrapper and the `.modal-dialog` / `.modal-content` / `.modal-header` / `.modal-body` / `.modal-footer` markup that 87 modals in `components/popup/modals` repeat by hand, the `.form-modal` widths (`modal-medium`, `modal-large`, `modal-wide`, `modal-extra-wide`) and the `blue-wall` content class. It stays a Bootstrap modal: Bootstrap's plugin opens it, draws the backdrop, locks the page scroll and traps focus, as in the app today. Long forms belong on a page, not in a modal.
