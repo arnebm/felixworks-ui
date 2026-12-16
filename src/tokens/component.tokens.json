@@ -113,9 +113,9 @@
       "$value": "56px"
     },
     "item-color-hover": {
-      "$description": "FwNavbar: the text of an item and of the menu and user buttons on hover, cyan as in the app (10.1:1 on color-bg-inverse).",
+      "$description": "FwNavbar: the text of an item and of the menu and user buttons on hover: color-text-default-hover-on-inverse (cyan as in the app, 10.1:1 on color-bg-inverse), the same as FwButton outline-inverse in the actions.",
       "$type": "color",
-      "$value": "{cyan.400}"
+      "$value": "{color.text.default-hover-on-inverse}"
     },
     "skeleton": {
       "$description": "FwNavbar: the skeleton fill on the dark bar, on every wall (the blue wall's color-bg-skeleton).",

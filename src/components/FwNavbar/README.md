@@ -14,7 +14,7 @@ It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the ce
     :menu-label="t('general.buttons.menu')" :title="pageTitle">
     <template #logo><FelixLogo /></template>
     <template #actions>
-        <FwButton icon-left="plus" :label="t('events.new')" @click="createEvent" />
+        <FwButton variant="outline-inverse" icon-left="plus" :label="t('events.new')" @click="createEvent" />
     </template>
 </FwNavbar>
 
@@ -46,7 +46,7 @@ It replaces the app's `Navbar.vue` (`.navbar.blue-wall`: the menu toggle, the ce
 
 Events: `update:modelValue` (an item was chosen), `update:menuOpen`.
 
-Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app picks it), `title`, `actions` (the page's buttons: any FwButton gets the bar's look, white text that turns cyan with a 1px cyan outline on hover, as the app's page action; a dropdown such as Exporteren shows a filled `caret-down` in the `icon-right` slot), `user-menu` (the rows of the user menu, `<li>` with a `.dropdown-item`; it makes the user a button that opens Bootstrap's dropdown).
+Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app picks it), `title`, `actions` (the page's buttons: FwButton `variant="outline-inverse"`, white text that turns cyan with a 1px cyan outline on hover, as the app's page action; the bar tightens their padding to `space-3`, and warns in development about another variant; a dropdown such as Exporteren shows a filled `caret-down` in the `icon-right` slot), `user-menu` (the rows of the user menu, `<li>` with a `.dropdown-item`; it makes the user a button that opens Bootstrap's dropdown).
 
 ## Look
 
@@ -57,7 +57,7 @@ Slots: `logo` (the Felixworks or Coperama logo, optionally a link home; the app 
 | Item, menu button | `type-label-md` in `color-text-default-on-inverse` (white, 16.1:1), at least `size-control-md` (40px) high, `space-3` padding, `radius-md`, a `size-icon-md` icon `space-2` before the label. Without `items` the menu button ends in a filled `caret-down` (`caret-up` while the menu is open), as in the app. Hover: `navbar-item-color-hover` (cyan, 10.1:1), as in the app. |
 | Current item | a 2px (`border-width-2`) line in `color-bg-accent` under the label: orange on Beige and Blue (7.6:1 on the bar), teal on Coperama (4.7:1). |
 | Title | `type-heading-sm` at `font-weight-medium` in `navbar-title-color` (cyan, 10.1:1), centred in the bar, not in the space between the groups: the bar is three columns and both side columns get the width of the wider side. One line; a long title truncates with an ellipsis and never overlaps either side. When the bar is too narrow for two equal sides, each side keeps its own width and the title moves towards the shorter side. Spec version 1797418253-d0b9. |
-| Actions | `space-2` apart, before the user. |
+| Actions | FwButton `outline-inverse`, `space-3` padding (as the items), `space-2` apart, before the user. |
 | User | FwAvatar `sm`, `space-3` to the name (`type-label-md`, white) and `userDetail` (`type-caption` in `navbar-text-muted`, 7.0:1). With a user menu a filled `caret-down` follows; it turns while the menu is open, and the user gets the cyan hover. |
 | User menu | Bootstrap's `.dropdown-menu`, aligned to the end: `color-bg-inverse`, `radius-md`, `shadow-card`, rows in `type-body-md`, white, hover `navbar-bg-hover`. |
 | Focus | the focus ring in `color-border-default-focus-on-inverse` (cyan) on the dark fill; the user menu rows have it inside. |
@@ -84,12 +84,12 @@ The bar is the same navy on every wall, so on the blue wall it stands on the pag
 
 ## Baseline components
 
-FwAvatar (`sm`, and its skeleton), FwIcon, FwSkeleton. Bootstrap's Dropdown for the user menu. The items and the menu button are their own: FwButton has no variant for a nav link with a current-page line and the cyan hover on the dark bar. The actions are the app's FwButtons in a slot.
+FwAvatar (`sm`, and its skeleton), FwIcon, FwSkeleton. Bootstrap's Dropdown for the user menu. The items and the menu button are their own: FwButton has no variant for a nav link with a current-page line and the cyan hover on the dark bar. The actions are the app's FwButtons (`outline-inverse`) in a slot.
 
 ## Tokens
 
 - New theme tokens (provisional in the design system, promoted here): `color-bg-inverse` (`blue-900` on every theme), `color-text-default-on-inverse` (`white`), `color-border-default-focus-on-inverse` (`cyan-400`).
-- New component tokens: `navbar-height` (56px), `navbar-title-color` and `navbar-item-color-hover` (`cyan-400`), `navbar-bg-hover` (`blue-800`), `navbar-text-muted` (`slate-300`), `navbar-skeleton` (`blue-700`) and `navbar-skeleton-shine` (`blue-600`).
+- New component tokens: `navbar-height` (56px), `navbar-title-color` (`cyan-400`), `navbar-item-color-hover` (`color-text-default-hover-on-inverse`, the cyan FwButton `outline-inverse` uses), `navbar-bg-hover` (`blue-800`), `navbar-text-muted` (`slate-300`), `navbar-skeleton` (`blue-700`) and `navbar-skeleton-shine` (`blue-600`).
 - Existing: `color-icon-default-on-inverse`, `color-bg-accent`, `shadow-tooltip`, `shadow-card`, `space-*`, `radius-md`, `border-width-*`, `size-control-*`, `size-icon-*`, `type-label-md`, `type-heading-sm`, `type-caption`, `type-body-md`, `font-weight-medium`, `focus-ring-*`, `motion-*`.
 
 ## Open questions

@@ -23,8 +23,8 @@ function template(width = '') {
             <FwNavbar v-bind="args" @update:model-value="setValue" @update:menu-open="setOpen">
                 <template #logo>${logo}</template>
                 <template v-if="actions" #actions>
-                    <FwButton variant="text" label="Exporteren"><template #icon-right><FwIcon name="caret-down" weight="fill" size="sm" /></template></FwButton>
-                    <FwButton variant="outline" icon-left="plus" label="Nieuw evenement" />
+                    <FwButton variant="outline-inverse" label="Exporteren"><template #icon-right><FwIcon name="caret-down" weight="fill" size="sm" /></template></FwButton>
+                    <FwButton variant="outline-inverse" icon-left="plus" label="Nieuw evenement" />
                 </template>
                 <template v-if="userMenu" #user-menu>
                     <li><a class="dropdown-item" href="#profiel">Mijn profiel</a></li>
