@@ -56,7 +56,11 @@ watchEffect(() => {
     display: inline-flex;
     gap: var(--space-1);
     align-items: center;
+    justify-content: center;
     box-sizing: border-box;
+
+    // A single digit (a counter) stays at least as wide as it is high.
+    min-width: calc(var(--type-body-sm-line-height) + 2 * var(--space-0-5));
     max-width: 100%;
     padding: var(--space-0-5) var(--space-2);
     border-radius: var(--radius-md);
@@ -69,6 +73,7 @@ watchEffect(() => {
 
 .fw-badge-sm {
     gap: var(--space-0-5);
+    min-width: calc(var(--type-caption-line-height) + 2 * var(--space-0-5));
     padding: var(--space-0-5) var(--space-1-5);
     font: var(--type-caption);
 }
@@ -82,7 +87,12 @@ watchEffect(() => {
 .fw-badge-info { --fw-badge-bg: var(--color-bg-info-subtle); }
 .fw-badge-progress { --fw-badge-bg: var(--color-bg-progress-subtle); }
 .fw-badge-success { --fw-badge-bg: var(--color-bg-success-subtle); }
-.fw-badge-warning { --fw-badge-bg: var(--color-bg-warning-subtle); }
+
+.fw-badge-warning {
+    --fw-badge-bg: var(--color-bg-warning-subtle);
+    --fw-badge-fg: var(--color-text-warning);
+}
+
 .fw-badge-danger { --fw-badge-bg: var(--color-bg-danger-subtle); }
 .fw-badge-plain { --fw-badge-bg: var(--color-bg-card); }
 
