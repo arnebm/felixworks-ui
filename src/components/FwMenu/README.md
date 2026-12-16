@@ -2,6 +2,8 @@
 
 The main menu that the navbar's menu button opens: a dark panel with an accent cap, up to four large shortcut tiles, groups of links in two columns and the language choice. One component for every role: the app passes the client, agency, backoffice or location manager menu as `tiles` and `groups`. A Bootstrap modal under the navbar; a bottom sheet on a phone.
 
+> **Design only, for now.** FwMenu is used in designs and in the design system, to show how the menu that opens from the navbar should look and behave. Felixworks-Frontend keeps `MenuModal.vue` for now: don't switch the app to FwMenu or rebuild it one to one from a design. Build that part with the app's own version and the content inside it (fields, buttons, texts) with the library components the design uses. FwMenu may be merged, released and synced like any other component; that doesn't change this. See "Design-only components" in the [design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D) README.
+
 Built from spec: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), `components/FwMenu`, version 1796635366-6d38 (itself the old design system's FwMenu brought to this system's rules).
 
 ## Use
