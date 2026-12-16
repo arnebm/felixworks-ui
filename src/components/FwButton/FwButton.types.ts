@@ -12,6 +12,7 @@ import type { PhosphorIconName } from '../FwIcon/phosphor-icons'
  * - `clear`: low emphasis, no fill, in the accent text colour.
  * - `text`: no fill, underlined, in the text colour: inline actions and icon buttons in rows and cards.
  * - `outline`: no fill, a 1px frame in the text colour.
+ * - `outline-inverse`: on a dark surface (`color-bg-inverse`, the navbar) only: white text, cyan text and a 1px cyan frame on hover.
  */
 export type FwButtonVariant =
   | 'accent'
@@ -19,6 +20,7 @@ export type FwButtonVariant =
   | 'danger'
   | 'dark'
   | 'outline'
+  | 'outline-inverse'
   | 'primary'
   | 'secondary'
   | 'success'

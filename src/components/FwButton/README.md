@@ -2,7 +2,7 @@
 
 The button of Felixworks: ten variants, two sizes, a link mode, loading and toggle states. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c. `outline-inverse`: Felixworks Sync PoC, version SPECVER.
 
 ## Use
 
@@ -31,6 +31,9 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 | `clear` | Low emphasis, in the accent text colour (navy on beige, orange on blue) | transparent / `color-text-accent`, `color-bg-default-hover` |
 | `text` | Inline actions, and icon buttons in rows and cards; underlined | transparent / `color-text-default`, `color-bg-default-hover` |
 | `outline` | A neutral action with a frame, such as the wide "add" row | transparent / `color-text-default` with a 1px frame, `color-bg-default-hover` |
+| `outline-inverse` | Page actions on a dark surface (`color-bg-inverse`): the navbar's "Nieuw evenement" and "Exporteren", the app's `btn-outline-light`. **Dark surfaces only:** its white text disappears on a page or card | transparent / `color-text-default-on-inverse`; hover and pressed: `color-text-default-hover-on-inverse` (cyan) for the text and a 1px frame, no fill. Focus ring `color-border-default-focus-on-inverse` |
+
+`outline-inverse` looks the same on every wall, because `color-bg-inverse` is navy on every wall: white 16.1:1, cyan 10.1:1. Its frame is always there, transparent at rest, so nothing shifts on hover.
 
 On hover a button with dark text gets lighter and one with light text darker, so the text never loses contrast. Pressed keeps the hover fill and moves the button 1px down.
 

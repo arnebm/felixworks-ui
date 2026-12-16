@@ -28,6 +28,12 @@ describe('FwButton', () => {
         expect(wrapper.classes()).toEqual(expect.arrayContaining(['fw-button-danger', 'fw-button-sm']))
     })
 
+    it('has an outline-inverse variant for dark surfaces', () => {
+        const wrapper = mount(FwButton, { props: { label: 'Nieuw evenement', variant: 'outline-inverse' } })
+
+        expect(wrapper.classes()).toContain('fw-button-outline-inverse')
+    })
+
     it('passes the native type', () => {
         const wrapper = mount(FwButton, { props: { label: 'Opslaan', type: 'submit' } })
 
