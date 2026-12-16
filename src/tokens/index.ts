@@ -126,6 +126,7 @@ export const themes = {
         "color-text-highlight": "#03233a",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
+        "color-text-warning": "#be6500",
         "shadow-card": "0 16px 16px #0000000d",
         "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"
@@ -256,6 +257,7 @@ export const themes = {
         "color-text-highlight": "#4be1e1",
         "color-text-muted": "#a4acb3",
         "color-text-success": "#86ce8f",
+        "color-text-warning": "#fe9a28",
         "shadow-card": "0 16px 16px #0000000d",
         "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"
@@ -386,6 +388,7 @@ export const themes = {
         "color-text-highlight": "#03233a",
         "color-text-muted": "#5d7080",
         "color-text-success": "#198754",
+        "color-text-warning": "#be6500",
         "shadow-card": "0 16px 16px #0000000d",
         "shadow-floating": "0 0 6px #00000026",
         "shadow-tooltip": "2px 4px 4px #00000026"

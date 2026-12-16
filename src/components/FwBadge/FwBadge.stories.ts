@@ -49,6 +49,37 @@ export const Tones: Story = {
     }),
 }
 
+// Settings and planning labels from the app: "Standaard" and "Pauzetijden ontbreken".
+export const SettingsLabels: Story = {
+    render: () => ({
+        components: { FwBadge },
+        setup: () => ({ row }),
+        template: `
+            <div :style="row">
+                <FwBadge label="Standaard" />
+                <FwBadge tone="warning" icon="warning" label="Pauzetijden ontbreken" />
+            </div>
+        `,
+    }),
+}
+
+// A counter, like the new applicants next to Felix Connect in the menu: one digit is as wide as it is high.
+// A bare number says little to a screen reader: add what it counts as visually hidden text next to it.
+export const Counter: Story = {
+    render: () => ({
+        components: { FwBadge },
+        setup: () => ({ row }),
+        template: `
+            <div :style="row">
+                <span>Felix Connect</span>
+                <FwBadge tone="accent" label="4" /><span class="visually-hidden">nieuwe reacties</span>
+                <FwBadge tone="accent" label="12" />
+                <FwBadge tone="accent" size="sm" label="3" />
+            </div>
+        `,
+    }),
+}
+
 export const Small: Story = {
     args: { size: 'sm', label: 'Ketenreeks' },
 }
