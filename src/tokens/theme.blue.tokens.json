@@ -145,7 +145,7 @@
         "$value": "{blue.900}"
       },
       "muted": {
-        "$description": "Muted fill for small parts on the field, the wall or a card: the chips in FwMultiSelect. Text in color-text-default on it.",
+        "$description": "Muted fill for small parts on the field, the wall or a card (the chips in FwMultiSelect), and for a disabled FwCard. Text in color-text-default on it; color-text-muted is 3.9:1 on beige and Coperama, allowed only in inactive content such as a disabled card.",
         "$type": "color",
         "$value": "{blue.700}"
       },
