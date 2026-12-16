@@ -248,6 +248,23 @@ onMounted(() => {
         --bs-btn-disabled-border-color: currentcolor;
     }
 
+    // On a dark surface only (color-bg-inverse, the navbar): white text, no fill; on hover cyan text and a 1px cyan
+    // frame, no fill. The border is always there, transparent at rest, so nothing shifts. The app's btn-outline-light.
+    &.fw-button-outline-inverse {
+        --bs-btn-bg: transparent;
+        --bs-btn-color: var(--color-text-default-on-inverse);
+        --bs-btn-hover-bg: transparent;
+        --bs-btn-hover-color: var(--color-text-default-hover-on-inverse);
+        --bs-btn-hover-border-color: var(--color-text-default-hover-on-inverse);
+        --bs-btn-active-bg: transparent;
+        --bs-btn-active-color: var(--color-text-default-hover-on-inverse);
+        --bs-btn-active-border-color: var(--color-text-default-hover-on-inverse);
+        --bs-btn-disabled-bg: transparent;
+        --bs-btn-disabled-color: var(--color-text-default-on-inverse);
+
+        @include focus-ring($color: var(--color-border-default-focus-on-inverse));
+    }
+
     &.fw-button-text {
         @include transparent(var(--color-text-default));
 

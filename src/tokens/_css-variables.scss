@@ -178,6 +178,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -201,6 +202,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-hover-on-inverse: var(--cyan-400); /* Text on color-bg-inverse on hover: FwButton outline-inverse (with its outline) and the navbar's items. Cyan as in the app, 10.1:1 on blue-900. The same on every wall. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
@@ -251,6 +253,7 @@
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline on the dark field. */
@@ -274,6 +277,7 @@
   --color-text-danger: var(--red-500); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--white); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--slate-600); /* Disabled text. */
+  --color-text-default-hover-on-inverse: var(--cyan-400); /* Text on color-bg-inverse on hover: FwButton outline-inverse (with its outline) and the navbar's items. Cyan as in the app, 10.1:1 on blue-900. The same on every wall. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--blue-900); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--cyan-400); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
@@ -324,6 +328,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse, on every wall: cyan, 10.1:1 on navy. Used through the focus-ring mixin's $color. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -347,6 +352,7 @@
   --color-text-danger: var(--red-800); /* Error messages. Red-600 is 4.2:1 on beige, so beige uses red-800. Known gap: red-500 on color-bg-card (blue) is 4.2:1. */
   --color-text-default: var(--blue-900); /* Body text, labels and headings. */
   --color-text-default-disabled: var(--grey-600); /* Disabled text. */
+  --color-text-default-hover-on-inverse: var(--cyan-400); /* Text on color-bg-inverse on hover: FwButton outline-inverse (with its outline) and the navbar's items. Cyan as in the app, 10.1:1 on blue-900. The same on every wall. */
   --color-text-default-on-inverse: var(--white); /* Text on color-bg-inverse: the tooltip text. White on every wall, 16:1 on blue-900. */
   --color-text-default-selected: var(--white); /* Text on color-bg-accent-selected: the selected day, week or month of FwCalendar. The text twin of color-icon-default-selected. 5.1:1 or more. */
   --color-text-highlight: var(--blue-900); /* Highlighted titles and icons, and the dot of an applied filter (FwFilterDropdown). Cyan on blue only: cyan on beige is 1.4:1, so navy there. */
