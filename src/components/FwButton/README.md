@@ -2,7 +2,7 @@
 
 The button of Felixworks: ten variants, two sizes, a link mode, loading and toggle states. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c. `outline-inverse`: Felixworks Sync PoC, version SPECVER.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c. `outline-inverse`: Felixworks Sync PoC, version 1797428624-1a1d.
 
 ## Use
 
