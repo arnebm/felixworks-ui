@@ -48,7 +48,7 @@ A `ds-sync` PR that brings the design system's changes into the repo.
    - A new font in `type.fonts`: read the file from the design system (`read` with `path` `project/fonts/<file>`) into `src/fonts/`.
    - A removed token: the converter keeps it and says so. Remove it with `--prune` only when the designer meant to remove it, and only after `grep -r "<name>" src` finds no use. Removing it is a breaking change.
 4. **Components.** For each component the designer changed (from step 3 of `status`, else ask): read `project/components/<Comp>/README.md`, `preview.html` and its part of `components/index.d.ts`, then follow AGENTS.md "Building a component from the spec". Use `yarn new:component` for a new one. Rebuild, never copy. Domain components (`FwHoursTable` and similar) are reference designs only. Where the build has to differ from the spec, add it to "Differences from the spec" in the README.
-5. **Records.** A row under `## Unreleased` in `CHANGELOG.md`: date, `ds-sync`, the change, the spec column `<design system title> <what>, version <version>`, and Breaking. Component READMEs name the version they were built from.
+5. **Records.** A new file `changelog/<topic>.md` (never a row in `CHANGELOG.md`) with one table row: date, `ds-sync`, the change, the spec column `<design system title> <what>, version <version>`, and Breaking. Component READMEs name the version they were built from.
 6. **Checks.** All of these must pass: `yarn lint:check`, `yarn stylelint`, `yarn type-check`, `yarn vitest run`, `yarn build-only`. Then run `yarn tokens` and `git diff --exit-code src/tokens`: CI fails on drift.
 7. **PR.** Show the user what changed and ask before you commit, push and open the PR. Commit `[ds-sync] <summary>`, push, then `gh pr create --label ds-sync` with the PR template filled in: direction design → code, tokens changed, components affected, design system version.
 8. Tell the user: a developer reviews, the designer checks Storybook, and after the merge run `/ds-sync mark-synced` and, when the change touches the package, release it (`yarn release`, AGENTS.md "Releases").
@@ -81,5 +81,5 @@ After a `design-to-code` PR merged. `sha` = the merge commit (`gh pr view <n> --
 - `main` wins a conflict. The side that syncs second redoes its change on top of `main`.
 - `meta.ref` is the commit actually applied, never a later one.
 - Don't edit generated files (`src/tokens/_css-variables.scss`, `_font-faces.scss`, `index.ts`) or the design system's generated `tokens.css`, `manifest.json` and `api/` files.
-- A removed or renamed prop, token or event is breaking: say so in the CHANGELOG row and the PR.
+- A removed or renamed prop, token or event is breaking: say so in the changelog file and the PR.
 - Ask before anything outward-facing that the user's request didn't cover: pushing, opening a PR, publishing to the design system.

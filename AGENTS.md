@@ -106,7 +106,7 @@ The CSS name is the path in kebab case: `color.bg.field` becomes `--color-bg-fie
 5. **Stories:** keep the generated `Themes` story (every theme in `src/tokens` side by side, each on the page and on a card, through `src/storybook/SurfaceGrid.vue`; its slot gets `surface` and `theme`) and add one story per variant and state in the spec (default, hover/focus where defined, disabled, loading, error, empty, and `Skeleton`), and show the skeleton in the `Themes` story too. Use the title prefix of the spec's group. For components with v-model, use the `useArgs` render pattern so the Controls panel stays in sync. Call `useArgs()` in the story's `render` function, not in Vue's `setup()`: Storybook hooks only work while the story renders, and calling one in `setup()` breaks the docs page.
 6. **Tests:** cover the public behaviour: props, emitted events, v-model, slots, keyboard, attribute forwarding, ARIA wiring and the skeleton (`aria-busy`, FwSkeleton shapes, no interactive elements). Test through the DOM with `@vue/test-utils`, not through component internals.
 7. **README:** when to use it, and the spec version it was built from.
-8. **Changelog:** add a `CHANGELOG.md` entry that names the spec version it implements.
+8. **Changelog:** add `changelog/<branch-topic>.md` with a row that names the spec version it implements ([changelog/README.md](changelog/README.md)). Never edit `CHANGELOG.md` in a PR: only `yarn release` writes it.
 9. Where the build has to differ from the spec (accessibility, a technical constraint), note it under "Differences from the spec" in the README and in the PR, and ask design to update the spec.
 
 ## Changing tokens or components
@@ -118,13 +118,13 @@ The `/ds-sync` skill ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/S
 **Design → code**
 
 1. The designer changes the artifact.
-2. `/ds-sync design-to-code` brings the changes into a `ds-sync` PR: tokens through `yarn ds:tokens from-artifact`, components rebuilt to the rules here (stories, tests, README "built from" version), a `CHANGELOG.md` row naming the artifact version. The designer or a developer runs it.
+2. `/ds-sync design-to-code` brings the changes into a `ds-sync` PR: tokens through `yarn ds:tokens from-artifact`, components rebuilt to the rules here (stories, tests, README "built from" version), a `changelog/` file naming the artifact version. The designer or a developer runs it.
 3. A developer reviews; the designer checks the result in Storybook.
 4. Merge, then release (see below). `/ds-sync mark-synced` sets the artifact's `meta.ref` to the merged commit.
 
 **Code → design**
 
-1. A developer changes tokens or a component in a `ds-sync` PR, with stories, tests and a `CHANGELOG.md` entry as usual.
+1. A developer changes tokens or a component in a `ds-sync` PR, with stories, tests and a `changelog/` file as usual.
 2. After merge, `/ds-sync code-to-design` applies what the artifact is missing and sets its `meta.ref` to the commit applied. No PR on this repo. What it applies:
 
    ```sh
@@ -141,7 +141,7 @@ The `/ds-sync` skill ([.claude/skills/ds-sync/SKILL.md](.claude/skills/ds-sync/S
 
 A change reaches Felixworks-Frontend only when it is released: the app installs a tag, not `main`.
 
-- **When:** after every merge to `main` that changes what the package ships (components, tokens, styles, fonts, exports, peer dependencies), the developer who merged it releases it. Rows that change nothing in the package (docs, tooling) don't need a release of their own; they go out with the next one. Don't let `## Unreleased` pile up: a release with one change is fine.
+- **When:** after every merge to `main` that changes what the package ships (components, tokens, styles, fonts, exports, peer dependencies), the developer who merged it releases it. Rows that change nothing in the package (docs, tooling) don't need a release of their own; they go out with the next one. Don't let `changelog/` pile up: a release with one change is fine.
 - **Which version** (semver): breaking → major (minor while `0.x`); new component, prop, token or feature → minor; fix → patch.
 - **How:** on `main`, clean and up to date with `origin/main`:
 
@@ -151,7 +151,7 @@ A change reaches Felixworks-Frontend only when it is released: the app installs 
   git push --atomic origin main vX.Y.Z
   ```
 
-  `yarn release` refuses a version too small for the breaking rows in `## Unreleased`, runs the library build, sets `version` in `package.json`, renames `## Unreleased` to `## X.Y.Z (YYYY-MM-DD)` with a new empty `## Unreleased` above it, commits `Release vX.Y.Z` and creates the annotated tag. It doesn't push.
+  `yarn release` refuses a version too small for the breaking rows in `changelog/`, runs the library build, sets `version` in `package.json`, moves the rows to a new `## X.Y.Z (YYYY-MM-DD)` section in `CHANGELOG.md`, deletes the `changelog/` files, commits `Release vX.Y.Z` and creates the annotated tag. It doesn't push.
 - Then bump the tag in Felixworks-Frontend (with the migration, for a breaking release).
 - `version` in `package.json` and the `vX.Y.Z` tag always match, and the `CHANGELOG.md` section for that version lists what is in it.
 - Consumers install a tag: `"felixworks-ui": "github:arnebm/felixworks-ui#vX.Y.Z"`. Yarn runs `prepack`, which builds `dist/`, so the build must work from a clean checkout.

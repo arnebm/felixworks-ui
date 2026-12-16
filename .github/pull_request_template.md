@@ -15,5 +15,5 @@
 
 - [ ] `yarn tokens` run after changing a `*.tokens.json` file (CI fails on drift)
 - [ ] Stories and tests updated, checked in every theme
-- [ ] `CHANGELOG.md` entry
-- [ ] Design → code: the `CHANGELOG.md` row names the artifact version
+- [ ] Changelog file in `changelog/` (not a row in `CHANGELOG.md`)
+- [ ] Design → code: the changelog file names the artifact version
