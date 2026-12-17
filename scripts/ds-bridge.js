@@ -22,6 +22,9 @@
  * Load order: window.Vue must be loaded BEFORE bundle.js, because the library build above uses it as soon as it
  * runs. React is read from window only when a component renders, so it may come before or after.
  *
+ * Loops and conditions on a canvas (sc-for, sc-if) render as React Fragments: they are unwrapped, so a `slot` child
+ * inside one (`slot="cell-pause@{{ row.id }}"` in a loop, `slot="footer-end"` in a condition) still reaches its slot.
+ *
  * Limits: every instance is its own Vue app, so compound components can't share provide/inject. A React child in a
  * slot needs window.ReactDOM (for the portal); without it only the text of the children goes in. React's unitless
  * style numbers (`width: 100`) get no `px` in Vue: pass strings.
@@ -34,7 +37,15 @@
     if (!library) return
 
     const isComponent = value => value && typeof value === 'object' && (typeof value.render === 'function' || typeof value.setup === 'function')
-    const flat = children => [].concat(children ?? []).flat(Infinity)
+    // Children as one flat list: arrays and React Fragments (loops and conditions on a canvas render as Fragments)
+    // are unwrapped, recursively, so a `slot` child inside one still reaches its slot. A child from a Fragment gets
+    // the Fragment's key in front of its own, so children of two loops never share a key.
+    const isFragment = child => child !== null && typeof child === 'object' && window.React && child.type === window.React.Fragment
+    const flat = (children, prefix = '') => [].concat(children ?? []).flat(Infinity).flatMap((child, index) => {
+        if (isFragment(child)) return flat(child.props.children, `${prefix}${child.key ?? index}/`)
+        if (!prefix || child === null || typeof child !== 'object' || !child.props || !window.React) return [child]
+        return [window.React.cloneElement(child, { key: `${prefix}${child.key ?? index}` })]
+    })
     const isEmpty = child => child === null || child === undefined || typeof child === 'boolean'
     const isText = child => typeof child === 'string' || typeof child === 'number'
     /** Only text (and nothing that renders) in these children. */
