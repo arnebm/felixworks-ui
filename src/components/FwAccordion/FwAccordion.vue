@@ -1,48 +1,62 @@
 <template>
     <div
         class="fw-accordion"
-        :class="{ 'fw-accordion-expanded': expanded }"
+        :class="{ 'fw-accordion-expanded': expanded, 'fw-accordion-sm': size === 'sm' }"
         :aria-busy="skeleton || undefined"
     >
-        <component
-            :is="`h${headingLevel}`"
-            class="fw-accordion-heading"
-        >
-            <span
-                v-if="skeleton"
-                class="fw-accordion-button fw-accordion-skeleton"
+        <div class="fw-accordion-header">
+            <component
+                :is="`h${headingLevel}`"
+                class="fw-accordion-heading"
             >
-                <FwSkeleton
-                    type="heading-sm"
-                    width="10em"
-                />
-                <FwSkeleton
-                    shape="rect"
-                    :width="24"
-                    :height="24"
-                    radius="sm"
-                />
-            </span>
-            <button
-                v-else
-                :id="buttonId"
-                type="button"
-                class="fw-accordion-button"
-                :aria-expanded="expanded"
-                :aria-controls="panelId"
-                @click="expanded = !expanded"
-            >
-                <span class="fw-accordion-label">
-                    <slot name="label">{{ label }}</slot>
+                <span
+                    v-if="skeleton"
+                    class="fw-accordion-button fw-accordion-skeleton"
+                >
+                    <FwSkeleton
+                        :type="size === 'sm' ? 'label-md' : 'heading-sm'"
+                        :width="size === 'sm' ? '8em' : '10em'"
+                    />
+                    <FwSkeleton
+                        shape="rect"
+                        :width="size === 'sm' ? 16 : 24"
+                        :height="size === 'sm' ? 16 : 24"
+                        radius="sm"
+                    />
                 </span>
-                <FwIcon
-                    class="fw-accordion-caret"
-                    name="caret-down"
-                    size="md"
-                    weight="bold"
-                />
-            </button>
-        </component>
+                <button
+                    v-else
+                    :id="buttonId"
+                    type="button"
+                    class="fw-accordion-button"
+                    :aria-expanded="expanded"
+                    :aria-controls="panelId"
+                    @click="expanded = !expanded"
+                >
+                    <span class="fw-accordion-label">
+                        <slot name="label">{{ label }}</slot>
+                    </span>
+                    <FwIcon
+                        class="fw-accordion-caret"
+                        name="caret-down"
+                        :size="size === 'sm' ? 'sm' : 'md'"
+                        weight="bold"
+                    />
+                </button>
+            </component>
+            <div
+                v-if="$slots.after && !skeleton"
+                class="fw-accordion-after"
+            >
+                <slot name="after" />
+            </div>
+            <div
+                v-if="$slots.actions && !skeleton"
+                class="fw-accordion-actions"
+            >
+                <slot name="actions" />
+            </div>
+        </div>
         <!-- `show` is set once: from then on Bootstrap's Collapse owns the classes of this element. -->
         <div
             :id="panelId"
@@ -69,12 +83,17 @@ import type { FwAccordionProps } from './FwAccordion.types'
 withDefaults(defineProps<FwAccordionProps>(), {
     headingLevel: 2,
     label: undefined,
+    size: 'md',
     skeleton: false,
 })
 
 defineSlots<{
     /** The content. */
     default?(): unknown
+    /** Right after the heading, outside the button: a help tooltip, a count badge. */
+    after?(): unknown
+    /** At the end of the heading row, outside the button: icon buttons for the whole group. */
+    actions?(): unknown
     /** Replaces `label`, e.g. a date with a count. */
     label?(): unknown
 }>()
@@ -131,9 +150,31 @@ onBeforeUnmount(() => {
 <style lang="scss">
 @use '../../tokens' as *;
 
+.fw-accordion-header {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+    min-width: 0;
+}
+
 .fw-accordion-heading {
+    min-width: 0;
     margin: 0;
     font: var(--type-heading-sm);
+}
+
+.fw-accordion-after {
+    display: flex;
+    flex: none;
+    align-items: center;
+}
+
+.fw-accordion-actions {
+    display: flex;
+    flex: none;
+    gap: var(--space-1);
+    align-items: center;
+    margin-inline-start: auto;
 }
 
 // A heading-sized text button that hugs its content. The negative start margin keeps the text on the content edge;
@@ -183,6 +224,25 @@ onBeforeUnmount(() => {
 
 .fw-accordion-content {
     padding-block-start: var(--space-3);
+}
+
+// A group inside a section: a label-sized heading, a 32px button, less space to the content.
+.fw-accordion-sm {
+    .fw-accordion-heading {
+        font: var(--type-label-md);
+    }
+
+    .fw-accordion-button {
+        max-width: calc(100% + var(--space-2));
+        min-height: var(--size-control-sm);
+        margin-inline-start: calc(var(--space-2) * -1);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-sm);
+    }
+
+    .fw-accordion-content {
+        padding-block-start: var(--space-2);
+    }
 }
 
 // The speed of the app's accordion: the caret turns quickly, the content follows with the same curve both ways.
