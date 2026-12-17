@@ -128,6 +128,17 @@
   --rating-color-neutral: var(--orange-500); /* FwRating: the chosen neutral face, orange on every wall, like the app. 1.9:1 on beige and 2.1:1 on white, below the 3:1 for icons; kept on request: the face's shape tells the three faces apart. */
   --dropdown-list-max-height: 20rem; /* FwDropdownList: the tallest the list gets before it scrolls, eight 40px rows. */
   --filter-dropdown-dot-size: 10px; /* FwFilterDropdown: the dot on the button while a filter is applied. Component token: no icon or control size is 10px. */
+  --menu-cap-size: 452px; /* FwMenu: the diameter of the accent circle on the top edge, of which space-8 (32px) shows: an arc about 232px wide, as the app draws it. */
+  --menu-item-color-hover: var(--cyan-400); /* FwMenu: the icon and label of a link (and a language) on hover, cyan as in the app (10.1:1 on color-bg-inverse). Kept apart from the navbar's hover on purpose. */
+  --menu-line: var(--blue-800); /* FwMenu: the tile border and the rule under a group title on the dark panel, the app's #18344A. */
+  --menu-link-icon-size: 20px; /* FwMenu: the icon of a link, the app's 1.25rem. */
+  --menu-skeleton: var(--blue-700); /* FwMenu: the fill of a loading count dot on the dark panel (the blue wall's color-bg-skeleton). */
+  --menu-skeleton-shine: var(--blue-600); /* FwMenu: the shimmer band of a loading count dot on the dark panel. */
+  --menu-tile-bg-hover: var(--blue-800); /* FwMenu: the fill of a tile on hover, a solid navy step up from the panel (the app's #263f52). */
+  --menu-tile-bg-pressed: var(--blue-700); /* FwMenu: the fill of a tile while pressed. */
+  --menu-tile-border-hover: var(--slate-300); /* FwMenu: the border of a tile on hover, for the app's #c4cacf (4.6:1 on the pressed fill, 7.0:1 on the panel). */
+  --menu-tile-height: 88px; /* FwMenu: the smallest a shortcut tile gets. */
+  --menu-width: 600px; /* FwMenu: the widest the panel gets, the app's max-width. It shrinks to the screen. */
   --popover-arrow-height: 8px; /* FwPopover: how far the optional arrow sticks out of the panel towards its trigger. Bootstrap's popover arrow (0.5rem), in px. */
   --popover-arrow-width: 16px; /* FwPopover: the base of the optional arrow along the panel edge. Bootstrap's popover arrow (1rem), in px. */
   --popover-form-width: 380px; /* FwPopover form layout (`title` set): the panel's width, from the FW-870 Acties forms. Never wider than the screen minus space-2 each side. */
@@ -178,6 +189,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the main menu's tiles, links and close button (FwMenu). Cyan on every wall, 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
@@ -251,6 +263,7 @@
   --color-border-danger-strong: var(--red-500); /* Field error line. */
   --color-border-default: var(--blue-800); /* Borders and dividers. */
   --color-border-default-focus: var(--cyan-400); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the main menu's tiles, links and close button (FwMenu). Cyan on every wall, 10.1:1 on blue-900. */
   --color-border-default-strong: var(--blue-700); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--blue-800); /* Light dividers and table lines. */
   --color-border-field: var(--grey-150); /* Field underline on the dark field. */
@@ -324,6 +337,7 @@
   --color-border-danger-strong: var(--red-600); /* Field error line. */
   --color-border-default: var(--grey-200); /* Borders and dividers. */
   --color-border-default-focus: var(--blue-900); /* Focus ring. */
+  --color-border-default-focus-on-inverse: var(--cyan-400); /* Focus ring on color-bg-inverse: the main menu's tiles, links and close button (FwMenu). Cyan on every wall, 10.1:1 on blue-900. */
   --color-border-default-strong: var(--grey-400); /* Stronger dividers and selected tab lines. */
   --color-border-default-subtle: var(--grey-150); /* Light dividers and table lines. */
   --color-border-field: var(--grey-600); /* Field underline: 4.7:1 on the white field, 4.4:1 on the card field, above the 3:1 for a field boundary. Was grey-400 in the app (2.2:1). */
