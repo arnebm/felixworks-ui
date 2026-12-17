@@ -10,7 +10,12 @@
  *   x-import markup) goes to that named slot instead, as does `slots: { 'footer-end': … }`. Text goes in as text;
  *   anything else (other wrappers such as `<FelixSync.FwInput>`, plain HTML elements, a whole tree) is rendered by
  *   React into the slot with a portal, so `<FwModal inline>` can hold a real form. Slot props (scoped slots) don't
- *   cross: a slot gets the same children every time.
+ *   cross into React: a slot gets the same children every time it renders.
+ * - per row: a slot that Vue renders once per row (FwTable `cell-<key>` and `details`, FwRepeater `row`) can be
+ *   addressed for one row with `@<row>`: `slot="cell-pause@3"` goes only to row 3. `<row>` is the row's key
+ *   (`rowKey`, `id` by default) or, when no row has that key, its index. Rows without their own child get the
+ *   slot without `@` if there is one, else the component's own fallback (FwTable shows the cell's text and no
+ *   details row). A slot without `@` renders in every row.
  *
  * Other exports of the library (tokens) stay on `<namespace>` as they are.
  *
@@ -46,10 +51,19 @@
             const ReactDOM = window.ReactDOM
             const host = React.useRef(null)
             const mounted = React.useRef(null)
-            // The element inside the Vue component where each slot's React children go, once Vue has rendered it.
+            // The elements inside the Vue component where slots' React children go, once Vue has rendered them:
+            // { [target id]: { slot, element } }. A slot rendered once per row has one target per row.
             const [targets, setTargets] = React.useState({})
             const register = React.useRef(null)
-            register.current = (slot, element) => setTargets(previous => (previous[slot] === element ? previous : { ...previous, [slot]: element }))
+            register.current = (id, slot, element) => setTargets((previous) => {
+                if (!element) {
+                    if (!previous[id]) return previous
+                    const next = { ...previous }
+                    delete next[id]
+                    return next
+                }
+                return previous[id]?.element === element && previous[id].slot === slot ? previous : { ...previous, [id]: { slot, element } }
+            })
 
             // Children with a `slot` attribute go to that named slot (the attribute itself is dropped), the rest to default.
             const slotValues = (current) => {
@@ -71,27 +85,65 @@
             React.useLayoutEffect(() => {
                 const Vue = window.Vue
                 const state = Vue.shallowReactive({ props })
+                // A row's key as a string (`rowKey`, `id` by default), or undefined.
+                const keyOf = (row, rowKey) => {
+                    if (!row || typeof row !== 'object') return undefined
+                    const key = typeof rowKey === 'function' ? rowKey(row) : row[rowKey ?? 'id']
+                    return typeof key === 'string' || typeof key === 'number' ? String(key) : undefined
+                }
+                const span = (id, slot) => Vue.h('span', {
+                    class: 'ds-bridge-slot',
+                    style: { display: 'contents' },
+                    'data-slot': slot,
+                    ref: element => register.current?.(id, slot, element),
+                })
                 const app = Vue.createApp({
                     render() {
                         const { children, className, slots, ...rest } = state.props
-                        const vueSlots = {}
-                        for (const [slot, value] of Object.entries(slotValues({ children, slots }))) {
+                        const values = slotValues({ children, slots })
+                        // `@<row>` is a row key when some row has that key (FwTable `rows`, FwRepeater `modelValue`), else an index.
+                        const allRows = Array.isArray(rest.rows) ? rest.rows : Array.isArray(rest.modelValue) ? rest.modelValue : []
+                        const keys = new Set(allRows.map(row => keyOf(row, rest.rowKey)).filter(key => key !== undefined))
+                        // One Vue slot per name; children for `name@row` are picked per row inside it.
+                        const byName = {}
+                        for (const [slot, value] of Object.entries(values)) {
                             if (flat(value).every(isEmpty)) continue
-                            if (textOnly(value) || !ReactDOM?.createPortal) {
-                                if (!textOnly(value) && !warned) {
-                                    warned = true
-                                    console.warn(`[${namespace}] window.ReactDOM is missing: only the text of React children goes into slots.`)
-                                }
-                                const label = text(value)
-                                if (label !== undefined) vueSlots[slot] = () => label
-                                continue
+                            const at = slot.lastIndexOf('@')
+                            const name = at > 0 ? slot.slice(0, at) : slot
+                            const entry = (byName[name] ??= { all: undefined, rows: {} })
+                            if (at > 0) entry.rows[slot.slice(at + 1)] = value
+                            else entry.all = value
+                        }
+                        const vueSlots = {}
+                        for (const [name, entry] of Object.entries(byName)) {
+                            const perRow = Object.keys(entry.rows).length > 0
+                            const portable = !!ReactDOM?.createPortal
+                            const values = [entry.all, ...Object.values(entry.rows)].filter(value => value !== undefined)
+                            if (!portable && values.some(value => !textOnly(value)) && !warned) {
+                                warned = true
+                                console.warn(`[${namespace}] window.ReactDOM is missing: only the text of React children goes into slots.`)
                             }
-                            vueSlots[slot] = () => Vue.h('span', {
-                                class: 'ds-bridge-slot',
-                                style: { display: 'contents' },
-                                'data-slot': slot,
-                                ref: element => register.current?.(slot, element),
-                            })
+                            // What to render for one value: text in place, anything else a portal target.
+                            const render = (value, slot, id) => {
+                                if (textOnly(value) || !portable) {
+                                    const label = text(value)
+                                    return label === undefined ? [] : label
+                                }
+                                return span(id, slot)
+                            }
+                            vueSlots[name] = (slotProps) => {
+                                const key = keyOf(slotProps?.row, rest.rowKey)
+                                const index = typeof slotProps?.index === 'number' ? String(slotProps.index) : undefined
+                                const id = key !== undefined ? `${name}#${key}` : index !== undefined ? `${name}#${index}` : name
+                                if (perRow) {
+                                    const own = key !== undefined && entry.rows[key] !== undefined
+                                        ? key
+                                        : index !== undefined && entry.rows[index] !== undefined && !keys.has(index) ? index : undefined
+                                    if (own !== undefined) return render(entry.rows[own], `${name}@${own}`, `${name}@${own}`)
+                                }
+                                // Returning nothing lets the component show its own fallback for this row.
+                                return entry.all === undefined ? [] : render(entry.all, name, id)
+                            }
                         }
                         return Vue.h(component, { ...rest, class: className }, vueSlots)
                     },
@@ -110,10 +162,11 @@
             })
 
             const values = slotValues(props)
+            // The same children may go to several targets (a slot without `@` in every row): React renders each copy.
             const portals = ReactDOM?.createPortal
                 ? Object.entries(targets)
-                    .filter(([slot, element]) => element && values[slot] !== undefined && !textOnly(values[slot]))
-                    .map(([slot, element]) => ReactDOM.createPortal(values[slot], element, slot))
+                    .filter(([, { slot, element }]) => element && values[slot] !== undefined && !textOnly(values[slot]))
+                    .map(([id, { slot, element }]) => ReactDOM.createPortal(values[slot], element, id))
                 : []
             return React.createElement(
                 React.Fragment,
