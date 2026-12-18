@@ -201,6 +201,82 @@ describe('FwRepeater', () => {
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('min (4) is larger than max (2)'))
     })
 
+    describe('density compact', () => {
+        const two = (): Rule[] => [{ id: 1, rate: '0,23' }, { id: 2, rate: '1' }]
+
+        it('adds with a small text button that has the add label, not FwAddButton', async () => {
+            const wrapper = factory({ density: 'compact', min: 1, modelValue: [{ id: 1, rate: '' }] })
+
+            expect(wrapper.classes()).toContain('fw-repeater-compact')
+            expect(wrapper.find('.fw-add-button').exists()).toBe(false)
+            const add = wrapper.find('.fw-repeater-add button')
+            expect(add.classes()).toEqual(expect.arrayContaining(['fw-button-text', 'fw-button-sm']))
+            expect(add.text()).toBe('Regel toevoegen')
+            await add.trigger('click')
+            expect(rowsOf(wrapper)).toHaveLength(2)
+            expect(document.activeElement).toBe(wrapper.findAll('input.rate')[1].element)
+        })
+
+        it('has no remove column at min, and one on every row above min', async () => {
+            const wrapper = factory({ density: 'compact', min: 1, modelValue: [{ id: 1, rate: '' }] })
+
+            expect(wrapper.classes()).toContain('fw-repeater-no-remove')
+            expect(wrapper.find('.fw-repeater-remove').exists()).toBe(false)
+
+            await wrapper.find('.fw-repeater-add button').trigger('click')
+            expect(wrapper.classes()).not.toContain('fw-repeater-no-remove')
+            const removes = wrapper.findAll('.fw-repeater-remove')
+            expect(removes).toHaveLength(2)
+            expect(removes.map(button => button.attributes('aria-label'))).toEqual(['Regel 1 verwijderen', 'Regel 2 verwijderen'])
+            expect(removes[0].classes()).toContain('fw-button-sm')
+        })
+
+        it('drops the remove column again at min and focuses the row above', async () => {
+            const wrapper = factory({ density: 'compact', min: 1, modelValue: two() })
+
+            await wrapper.findAll('.fw-repeater-remove')[1].trigger('click')
+            await nextTick()
+            expect(rowsOf(wrapper)).toHaveLength(1)
+            expect(wrapper.classes()).toContain('fw-repeater-no-remove')
+            expect(document.activeElement).toBe(wrapper.find('input.rate').element)
+        })
+
+        it('focuses the add button after removing the first row', async () => {
+            const wrapper = factory({ density: 'compact', min: 1, modelValue: two() })
+
+            await wrapper.findAll('.fw-repeater-remove')[0].trigger('click')
+            await nextTick()
+            expect(document.activeElement).toBe(wrapper.find('.fw-repeater-add button').element)
+        })
+
+        it('keeps errors and hides the add button at max and when disabled', () => {
+            const atMax = factory({ density: 'compact', max: 2, modelValue: two(), errorText: 'Pauzes overlappen elkaar', rowErrors: ['Eindtijd ontbreekt'] })
+            expect(atMax.find('.fw-repeater-add').exists()).toBe(false)
+            expect(atMax.find('.fw-repeater-list-error').text()).toBe('Pauzes overlappen elkaar')
+            expect(rowsOf(atMax)[0].find('.fw-repeater-error').text()).toBe('Eindtijd ontbreekt')
+
+            const disabled = factory({ density: 'compact', disabled: true, modelValue: two() })
+            expect(disabled.find('.fw-repeater-add').exists()).toBe(false)
+            expect(disabled.find('.fw-repeater-remove').exists()).toBe(false)
+        })
+
+        it('shows a text-button skeleton to add, with nothing to click', () => {
+            const wrapper = factory({ density: 'compact', skeleton: true })
+
+            expect(wrapper.find('.fw-repeater-add-skeleton .fw-skeleton').exists()).toBe(true)
+            expect(wrapper.find('.fw-add-button-skeleton').exists()).toBe(false)
+            expect(wrapper.find('button').exists()).toBe(false)
+        })
+
+        it('keeps the default layout without density', () => {
+            const wrapper = factory({ min: 1, modelValue: [{ id: 1, rate: '' }] })
+
+            expect(wrapper.classes()).not.toContain('fw-repeater-compact')
+            expect(wrapper.classes()).not.toContain('fw-repeater-no-remove')
+            expect(wrapper.find('.fw-add-button').exists()).toBe(true)
+        })
+    })
+
     describe('skeleton', () => {
         it('keeps the header, shows field blocks per column and the add skeleton, with nothing to click', () => {
             const wrapper = factory({ skeleton: true, skeletonRows: 3, columns: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }] })
