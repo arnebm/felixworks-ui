@@ -43,9 +43,10 @@ It replaces the Urenlijst table (`TimeTable.vue`, `PlacementInTimesheetsPosting.
 
 - **Columns:** `key` (the field and the slot name), `label`, `align` (`end` for amounts: tabular figures), `width`, `hideLabel` (read, not shown: a checkbox or actions column) and `rowHeader` (default: the first column).
 - **Cells:** `row[key]` as text, or the `cell-<key>` slot with `row`, `value` and `index`. `header-<key>` and `total-<key>` work the same way.
-- **Totals:** `totals` by column key, in a `<tfoot>`.
+- **Totals:** `totals` by column key, in a `<tfoot>`, in `font-weight-medium` with a 2px line (`border-width-2`) above it.
 - **Details:** the `details` slot is a full-width row under a row, drawn only where the slot renders something. While the table scrolls sideways it stays in view, as wide as the visible part.
-- **Compact:** no lines and less space, for a short table in a card.
+- **Row lines:** `rowLines` (default `true`) draws a line under the header and between rows. `false` takes those away but keeps the default padding and the totals line, for the Urenlijst. A details row follows it: never a line between a row and its details row.
+- **Compact:** no lines (not even above the totals) and less space, for a short table in a card. With `compact`, `rowLines` changes nothing.
 - **Scroll:** the root scrolls sideways when the columns don't fit, and is then focusable for the arrow keys. `stickyFirstColumn` keeps the first column in place; set `--fw-table-surface` when the table is not on `color-bg-card` (default).
 - **Dark:** no prop. On the Blue theme the card is dark and the table follows.
 - **Skeleton and empty:** `skeleton` keeps the headers and shows `skeletonRows` rows of skeleton lines; with no rows, `emptyTitle` and `emptyDescription` show an FwEmptyState under the headers (or the `empty` slot).
@@ -63,3 +64,4 @@ None.
 - Editable cells become an FwButton `variant="text"` in a cell slot, so they are real buttons with focus and a name.
 - The rejection notice is the `details` slot instead of `<td colspan="100%"><div class="alert">`.
 - `.white-card-table` is `compact`.
+- `.table-borderless` with `.table-border` on the totals row is `:row-lines="false"`.

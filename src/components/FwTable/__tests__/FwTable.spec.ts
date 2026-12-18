@@ -127,6 +127,18 @@ describe('FwTable', () => {
         expect(wrapper.classes()).toEqual(expect.arrayContaining(['fw-table-compact', 'fw-table-sticky']))
     })
 
+    it('has row lines by default, and none with rowLines false', () => {
+        expect(mountTable().classes()).not.toContain('fw-table-no-row-lines')
+        expect(mountTable({ rowLines: false }).classes()).toContain('fw-table-no-row-lines')
+    })
+
+    it('keeps the totals row and its content with rowLines false', () => {
+        const wrapper = mountTable({ rowLines: false, totals: { name: 'Totaal', amount: '€ 170,50' } })
+
+        expect(wrapper.find('tfoot .fw-table-totals').exists()).toBe(true)
+        expect(wrapper.find('tfoot').text()).toContain('€ 170,50')
+    })
+
     it('forwards attributes to the root', () => {
         const wrapper = mount(FwTable, { props: { caption: 'Uren', columns, rows }, attrs: { 'data-test': 'hours' } })
 
