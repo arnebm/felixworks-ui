@@ -4,6 +4,7 @@
         class="fw-table"
         :class="{
             'fw-table-compact': compact,
+            'fw-table-no-row-lines': !rowLines,
             'fw-table-sticky': stickyFirstColumn,
             'fw-table-scrolled': scrolled,
         }"
@@ -158,6 +159,7 @@ const props = withDefaults(defineProps<FwTableProps>(), {
     emptyDescription: undefined,
     emptyTitle: undefined,
     rowKey: 'id',
+    rowLines: true,
     rows: () => [],
     skeleton: false,
     skeletonRows: 3,
@@ -266,6 +268,7 @@ onBeforeUnmount(() => {
 
 .fw-table {
     --fw-table-line: var(--border-width-1) solid var(--color-border-default);
+    --fw-table-total-line: var(--border-width-2) solid var(--color-border-default);
     --fw-table-cell-block: var(--space-3);
 
     // Room for the focus ring of a control in the first or last row, which the scroll container would clip.
@@ -283,7 +286,13 @@ onBeforeUnmount(() => {
 
 .fw-table-compact {
     --fw-table-line: none;
+    --fw-table-total-line: none;
     --fw-table-cell-block: var(--space-2);
+}
+
+// No lines under the header or between rows, with the default padding. The totals row keeps its line.
+.fw-table-no-row-lines {
+    --fw-table-line: none;
 }
 
 // The hidden caption sits at the top, so it never makes the scroll container taller.
@@ -342,7 +351,7 @@ onBeforeUnmount(() => {
 .fw-table tfoot th,
 .fw-table tfoot td {
     font-weight: var(--font-weight-medium);
-    border-top: var(--fw-table-line);
+    border-top: var(--fw-table-total-line);
 }
 
 .fw-table tr > :first-child {
@@ -384,10 +393,16 @@ onBeforeUnmount(() => {
 @media (forced-colors: active) {
     .fw-table {
         --fw-table-line: var(--border-width-1) solid CanvasText;
+        --fw-table-total-line: var(--border-width-2) solid CanvasText;
+    }
+
+    .fw-table-no-row-lines {
+        --fw-table-line: none;
     }
 
     .fw-table-compact {
         --fw-table-line: none;
+        --fw-table-total-line: none;
     }
 }
 </style>
