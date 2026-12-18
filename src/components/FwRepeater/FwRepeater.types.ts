@@ -8,6 +8,9 @@ export interface FwRepeaterColumn {
     width?: string
 }
 
+/** `default` for settings ladders in modals and cards; `compact` for popovers and other narrow forms. */
+export type FwRepeaterDensity = 'compact' | 'default'
+
 export interface FwRepeaterProps<T extends object = Record<string, unknown>> {
     /** The add button's text (translated), e.g. "Reiskosten type toevoegen". */
     addLabel: string
@@ -15,6 +18,12 @@ export interface FwRepeaterProps<T extends object = Record<string, unknown>> {
     columns?: FwRepeaterColumn[]
     /** Makes the row that "add" appends. Give it a stable `id`. */
     createRow: () => T
+    /**
+     * `default`: a full-width add row (FwAddButton) and a remove column on every row. `compact`, for popovers and
+     * other narrow forms: a small text button "+ add", tighter rows, and the remove column only while there are more
+     * rows than `min`. Default `default`.
+     */
+    density?: FwRepeaterDensity
     /** The whole editor can't be changed: no add or remove, and the slots get `disabled` for their fields. */
     disabled?: boolean
     /** An error for the whole list (translated), shown under the rows, e.g. "Pauzes overlappen elkaar". */

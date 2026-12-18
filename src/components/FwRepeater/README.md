@@ -46,6 +46,31 @@ It replaces the `flex-table` in `DeclarationRulesModal.vue` and the break rows i
 
 FwRepeater is a generic component: the slot's `row` has the type of your rows.
 
+## Density
+
+`density` sets how much room the repeater takes. Props, events and slots are the same in both.
+
+| | `default` | `compact` |
+| --- | --- | --- |
+| Use it for | Settings ladders in modals and cards: travel cost rules, standard breaks | Popovers and other narrow forms where there's mostly one row: break times (van–tot) in a 380px FwPopover |
+| Add | FwAddButton, full width, `space-4` under the rows | FwButton `text`, `sm`, with a plus icon and `addLabel`, left-aligned, `space-3` under the rows (`space-2` under a list error) |
+| Remove | A `size-control-md` column on every row; at `min` the column stays, empty | FwButton `clear`, `sm`, in a `size-control-sm` column, only while there are more rows than `min`. At `min` (and when `disabled`) there is no remove column and the fields use the full width; it comes back on every row as soon as a row is added |
+| Row gap | `space-3` | `space-2` |
+| Skeleton | FwAddButton's skeleton | A text-button skeleton (`sm`) |
+
+The header (`columns`) follows the same grid, so it has no remove track at `min` either. Errors look and sit the same in both. Focus follows the same rules: after the remove column appears or disappears, focus still goes to the new row's first field, the row above or the add button.
+
+```vue
+<FwPopover v-model:open="open" :title="t('breaks.title')">
+    <FwRepeater v-model="breaks" density="compact" :min="1" :label="t('breaks.title')" :columns="[{ key: 'start', label: t('breaks.from') }, { key: 'end', label: t('breaks.to') }]" :create-row="newBreak" :add-label="t('breaks.add')" :remove-label="i => t('breaks.remove', [i + 1])">
+        <template #row="{ row, index }">
+            <FwTimePicker v-model="row.start" surface="card" :aria-label="t('breaks.fromN', [index + 1])" … />
+            <FwTimePicker v-model="row.end" surface="card" :aria-label="t('breaks.toN', [index + 1])" … />
+        </template>
+    </FwRepeater>
+</FwPopover>
+```
+
 ## Differences from the spec
 
 None.

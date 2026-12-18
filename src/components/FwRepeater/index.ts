@@ -1,2 +1,2 @@
 export { default as FwRepeater } from './FwRepeater.vue'
-export type { FwRepeaterColumn, FwRepeaterProps } from './FwRepeater.types'
+export type { FwRepeaterColumn, FwRepeaterDensity, FwRepeaterProps } from './FwRepeater.types'
