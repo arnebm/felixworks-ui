@@ -2,6 +2,7 @@
     <div
         ref="root"
         class="fw-repeater"
+        :class="{ 'fw-repeater-compact': compact, 'fw-repeater-no-remove': compact && !canRemove }"
         role="group"
         :aria-label="label"
         :aria-describedby="hasListError ? listErrorId : undefined"
@@ -64,6 +65,7 @@
                         v-if="canRemove"
                         class="fw-repeater-remove"
                         variant="clear"
+                        :size="compact ? 'sm' : 'md'"
                         icon-left="trash"
                         :aria-label="removeLabel(index)"
                         @click="remove(index)"
@@ -123,8 +125,29 @@
             v-if="skeleton || canAdd"
             ref="addWrap"
             class="fw-repeater-add"
+            :class="{ 'fw-repeater-add-after-error': hasListError && !skeleton }"
         >
+            <template v-if="compact">
+                <span
+                    v-if="skeleton"
+                    class="fw-repeater-add-skeleton"
+                >
+                    <FwSkeleton
+                        type="label-sm"
+                        width="9rem"
+                    />
+                </span>
+                <FwButton
+                    v-else
+                    variant="text"
+                    size="sm"
+                    icon-left="plus"
+                    :label="addLabel"
+                    @click="add"
+                />
+            </template>
             <FwAddButton
+                v-else
                 :label="addLabel"
                 :skeleton="skeleton"
                 @click="add"
@@ -145,6 +168,7 @@ import type { FwRepeaterProps } from './FwRepeater.types'
 
 const props = withDefaults(defineProps<FwRepeaterProps<T>>(), {
     columns: undefined,
+    density: 'default',
     disabled: false,
     errorText: '',
     fixedLabel: '',
@@ -180,6 +204,7 @@ const root = useTemplateRef<HTMLElement>('root')
 const addWrap = useTemplateRef<HTMLElement>('addWrap')
 
 const rows = computed(() => props.modelValue)
+const compact = computed(() => props.density === 'compact')
 const columnCount = computed(() => props.columns?.length || 1)
 const gridColumns = computed(() => props.columns?.length
     ? props.columns.map(column => column.width ?? 'minmax(0, 1fr)').join(' ')
@@ -314,5 +339,38 @@ watchEffect(() => {
 
 .fw-repeater-add {
     margin-top: var(--space-4);
+}
+
+// Compact: tighter rows, a small remove column only while a row can be removed, a small text button to add.
+.fw-repeater-compact {
+    --fw-repeater-remove: var(--size-control-sm);
+
+    .fw-repeater-rows {
+        gap: var(--space-2);
+    }
+
+    .fw-repeater-add {
+        display: flex;
+        justify-content: flex-start;
+        margin-top: var(--space-3);
+    }
+
+    .fw-repeater-add-after-error {
+        margin-top: var(--space-2);
+    }
+}
+
+// At `min` (or disabled) there's nothing to remove: no remove track, the fields use the full width.
+.fw-repeater-no-remove {
+    .fw-repeater-head,
+    .fw-repeater-line {
+        grid-template-columns: var(--fw-repeater-columns);
+    }
+}
+
+.fw-repeater-add-skeleton {
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-control-sm);
 }
 </style>
