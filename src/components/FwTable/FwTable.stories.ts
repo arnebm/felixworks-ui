@@ -59,6 +59,7 @@ const meta = {
         compact: false,
         emptyDescription: 'Probeer een andere periode of andere filters.',
         emptyTitle: 'Geen urenregistraties gevonden',
+        rowLines: true,
         rows,
         skeleton: false,
         skeletonRows: 3,
@@ -105,6 +106,11 @@ export const Compact: Story = {
         setup: () => ({ args }),
         template: '<FwTable v-bind="args" />',
     }),
+}
+
+// The Urenlijst: no lines under the header or between rows, the default padding, and a 2px line above the totals.
+export const NoRowLinesWithTotals: Story = {
+    args: { rowLines: false },
 }
 
 export const StickyFirstColumn: Story = {

@@ -32,6 +32,11 @@ export interface FwTableProps {
     emptyTitle?: string
     /** The field that identifies a row, or a function that returns its key. Default `id`; the index when the row has none. */
     rowKey?: string | ((row: FwTableRow) => PropertyKey)
+    /**
+     * Lines under the header and between rows. `false` for a table without row lines that still has a clear totals
+     * row, like the Urenlijst: the cell padding stays as in the default, and the totals row keeps its line. Default `true`.
+     */
+    rowLines?: boolean
     /** The rows. Optional while `skeleton` is on. */
     rows?: FwTableRow[]
     /** Loading: the headers stay and `skeletonRows` rows of skeleton lines stand in for the rows. */
