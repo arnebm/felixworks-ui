@@ -234,6 +234,21 @@ describe('FwMultiSelect', () => {
         expect(lastValue(wrapper)).toEqual([3])
     })
 
+    it('stays open on a click on the select all label', async () => {
+        const wrapper = multi({ searchable: true, searchLabel: 'Zoeken', selectAllLabel: 'Alles selecteren' })
+        await openWith(wrapper)
+        const label = wrapper.find('.fw-multi-select-all label')
+
+        // A browser moves the focus to nothing on a press on a label, unless the press is cancelled.
+        const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+        label.element.dispatchEvent(press)
+        if (!press.defaultPrevented) await search(wrapper).trigger('focusout', { relatedTarget: null })
+        await label.trigger('click')
+
+        expect(lastValue(wrapper)).toEqual(['bar', 'host', 'kitchen'])
+        expect(field(wrapper).attributes('aria-expanded')).toBe('true')
+    })
+
     it('acts on the matches only while searching', async () => {
         const wrapper = multi({ options: locations, searchable: true, searchLabel: 'Zoeken', selectAllLabel: 'Alles selecteren', modelValue: [1] })
         await openWith(wrapper)

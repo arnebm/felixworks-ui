@@ -121,5 +121,18 @@ describe('FwDropdownList', () => {
             expect(wrapper.find('.fw-dropdown-list-header .search').exists()).toBe(true)
             expect(event.defaultPrevented).toBe(false)
         })
+
+        it('cancels a press elsewhere in the header, so it does not blur the field', () => {
+            const wrapper = mount(FwDropdownList, {
+                props: { listId: 'fn-list', idPrefix: 'fn', ariaLabel: 'Functie', options, single: false },
+                slots: { header: '<label class="all"><input class="box" type="checkbox">Alles</label>' },
+            })
+
+            for (const target of ['.all', '.box']) {
+                const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+                wrapper.find(target).element.dispatchEvent(event)
+                expect(event.defaultPrevented).toBe(true)
+            }
+        })
     })
 })

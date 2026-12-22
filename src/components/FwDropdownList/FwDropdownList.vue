@@ -177,8 +177,10 @@ function previewOf(option: FwDropdownListOption): boolean | undefined {
     return target === isChosen(option) ? undefined : target
 }
 
+// Only a text field in the header (the search input) needs the press itself. Anywhere else, such as the label of a
+// "select all" checkbox, the press would blur the field, which closes the popup before the click arrives.
 function onMousedown(event: MouseEvent) {
-    if (!(event.target as Element).closest('.fw-dropdown-list-header')) event.preventDefault()
+    if (!(event.target as Element).closest('input:not([type="checkbox"], [type="radio"]), textarea')) event.preventDefault()
 }
 
 function onClick(option: FwDropdownListOption) {

@@ -79,7 +79,7 @@ The field opens a popup with an optional search input, an optional select-all ch
 - **Escape** closes and puts focus back on the field. Tab past the last stop, Shift+Tab from the first stop back to the field, or a click outside closes.
 - **Options** are `role="option"` with `aria-selected`. The checkbox in a row is drawn and `aria-hidden`, not an `<input>`.
 - **Groups:** a `role="group"` per group, named by its heading (`aria-labelledby`). While searching, a group without matches is left out with its heading.
-- **Select all** is a real FwCheckbox (`indeterminate` when mixed), outside the listbox, not part of the value.
+- **Select all** is a real FwCheckbox (`indeterminate` when mixed), outside the listbox, not part of the value. The popup stays open after it, as after an option.
 - **Chips:** removing one moves focus to the next chip, or the field after the last one.
 - **Clear** empties the value, says so with `clearLabel` and puts focus back on the field.
 - A polite live region says `countLabel(n)` after every change, so the result of select all is heard.

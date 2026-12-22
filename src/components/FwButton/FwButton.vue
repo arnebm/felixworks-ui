@@ -13,6 +13,8 @@
                 'fw-button-icon-toggle': isIconToggle,
                 [`fw-button-pressed-${pressedTone}`]: isIconToggle && pressedTone,
                 'fw-button-loading': loading,
+                [`fw-button-tone-${tone}`]: isToneable && tone,
+                [`fw-button-hover-tone-${hoverTone}`]: isToneable && hoverTone && !tone,
             },
         ]"
         :type="isLink ? undefined : type"
@@ -73,6 +75,7 @@ const props = withDefaults(defineProps<FwButtonProps>(), {
     block: false,
     disabled: false,
     href: undefined,
+    hoverTone: undefined,
     iconLeft: undefined,
     iconRight: undefined,
     label: '',
@@ -84,6 +87,7 @@ const props = withDefaults(defineProps<FwButtonProps>(), {
     size: 'md',
     target: undefined,
     to: undefined,
+    tone: undefined,
     type: 'button',
     variant: 'primary',
 })
@@ -111,6 +115,8 @@ const inert = computed(() => props.disabled || props.loading)
 const iconSize = computed(() => (props.size === 'sm' ? 'sm' : 'md'))
 // An icon-only toggle (a favourite heart, a note) shows its state in the icon, not in a fill.
 const isIconToggle = computed(() => !hasLabel.value && props.pressed !== undefined)
+// Tones colour a lone icon. A label keeps its text colour, and a filled variant has its own.
+const isToneable = computed(() => !hasLabel.value && (props.variant === 'text' || props.variant === 'clear'))
 const iconWeight = computed(() => (isIconToggle.value && props.pressed ? 'fill' : undefined))
 // A link without href drops out of the tab order: a disabled one should, a loading one keeps its focus.
 const linkTabindex = computed(() => {
@@ -133,6 +139,9 @@ function onClick(event: MouseEvent) {
 onMounted(() => {
     if (isDev() && !hasLabel.value && !props.ariaLabel) {
         console.warn('[FwButton] An icon-only button needs an aria-label.')
+    }
+    if (isDev() && (props.tone || props.hoverTone) && !isToneable.value) {
+        console.warn('[FwButton] `tone` and `hoverTone` only work on an icon-only button with variant `text` or `clear`.')
     }
     if (isDev() && props.to !== undefined && !hasRouter && typeof props.to !== 'string') {
         console.warn('[FwButton] `to` needs vue-router in the app for a route object; it renders a button now.')
@@ -291,6 +300,21 @@ onMounted(() => {
 
         &.fw-button-sm {
             min-width: var(--size-control-sm);
+        }
+    }
+
+    // Tones: a coloured icon in a button without a fill. On the tinted hover fill the icon takes the darker text colour,
+    // which keeps it above 3:1. `hover-tone` only colours the hover and the press.
+
+    @each $tone in danger, success {
+        &.fw-button-tone-#{$tone} {
+            --bs-btn-color: var(--color-icon-#{$tone});
+        }
+
+        &.fw-button-tone-#{$tone},
+        &.fw-button-hover-tone-#{$tone} {
+            --bs-btn-hover-bg: var(--color-bg-#{$tone}-subtle);
+            --bs-btn-hover-color: var(--color-text-#{$tone});
         }
     }
 

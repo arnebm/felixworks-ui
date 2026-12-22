@@ -197,6 +197,31 @@ describe('FwButton', () => {
         expect(wrapper.classes()).toContain('fw-button-block')
     })
 
+    describe('tones', () => {
+        const icon = { iconLeft: 'trash', ariaLabel: 'Verwijderen', variant: 'text' } as const
+
+        it('colours an icon-only button without a fill', () => {
+            expect(mount(FwButton, { props: { ...icon, tone: 'success' } }).classes()).toContain('fw-button-tone-success')
+            expect(mount(FwButton, { props: { ...icon, variant: 'clear', hoverTone: 'danger' } }).classes()).toContain('fw-button-hover-tone-danger')
+        })
+
+        it('has no tone classes by default, and tone wins over hoverTone', () => {
+            expect(mount(FwButton, { props: icon }).classes().join(' ')).not.toContain('tone')
+            const classes = mount(FwButton, { props: { ...icon, tone: 'success', hoverTone: 'danger' } }).classes()
+            expect(classes).toContain('fw-button-tone-success')
+            expect(classes).not.toContain('fw-button-hover-tone-danger')
+        })
+
+        it('ignores a tone on a button with a label or a fill, and warns', () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+            expect(mount(FwButton, { props: { label: 'Verwijderen', variant: 'text', tone: 'danger' } }).classes().join(' ')).not.toContain('tone')
+            expect(mount(FwButton, { props: { ...icon, variant: 'primary', hoverTone: 'danger' } }).classes().join(' ')).not.toContain('tone')
+            expect(warn).toHaveBeenCalledTimes(2)
+            warn.mockRestore()
+        })
+    })
+
     describe('to', () => {
         const routerWith = (push = vi.fn(() => Promise.resolve())) => ({
             push,

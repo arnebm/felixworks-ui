@@ -135,6 +135,28 @@ export const IconToggle: Story = {
     }),
 }
 
+// Icon buttons in rows and tables: `tone` colours the icon, `hoverTone` only the hover (a quiet trash button).
+export const IconTones: Story = {
+    parameters: { surface: false },
+    render: () => ({
+        components: { FwButton, SurfaceGrid },
+        template: `
+            <SurfaceGrid>
+                <div style="display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-3); align-items: center;">
+                    <FwButton variant="text" icon-left="check" tone="success" aria-label="Goedkeuren" />
+                    <FwButton variant="text" icon-left="x" tone="danger" aria-label="Afkeuren" />
+                    <FwButton variant="text" icon-left="trash" hover-tone="danger" aria-label="Verwijderen" />
+                    <FwButton variant="text" icon-left="pencil-simple" aria-label="Bewerken" />
+                    <FwButton variant="text" icon-left="check" tone="success" disabled aria-label="Goedkeuren" />
+                    <FwButton variant="text" icon-left="x" tone="danger" loading aria-label="Afkeuren" />
+                    <FwButton variant="clear" size="sm" icon-left="trash" hover-tone="danger" aria-label="Verwijderen" />
+                    <FwButton variant="text" size="sm" icon-left="x" tone="danger" aria-label="Afkeuren" />
+                </div>
+            </SurfaceGrid>
+        `,
+    }),
+}
+
 export const Link: Story = {
     args: { label: 'Naar evenementen', href: '#', iconRight: 'arrow-right' },
 }

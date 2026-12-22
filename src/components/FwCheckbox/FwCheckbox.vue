@@ -324,6 +324,15 @@ onBeforeUnmount(() => injected?.unregister(key))
 
     @include focus-ring;
 
+    // The hover halo is part of the input, so a click anywhere on it toggles, also where it sticks out of the root and
+    // without a label.
+    &::before {
+        position: absolute;
+        inset: calc((var(--size-control-md) - var(--size-icon-sm)) / -2);
+        content: '';
+        border-radius: var(--radius-circle);
+    }
+
     // Bootstrap fades a disabled input itself; the whole checkbox is faded instead.
     &:disabled {
         opacity: 1;
@@ -466,7 +475,8 @@ onBeforeUnmount(() => injected?.unregister(key))
         font: var(--type-label-md);
     }
 
-    .fw-checkbox-control::before {
+    .fw-checkbox-control::before,
+    .fw-checkbox-input::before {
         display: none;
     }
 

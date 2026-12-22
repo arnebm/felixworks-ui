@@ -35,7 +35,7 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 
 | Variant | Use for |
 | --- | --- |
-| `default` | Box and label. The whole row is the target, at least 40px high; the box is 20px. |
+| `default` | Box and label. The whole row is the target, at least 40px high; the box is 20px and its whole 40px halo is clickable, also without a label (a table cell). |
 | `card` | A bordered card is the target, with the label in medium weight. Put a price, badge or icon in the `aside` slot. Set it on the group. |
 
 ## States
