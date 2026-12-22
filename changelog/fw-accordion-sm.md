@@ -1,0 +1,1 @@
+| 2026-12-09 | #69 | FwAccordion: `size="sm"` for a group inside a section (a status group in an Urenlijsten day) and the `after` and `actions` slots in the heading row, outside the button. | 1796813464-48ad | No |
