@@ -30,6 +30,9 @@ export type FwButtonVariant =
 /** Colour of a pressed icon-only toggle. */
 export type FwButtonPressedTone = 'danger'
 
+/** Colour of an icon-only button without a fill. */
+export type FwButtonTone = 'danger' | 'success'
+
 /** `sm` = 32px, `md` = 40px. */
 export type FwButtonSize = 'md' | 'sm'
 
@@ -40,6 +43,8 @@ export interface FwButtonProps {
     block?: boolean
     /** Disables the button: greyed out, skipped by Tab, no click. A disabled link loses its `href`. */
     disabled?: boolean
+    /** Colour an icon-only `text` or `clear` button takes on hover and pressed only, e.g. `danger` for a trash button that is quiet at rest. */
+    hoverTone?: FwButtonTone
     /** Renders an `<a>` instead of a `<button>`. */
     href?: string
     /** Phosphor icon before the label. */
@@ -64,6 +69,8 @@ export interface FwButtonProps {
     target?: string
     /** Route to go to: with vue-router in the app it renders a link that navigates through the router (no page load, middle-click still opens a tab). Without the router a string `to` is a plain `href`. Wins over `href`. */
     to?: FwRouteLocation
+    /** Colour of the icon in an icon-only `text` or `clear` button, with a matching hover fill: `danger` to reject, `success` to approve. */
+    tone?: FwButtonTone
     /** Native button type. Ignored with `href` or `to`. */
     type?: 'button' | 'reset' | 'submit'
     /** Look and emphasis. */

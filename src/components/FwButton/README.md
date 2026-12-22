@@ -2,7 +2,7 @@
 
 The button of Felixworks: ten variants, two sizes, a link mode, loading and toggle states. Renders a `<button>`, or an `<a>` with `href`. Built on Bootstrap's `.btn`.
 
-Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c. `outline-inverse`: Felixworks Sync PoC, version 1797428624-1a1d.
+Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPANmhLE7giGajJbHE55), `components/FwButton`, version 1796294604-fef3. Tokens: [Felixworks design system](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version of 2026-12-03. Icon toggle (`pressedTone`): [Felixworks Sync PoC](https://claude.ai/artifact/42TqiFFiDa2DSRPjfAch5D), version 1796895526-582c. `outline-inverse`: Felixworks Sync PoC, version 1797428624-1a1d. Icon tones: Felixworks Sync PoC, version 1797926156-49cd.
 
 ## Use
 
@@ -14,6 +14,8 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 <FwButton variant="danger" :label="t('actions.delete')" />
 <FwButton variant="tertiary" :label="t('actions.filter')" :pressed="open" @click="open = !open" />
 <FwButton variant="text" icon-left="heart" pressed-tone="danger" :aria-label="t('actions.favourite')" :pressed="favourite" @click="favourite = !favourite" />
+<FwButton variant="text" icon-left="x" tone="danger" :aria-label="t('actions.reject')" @click="reject" />
+<FwButton variant="text" icon-left="trash" hover-tone="danger" :aria-label="t('actions.delete')" @click="remove" />
 <FwButton :label="t('actions.open')" href="/events" />
 ```
 
@@ -36,6 +38,18 @@ Built from spec: [old Felixworks design system](https://claude.ai/artifact/88rPA
 `outline-inverse` looks the same on every wall, because `color-bg-inverse` is navy on every wall: white 16.1:1, cyan 10.1:1. Its frame is always there, transparent at rest, so nothing shifts on hover.
 
 On hover a button with dark text gets lighter and one with light text darker, so the text never loses contrast. Pressed keeps the hover fill and moves the button 1px down.
+
+## Icon tones
+
+For an icon-only button with variant `text` or `clear`, in rows and tables. On any other button they do nothing and warn in development.
+
+| Prop | Use for | Rest | Hover and pressed |
+| --- | --- | --- | --- |
+| `tone="danger"` | Reject | `color-icon-danger` | `color-text-danger` on `color-bg-danger-subtle` |
+| `tone="success"` | Approve | `color-icon-success` | `color-text-success` on `color-bg-success-subtle` |
+| `hoverTone="danger"` | A trash button that is quiet at rest | the variant's colour | as `tone="danger"` |
+
+`tone` wins when both are set. `pressedTone` is something else: the colour of a toggle's icon while it is on. Colour is never the only cue: the icon and the `aria-label` say what the button does. Contrast of the icon: at rest 3.2:1 or more, on its hover fill 3.7:1 or more, in every theme.
 
 ## Sizes
 

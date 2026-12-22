@@ -27,7 +27,7 @@ FwSelect (`single`) and FwMultiSelect (`multiple`) render it; an app rarely uses
 | `preview` | `'select' \| 'deselect'` | Multiple: the select all hover preview, shown on every enabled row it would change. |
 | `tabbable` | boolean | Multiple without search: the listbox is a Tab stop and takes the focus itself, with `aria-activedescendant`. |
 
-Slot `header`: rows that stay at the top while the options scroll (FwMultiSelect's search row and select all); a press there is not cancelled, so its inputs take the focus.
+Slot `header`: rows that stay at the top while the options scroll (FwMultiSelect's search row and select all); a press on a text field there is not cancelled, so it takes the focus. Any other press in the list or header is, so the field keeps the focus and the popup stays open.
 
 Events: `choose` (value, on click; in multiple mode the field toggles it), `hover` (index, when the pointer enters an enabled row). Exposed: `focus()` focuses the listbox (with `tabbable`).
 
