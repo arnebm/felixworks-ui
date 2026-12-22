@@ -248,6 +248,15 @@ onMounted(() => {
 
     @include focus-ring;
 
+    // The hover halo is part of the input, so a click anywhere on it chooses the radio, also where it sticks out of the
+    // root and without a label.
+    &::before {
+        position: absolute;
+        inset: calc((var(--size-control-md) - var(--size-icon-sm)) / -2);
+        content: '';
+        border-radius: var(--radius-circle);
+    }
+
     // Bootstrap fades a disabled input itself; the whole radio is faded instead.
     &:disabled {
         opacity: 1;
@@ -348,7 +357,8 @@ onMounted(() => {
         font: var(--type-label-md);
     }
 
-    .fw-radio-control::before {
+    .fw-radio-control::before,
+    .fw-radio-input::before {
         display: none;
     }
 
