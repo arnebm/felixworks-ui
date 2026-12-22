@@ -4,6 +4,19 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 Don't add rows here. Unreleased changes are files in [changelog/](changelog/README.md), one per pull request; `yarn release` moves them into this file.
 
+## 0.17.0 (2026-12-22)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-22 | ds-sync | FwButton: new `tone` (`danger`, `success`) and `hoverTone` props colour an icon-only `text` or `clear` button, with a matching hover fill. New type `FwButtonTone`. Replaces the local colours in the app's `HoursTableIconButton`. | Felixworks design system FwButton "Icon tones", version 1797926156-49cd | No |
+| 2026-12-22 | ds-sync | Fix FwMultiSelect: a click on "select all" selects everything and leaves the popup open. The press blurred the search input, which closed the popup before the click arrived. FwDropdownList now cancels every press in its header except on a text field. | Felixworks design system FwMultiSelect, version 1797926156-49cd | No |
+| 2026-12-22 | ds-sync | Fix FwCheckbox: the whole 40px hover halo toggles the checkbox, also without a label. | Felixworks design system FwCheckbox, version 1797926156-49cd | No |
+| 2026-12-22 | ds-sync | Fix FwRadio: the whole 40px hover halo chooses the radio, also without a label. | Felixworks design system FwRadio, version 1797926281-1ece | No |
+| 2026-12-18 | ds-sync | FwRepeater: new `density` prop, `'default'` (unchanged) or `'compact'` for popovers and other narrow forms. Compact adds with a small text button (FwButton `text`, `sm`, plus icon) instead of FwAddButton, has `space-2` between rows, and shows the remove column (FwButton `clear`, `sm`, `size-control-sm`) only while there are more rows than `min`. New type `FwRepeaterDensity`. | Felixworks design system FwRepeater "Density", version 1797586518-447d | No |
+| 2026-12-18 | ds-sync | FwTable: new `rowLines` prop (default `true`). `false` drops the lines under the header and between rows, keeps the default padding and keeps a line above the totals row, for the Urenlijst. The totals line is now `border-width-2` (2px) in every table except `compact`, through the new CSS variable `--fw-table-total-line`. | Felixworks design system FwTable "rowLines" | No |
+| 2026-12-17 | ds-sync | Design system bundle only (React wrapper for Claude designs, `scripts/ds-bridge.js`): React Fragments are unwrapped when children are sorted into slots, so a `slot` child inside a canvas loop or condition (`sc-for`, `sc-if`) reaches its slot, including per-row slots (`cell-<key>@<row>`). Nothing in the published package changes. | Felixworks design system README "Using the components in a design" | No |
+| 2026-12-17 | ds-sync | Design system bundle only (React wrapper for Claude designs, `scripts/ds-bridge.js`): a slot that renders once per row (FwTable `cell-<key>` and `details`, FwRepeater `row`) can be filled per row with `slot="<name>@<row key or index>"`; a slot without `@` now renders in every row instead of only the last. Nothing in the published package changes. | Felixworks design system README "Using the components in a design" | No |
+
 ## 0.16.0 (2026-12-17)
 
 | Date | PR | Change | Spec | Breaking |
