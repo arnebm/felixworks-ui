@@ -444,6 +444,12 @@ export const tokens = {
     "filter-dropdown": {
         "filter-dropdown-dot-size": "10px"
     },
+    "modal": {
+        "modal-width-lg": "800px",
+        "modal-width-md": "540px",
+        "modal-width-sm": "400px",
+        "modal-width-xl": "1200px"
+    },
     "popover": {
         "popover-arrow-height": "8px",
         "popover-arrow-width": "16px",
