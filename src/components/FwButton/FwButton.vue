@@ -330,13 +330,15 @@ onMounted(() => {
         }
     }
 
-    // Loading: only the spinner shows. The content stays in place, invisible, so the width and the name don't change.
+    // Loading: only the spinner shows, the whole button at the strength of a disabled one. The content stays in place,
+    // invisible, so the width and the name don't change.
 
     &.fw-button-loading {
         --bs-btn-hover-bg: var(--bs-btn-bg);
         --bs-btn-hover-color: var(--bs-btn-color);
 
         cursor: progress;
+        opacity: var(--opacity-disabled);
 
         > :not(.fw-button-spinner, .visually-hidden) {
             visibility: hidden;
