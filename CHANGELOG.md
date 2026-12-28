@@ -4,6 +4,12 @@ Newest first. Each entry names the spec entry or version it implements and wheth
 
 Don't add rows here. Unreleased changes are files in [changelog/](changelog/README.md), one per pull request; `yarn release` moves them into this file.
 
+## 0.17.1 (2026-12-28)
+
+| Date | PR | Change | Spec | Breaking |
+| --- | --- | --- | --- | --- |
+| 2026-12-28 | ds-sync | **FwButton**: a loading button shows at `opacity-disabled` (0.5), like a disabled one. | — | No |
+
 ## 0.17.0 (2026-12-22)
 
 | Date | PR | Change | Spec | Breaking |
