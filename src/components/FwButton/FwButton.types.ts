@@ -53,7 +53,7 @@ export interface FwButtonProps {
     iconRight?: PhosphorIconName
     /** Visible label (translated). The default slot replaces it. */
     label?: string
-    /** Busy: a centred spinner replaces the content (the width stays), clicks are blocked, focus stays. */
+    /** Busy: a centred spinner replaces the content (the width stays) at `opacity-disabled`, clicks are blocked, focus stays. */
     loading?: boolean
     /** Text read out while loading (translated), e.g. "Bezig met opslaan". */
     loadingLabel?: string

@@ -63,7 +63,7 @@ For an icon-only button with variant `text` or `clear`, in rows and tables. On a
 | Pressed | The hover fill, 1px down |
 | Focus | `@include focus-ring`: 2px `color-border-default-focus`, 2px away; `Highlight` in forced-colors mode |
 | Disabled | Native `disabled`, `opacity-disabled`, skipped by Tab. A disabled link loses `href`, gets `aria-disabled` and `tabindex="-1"` |
-| Loading | A centred spinner; the label and icons stay in place but invisible, so the width and the accessible name don't change. Blocks the click (and a form submit), keeps focus, sets `aria-busy` and `aria-disabled`; `loading-label` is read out. Without motion the spinner stands still |
+| Loading | A centred spinner, the whole button at `opacity-disabled`; the label and icons stay in place but invisible, so the width and the accessible name don't change. Blocks the click (and a form submit), keeps focus, sets `aria-busy` and `aria-disabled`; `loading-label` is read out. Without motion the spinner stands still |
 | Toggle | `pressed` sets `aria-pressed` and shows the pressed fill. Leave it out for a normal button |
 | Icon toggle | An icon-only button with `pressed` (favourite, note): no pressed fill, only the hover fill. Its icon is the regular weight while off and the fill weight while pressed. `pressedTone="danger"` colours the pressed icon `color-icon-danger` (the red favourite heart: 3.5:1 on white, 3.2:1 on beige, 4.2:1 on the Blue card) |
 
