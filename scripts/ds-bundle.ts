@@ -1,7 +1,7 @@
 /**
  * Builds the component files of the design system artifact from the library build (used by `/ds-sync code-to-design`).
  *
- * Usage:   yarn build-only && yarn ds:bundle [<artifact project folder>] [--ref <sha>]
+ * Usage:   yarn build-only && yarn ds:bundle [<artifact project folder>] [--ref <sha>] [--allow-removal]
  * Default folder: .ds-sync/project
  *
  * Writes, under <folder>/components/:
@@ -14,6 +14,10 @@
  *
  * Components are listed by Storybook group, then by name: the design system's Components view follows that order.
  * It stops when a component's preview card (<folder>/components/<Name>/preview.html) names another group than its story.
+ *
+ * It also stops when the live bundle (<folder>/components/bundle.js, read from the artifact first) has components this
+ * checkout doesn't: the live bundle can hold components of open pull requests, and publishing would remove them.
+ * --allow-removal skips that check, for a component that is meant to go or a design system without a bundle.
  *
  * The namespace comes from <folder>/design-system.json. Runs with plain Node (native TypeScript type stripping).
  */
@@ -37,7 +41,6 @@ const folder = resolve(args.find((arg, index) => !arg.startsWith('--') && (refIn
 
 const dist = join(root, 'dist')
 const umdFile = join(dist, 'felixworks-ui.umd.cjs')
-if (!existsSync(umdFile)) fail('No dist/ build. Run `yarn build-only` first.')
 const indexFile = join(folder, 'design-system.json')
 if (!existsSync(indexFile)) fail(`No design-system.json in ${folder}. Read the design system into .ds-sync first.`)
 
@@ -69,6 +72,21 @@ const mismatches = listed.flatMap(({ group, name }) => {
     return card === group ? [] : [`${name}: preview card group "${card ?? '(none)'}", Storybook group "${group}"`]
 })
 if (mismatches.length) fail(`Preview card groups differ from Storybook. Set group="…" on line 1 of each preview.html to the Storybook group:\n  ${mismatches.join('\n  ')}`)
+
+// The live bundle may be built from open pull requests, not from main: a build of this checkout would remove their components.
+if (!args.includes('--allow-removal')) {
+    const liveFile = join(folder, 'components/bundle.js')
+    if (!existsSync(liveFile)) fail(`No components/bundle.js in ${folder}. Read the live one from the design system first, so its components can be compared (--allow-removal skips this).`)
+    const live = readFileSync(liveFile, 'utf8')
+    const liveHeader = /^\/\* @ds-bundle: (\{.*\}) \*\//.exec(live)?.[1]
+    if (!liveHeader) fail(`${liveFile} has no @ds-bundle header, so its components can't be compared (--allow-removal skips this).`)
+    const { components: liveComponents } = JSON.parse(liveHeader) as { components: { name: string }[] }
+    const removed = liveComponents.map(({ name }) => name).filter(name => !components.includes(name))
+    const liveRef = /arnebm\/felixworks-ui@(\w+)/.exec(live)?.[1] ?? 'an unknown commit'
+    if (removed.length) fail(`The live bundle (built from ${liveRef}) has components this checkout doesn't: ${removed.join(', ')}.\n  Publishing this build would remove them from the design system. Build from a branch that has them too, or pass --allow-removal when they are meant to go.`)
+}
+
+if (!existsSync(umdFile)) fail('No dist/ build. Run `yarn build-only` first.')
 
 const source = `arnebm/felixworks-ui@${ref}`
 const unsafe = (file: string, text: string, pattern: RegExp) => {

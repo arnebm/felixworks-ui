@@ -1,0 +1,1 @@
+| 2026-12-28 | — | Tooling, nothing in the package changes: `yarn ds:bundle` stops when the live design system bundle has components the checkout doesn't, so a sync from `main` can't remove components of open pull requests; `--allow-removal` skips the check. `/ds-sync` reads the live bundle first. | — | No |
