@@ -95,4 +95,39 @@ describe('FwAccordion', () => {
         expect(wrapper.find('h2').text()).toBe('')
         expect(panelOf(wrapper).text()).toBe('Inhoud')
     })
+
+    it('draws the small size with a small caret and skeleton', () => {
+        const wrapper = mount(FwAccordion, { props: { label: 'Te verwerken', size: 'sm' } })
+        const skeleton = mount(FwAccordion, { props: { label: 'Te verwerken', size: 'sm', skeleton: true } })
+
+        expect(wrapper.classes()).toContain('fw-accordion-sm')
+        expect(wrapper.find('.fw-accordion-caret').attributes('style')).toContain('--size-icon-sm')
+        expect(skeleton.findAll('.fw-skeleton')).toHaveLength(2)
+    })
+
+    it('puts the after and actions slots in the heading row, outside the button', async () => {
+        const wrapper = mount(FwAccordion, {
+            props: { label: 'Te verwerken', size: 'sm' },
+            slots: { after: '<button class="help">?</button>', actions: '<button class="send">Opsturen</button>' },
+        })
+        const header = wrapper.find('.fw-accordion-header')
+
+        expect(header.find('.fw-accordion-after .help').exists()).toBe(true)
+        expect(header.find('.fw-accordion-actions .send').exists()).toBe(true)
+        expect(wrapper.find('h2').find('.help').exists()).toBe(false)
+        expect(wrapper.find('.fw-accordion-button').text()).toBe('Te verwerken')
+
+        await wrapper.find('.send').trigger('click')
+        expect(wrapper.emitted('update:expanded')).toBeUndefined()
+    })
+
+    it('leaves the after and actions slots out while loading', () => {
+        const wrapper = mount(FwAccordion, {
+            props: { label: 'Te verwerken', skeleton: true },
+            slots: { after: '<button class="help">?</button>', actions: '<button class="send">Opsturen</button>' },
+        })
+
+        expect(wrapper.find('.fw-accordion-after').exists()).toBe(false)
+        expect(wrapper.find('.fw-accordion-actions').exists()).toBe(false)
+    })
 })
