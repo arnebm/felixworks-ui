@@ -33,7 +33,7 @@ Use it for a time of day without a date: shift start and end, breaks, arrival. F
 | `size` | `md` (default), `lg` | 40px or 48px high. |
 | `surface` | `page` (default), `card` | `card`: on a card, a panel or a table row; the panel follows the field's fill. |
 | `hideButton` | boolean | No clock button, for narrow table cells. A click in the field opens the panel and focus stays in the field; Down and Up still open it. The same goes when the app hides the button with CSS, e.g. a container query that drops it in narrow cells only. |
-| `error`, `errorText` | boolean, string | Invalid: the danger line and the message under the field. Always give a text. |
+| `error`, `errorText` | boolean, string | Invalid: the danger line, `aria-invalid` and, with `errorText`, the message under the field. `errorText` is optional: leave it out where the problem is explained elsewhere, such as a table row whose message sits above the list or in a toast. Then make sure that message names the field, because the red line alone is a colour-only cue. |
 | `disabled` | boolean | Can't be typed in or opened. |
 | `skeleton` | boolean | See Skeleton. |
 | `id`, `ariaLabel` | string | The input's id (the label points at it); the name when there is no visible label. |

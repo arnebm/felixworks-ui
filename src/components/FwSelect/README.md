@@ -35,7 +35,7 @@ It replaces the app's single-choice `vue-multiselect` fields (26 of the 30, most
 | `filter` | boolean | Searchable: filter the options while typing (default). Off when the options come from the server through `search`. |
 | `clearable`, `clearLabel` | boolean, string | A clear button once there is a value; `clearLabel` names it ("Wissen"). |
 | `loading`, `loadingLabel` | boolean, string | The options are on their way (a search, a fetch): a spinner in place of the caret, and the list shows `loadingLabel`. |
-| `error`, `errorText` | boolean, string | Invalid: the danger line and the message under the field. Always give a text. |
+| `error`, `errorText` | boolean, string | Invalid: the danger line, `aria-invalid` and, with `errorText`, the message under the field. `errorText` is optional: leave it out where the problem is explained elsewhere, such as a table row whose message sits above the list or in a toast. Then make sure that message names the field, because the red line alone is a colour-only cue. |
 | `disabled` | boolean | Can't be opened. |
 | `skeleton` | boolean | See Skeleton. |
 | `id`, `ariaLabel` | string | The field's id (the label points at it); the name when there is no visible label. |
